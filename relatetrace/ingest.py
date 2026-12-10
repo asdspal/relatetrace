@@ -1,11 +1,12 @@
 """OTLP file ingest through one Relate serve writer."""
 from __future__ import annotations
 
+import hashlib
 import json
 from collections import OrderedDict
 from itertools import pairwise
 
-from .otlp import parse_otlp
+from .otlp import parse_otlp, validate_blob_hash
 from .store import existing_run_ids, init_schema
 
 
@@ -111,6 +112,36 @@ def ingest_file(path, bolt_driver):
                     rows=carry_rows,
                     run_id=run_id,
                 ).consume()
+                payload_rows = []
+                for row in rows:
+                    for field, edge in (("args", "READ_BLOB"), ("result", "WROTE_BLOB")):
+                        text = row.get(field)
+                        if text is None:
+                            continue
+                        blob_hash = validate_blob_hash(
+                            hashlib.sha256(text.encode()).hexdigest()
+                        )
+                        payload_rows.append(
+                            {
+                                "span_id": row["span_id"],
+                                "hash": blob_hash,
+                                "text": text,
+                                "bytes": len(text.encode()),
+                                "edge": edge,
+                            }
+                        )
+                for edge_type in ("READ_BLOB", "WROTE_BLOB"):
+                    edge_rows = [r for r in payload_rows if r["edge"] == edge_type]
+                    tx.run(
+                        "UNWIND $rows AS row "
+                        "MERGE (b:ContentBlob {hash: row.hash}) "
+                        "ON CREATE SET b.text = row.text, b.bytes = row.bytes "
+                        "WITH row, b "
+                        "MATCH (s:Span {run_id: $run_id, span_id: row.span_id}) "
+                        f"CREATE (s)-[:{edge_type}]->(b)",
+                        rows=edge_rows,
+                        run_id=run_id,
+                    ).consume()
                 tx.commit()
             except Exception:
                 tx.close()

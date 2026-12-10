@@ -18,6 +18,10 @@ CLAIM_KEY_DDL = (
     "CREATE CONSTRAINT claim_key IF NOT EXISTS FOR (c:Claim) "
     "REQUIRE (c.run_id, c.claim_id) IS NODE KEY"
 )
+BLOB_KEY_DDL = (
+    "CREATE CONSTRAINT blob_key IF NOT EXISTS FOR (b:ContentBlob) "
+    "REQUIRE (b.hash) IS NODE KEY"
+)
 CONSTRAINT_KEY_DDL = (
     "CREATE CONSTRAINT constraint_key IF NOT EXISTS FOR (k:Constraint) "
     "REQUIRE (k.run_id, k.id) IS NODE KEY"
@@ -44,6 +48,7 @@ def init_schema(bolt_driver):
         session.run(SPAN_SEQ_DDL).consume()
         session.run(CLAIM_KEY_DDL).consume()
         session.run(CONSTRAINT_KEY_DDL).consume()
+        session.run(BLOB_KEY_DDL).consume()
 
 
 

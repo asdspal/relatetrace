@@ -2,11 +2,11 @@ import hashlib
 import os
 
 import pytest
+from test_store_preflight import minimal_span, write_doc
 
 from relatetrace.ingest import ingest_file
 from relatetrace.otlp import validate_blob_hash
 from relatetrace.store import driver
-from test_store_preflight import minimal_span, write_doc
 
 FIXTURE = "fixtures/synthetic_runs.otlp.json"
 
@@ -20,7 +20,8 @@ def connect(relate_server):
 def expected_fixture_hashes():
     import json
 
-    doc = json.load(open(FIXTURE, encoding="utf-8"))
+    with open(FIXTURE, encoding="utf-8") as handle:
+        doc = json.load(handle)
     payloads = []
     for resource in doc["resourceSpans"]:
         for scope in resource["scopeSpans"]:

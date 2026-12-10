@@ -3,6 +3,15 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
+
+BLOB_HASH_RE = re.compile(r"^[0-9a-f]{64}$")
+
+
+def validate_blob_hash(value):
+    if not BLOB_HASH_RE.fullmatch(value or ""):
+        raise ValueError(f"blob hash must be 64 lowercase hex characters: {value!r}")
+    return value
 
 
 class OtlpValidationError(ValueError):
