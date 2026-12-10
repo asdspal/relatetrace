@@ -99,6 +99,18 @@ relate --database store/relatetrace --read-only --json "MATCH (s:Span) RETURN co
 The count prints 22 spans. `scripts/cold_clone_check.sh` automates exactly
 these steps and prints the elapsed time.
 
+### Concurrency claim scope
+
+The write-completion claim is scoped to the arms that achieved it: **150 of
+150 acknowledged writes were stored, with zero exhausted transactions, in the
+plain arm and the hot-counter budget-20 arm only** (`results/concurrency.json`).
+The hot-counter budget-5 arm is a different result and is reported, not
+claimed: 146 of 150 acknowledged, with 110 retried operations and 4 exhausted
+transactions — each named in the writers output. At budget 20, the same hot
+counter retried 86 operations and exhausted none. The budget-5 outcome is
+what the retry budget is for: it demonstrates exhaustion being surfaced
+rather than hidden.
+
 ## AI tool use
 
 This repository was planned and implemented with AI assistance: Devin
@@ -126,7 +138,7 @@ store, and the demo never calls an LLM.
 - The demo input is a synthetic fixture generated for this project (A-003);
   real-trace compatibility is untested. The ingest claim is the fixture
   contract, documented in [docs/compatibility.md](docs/compatibility.md)
-  (OD-004).
+  (OD-004). No other OTLP producer has been validated.
 - Span times are stored at millisecond precision (`started_ms`); spans inside
   the same millisecond order by `seq` and span ID, so windows over them are a
   precision caveat, not exact timing.
