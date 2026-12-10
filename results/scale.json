@@ -1,0 +1,126 @@
+{
+  "sizes": {
+    "1633": {
+      "build_wall_s": 2.024,
+      "guardrail": {
+        "bound": {
+          "ah": "8f5bf818feb884ee",
+          "run": "scale1633-r0000",
+          "tool": "run_tests"
+        },
+        "operators": [
+          "EagerAggregation",
+          "NodeIndexSeek"
+        ],
+        "rows": [
+          1,
+          2
+        ]
+      },
+      "guardrail_measurement_valid": true,
+      "guardrail_p95_ms": 2.131,
+      "guardrail_samples_ms": [
+        15.579,
+        2.078,
+        2.131,
+        1.914,
+        1.666,
+        1.788,
+        1.984,
+        1.974,
+        1.768,
+        1.837,
+        1.705,
+        1.76,
+        1.711,
+        1.774,
+        1.802,
+        2.009,
+        1.78,
+        1.849,
+        2.099,
+        2.123
+      ],
+      "serve_rss_kb": 35732,
+      "span_count": 1633,
+      "window": {
+        "bound": {
+          "repeats": 3,
+          "run": "scale1633-r0000",
+          "window_ms": 60000
+        },
+        "operators": [
+          "ProduceResults",
+          "EagerAggregation",
+          "Expand"
+        ],
+        "rows": [
+          14,
+          14,
+          72
+        ]
+      }
+    },
+    "16330": {
+      "build_wall_s": 22.73,
+      "guardrail": {
+        "bound": {
+          "ah": "8f5bf818feb884ee",
+          "run": "scale16330-r0000",
+          "tool": "run_tests"
+        },
+        "operators": [
+          "EagerAggregation",
+          "NodeIndexSeek"
+        ],
+        "rows": [
+          1,
+          2
+        ]
+      },
+      "guardrail_measurement_valid": true,
+      "guardrail_p95_ms": 3.859,
+      "guardrail_samples_ms": [
+        31.284,
+        2.943,
+        2.633,
+        2.393,
+        2.39,
+        2.685,
+        2.606,
+        2.53,
+        2.852,
+        2.943,
+        2.786,
+        2.646,
+        2.825,
+        2.938,
+        2.81,
+        2.721,
+        2.85,
+        3.448,
+        3.859,
+        2.765
+      ],
+      "serve_rss_kb": 98052,
+      "span_count": 16330,
+      "window": {
+        "bound": {
+          "repeats": 3,
+          "run": "scale16330-r0000",
+          "window_ms": 60000
+        },
+        "operators": [
+          "ProduceResults",
+          "EagerAggregation",
+          "Expand"
+        ],
+        "rows": [
+          14,
+          14,
+          72
+        ]
+      }
+    }
+  }
+}

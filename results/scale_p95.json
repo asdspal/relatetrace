@@ -1,0 +1,8 @@
+{
+  "decision_ref": null,
+  "measured": "3.859 ms",
+  "measurement_valid": true,
+  "target": "200 ms (ASSUMPTION threshold, R-025)",
+  "target_met": true,
+  "test": "T-025-p95"
+}
