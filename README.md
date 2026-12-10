@@ -83,6 +83,22 @@ fixture runs (22 spans). It is inspectable read-only beside a live writer,
 and its SHA-256 is stable across read-only opens (`results/store_hash.json`).
 Concurrency evidence lives in `results/concurrency.json`.
 
+A fresh clone can be verified end to end with the cold-clone check, which
+uses only the commands above plus `git clone`:
+
+```sh
+git clone <clone-url> relatetrace
+cd relatetrace
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt -r requirements-dev.txt
+bash scripts/install_relate.sh
+relate --database store/relatetrace --read-only --json "MATCH (s:Span) RETURN count(s) AS n"
+```
+
+The count prints 22 spans. `scripts/cold_clone_check.sh` automates exactly
+these steps and prints the elapsed time.
+
 ## AI tool use
 
 This repository was planned and implemented with AI assistance: Devin
