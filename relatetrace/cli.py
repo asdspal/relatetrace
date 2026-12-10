@@ -302,6 +302,7 @@ def main(argv=None) -> int:
     ingest_parser.add_argument("file")
     ingest_parser.add_argument("--format", choices=["table", "json"], default="table")
     ingest_parser.add_argument("--adapter", default=None, help="ingest adapter name; default auto-detect")
+    ingest_parser.add_argument("--bulk", default=None, metavar="STORE", help="bulk-build a NEW store via relate import instead of streaming ingest")
     motifs_parser = sub.add_parser("motifs")
     motifs_parser.add_argument("--format", choices=["table", "json"], default="table")
     motifs_parser.add_argument("--runs", default=None, help="comma-separated explicit run list")
@@ -332,6 +333,17 @@ def main(argv=None) -> int:
     if args.command == "healthcheck":
         return healthcheck()
     if args.command == "ingest":
+        if args.bulk:
+            from .bulk import BulkImportError, bulk_ingest
+            try:
+                summary = bulk_ingest(args.file, args.bulk, adapter=args.adapter)
+            except BulkImportError as exc:
+                print(f"bulk import failed: {exc}. Exit 1.", file=sys.stderr)
+                return 1
+            print(f"bulk imported {summary['spans']} spans, {summary['runs']} runs "
+                  f"({summary['adapter']}) -> {args.bulk}")
+            print("note: args/result stored inline in bulk stores; no ContentBlob nodes (specs S3)")
+            return 0
         return ingest(args.file, args.format, adapter=args.adapter)
     if args.command == "motifs":
         runs = sorted(args.runs.split(",")) if args.runs else None
@@ -354,6 +366,7 @@ def main(argv=None) -> int:
         return guardrail_command(args.request_file)
     if args.command == "embed":
         import relate
+
         from .similar import embed_store
         try:
             connection = relate.connect(args.database)
@@ -368,6 +381,7 @@ def main(argv=None) -> int:
         return 0
     if args.command == "similar":
         import relate
+
         from .similar import similar_spans
         try:
             connection = relate.connect(args.database, read_only=True)

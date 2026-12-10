@@ -169,7 +169,7 @@ def _openinference_parse(doc):
             "attrs": json.dumps(leftover, sort_keys=True) if leftover else None,
             "name": source.get("name"),
         })
-    return rows, {}, {}
+    return rows, [], []
 
 
 def _openinference_disclosure():

@@ -1,13 +1,11 @@
 """IM5/R-106: vector similarity end-to-end on a scratch store."""
-import json
 import os
-import shutil
 
 import pytest
 
 relate = pytest.importorskip("relate")
 
-from relatetrace.embed import embed, span_text
+from relatetrace.embed import embed
 from relatetrace.ingest import ingest_file
 from relatetrace.similar import embed_store, similar_spans
 from relatetrace.store import driver
