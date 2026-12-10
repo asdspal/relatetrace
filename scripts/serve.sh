@@ -13,11 +13,19 @@ if [ "$SAFE_MODE" = "1" ]; then
   safe_flag="--safe"
 fi
 
-exec relate serve \
-  --database "$RELATE_DATABASE" \
-  --bolt "$BOLT_PORT" \
-  --mcp "$MCP_PORT" \
-  --auth "$AUTH" \
-  --host 127.0.0.1 \
-  --query-timeout-secs "$QUERY_TIMEOUT" \
+args=(
+  --database "$RELATE_DATABASE"
+  --bolt "$BOLT_PORT"
+  --mcp "$MCP_PORT"
+  --auth "$AUTH"
+  --host 127.0.0.1
+  --query-timeout-secs "$QUERY_TIMEOUT"
   "$safe_flag"
+)
+
+if [ "${1:-}" = "--print-args" ]; then
+  echo relate serve "${args[@]}"
+  exit 0
+fi
+
+exec relate serve "${args[@]}"
