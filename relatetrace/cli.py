@@ -322,6 +322,12 @@ def main(argv=None) -> int:
     export_parser.add_argument("--format", choices=["explorer"], default="explorer")
     export_parser.add_argument("--database", required=True, help="store path, opened read-only")
     export_parser.add_argument("-o", "--out", required=True, help="output HTML path")
+    embed_parser = sub.add_parser("embed")
+    embed_parser.add_argument("--database", required=True)
+    similar_parser = sub.add_parser("similar")
+    similar_parser.add_argument("--database", required=True)
+    similar_parser.add_argument("--span", required=True)
+    similar_parser.add_argument("--k", type=int, default=5)
     args = parser.parse_args(argv)
     if args.command == "healthcheck":
         return healthcheck()
@@ -346,6 +352,36 @@ def main(argv=None) -> int:
         return writers_command(args.writers, args.txs, args.budget, args.hot, args.out)
     if args.command == "guardrail":
         return guardrail_command(args.request_file)
+    if args.command == "embed":
+        import relate
+        from .similar import embed_store
+        try:
+            connection = relate.connect(args.database)
+            try:
+                written = embed_store(connection)
+            finally:
+                connection.close()
+        except (OSError, RuntimeError, ValueError) as exc:
+            print(f"embed failed: {exc}. Exit 1.", file=sys.stderr)
+            return 1
+        print(f"embedded {written} spans (deterministic lexical vectors, dim 256)")
+        return 0
+    if args.command == "similar":
+        import relate
+        from .similar import similar_spans
+        try:
+            connection = relate.connect(args.database, read_only=True)
+            try:
+                rows = similar_spans(connection, args.span, k=args.k)
+            finally:
+                connection.close()
+        except (OSError, RuntimeError, ValueError) as exc:
+            print(f"similar failed: {exc}. Exit 1.", file=sys.stderr)
+            return 1
+        print(f"approximate lexical similarity to {args.span} (deterministic embedder):")
+        for row in rows:
+            print(f"  {row['score']:.4f}  {row['span_id']}  {row.get('kind') or ''}  {row.get('name') or ''}")
+        return 0
     if args.command == "export":
         from .exporter import export_store
         try:

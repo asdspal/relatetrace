@@ -1,0 +1,17 @@
+{
+ "spike": "vector capability on pinned Relate 1.6.0",
+ "date": "2026-12-10",
+ "results": {
+  "create_vector_index_neo4j_spelling": "accepted",
+  "search_clause": "syntax error - SEARCH does not exist in 1.6.0 (unreleased upstream)",
+  "queryNodes_procedure": "works - rows returned with scores",
+  "insert_list_param": "accepted",
+  "roundtrip_fidelity": "exact for tested values",
+  "cosine_ranking": "correct ordering (self=1.0, partial=0.7289, orthogonal=0.5)"
+ },
+ "decision": "GO - R-106 implementable via db.index.vector.queryNodes on pinned 1.6.0",
+ "caveats": [
+  "queryNodes deprecated upstream in favor of SEARCH - migration risk on upgrade, adapter layer must isolate",
+  "float16 storage rounding for values not exactly representable - embedder quantizes"
+ ]
+}
