@@ -35,10 +35,15 @@ def test_budget5_exhaustion_reported():
 
 
 def test_compatibility_limit_stated():
+    """IM1 NOTE (improvements branch): R-101 changed what is tested. The MVP
+    pinned the phrase "real-trace compatibility is untested"; that limitation
+    no longer holds (SDK-generated OTLP verified). The test now pins the
+    replacement honesty contract: scope must state what IS validated and
+    what is not - it must never quietly drop the residual limitation."""
     text = readme().lower()
     assert "fixture contract" in text
-    assert "untested" in text
-    assert "real-trace compatibility is untested" in text
+    assert "no third-party producer validated" in text
+    assert "sdk-generated" in text
 
 
 def test_readme_figures_match_concurrency_json():

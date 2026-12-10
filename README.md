@@ -76,6 +76,33 @@ store and proves the store is byte-identical before and after. No API key,
 LLM, or paid service is involved. On the build machine one run takes about
 two seconds.
 
+### Explorer export (improvements branch)
+
+```sh
+python -m relatetrace export --database store/relatetrace -o explorer.html
+```
+
+writes one self-contained HTML file: runs panel, graph canvas with the span
+hierarchy, motif findings overlay, and a detail panel per span. The artifact
+is byte-identical for a fixed store, carries no network references, and opens
+offline in any browser.
+
+### Real-trace ingest (improvements branch)
+
+```sh
+python -m relatetrace ingest path/to/trace.otlp.json            # auto-detect
+python -m relatetrace ingest trace.json --adapter otlp_openinference
+```
+
+The `otlp_openinference` adapter ingests real OTLP/JSON (OpenTelemetry GenAI
+/ OpenInference attributes): one traceId becomes one run, span kinds map
+through a documented lossy table, and every unmapped attribute is preserved
+in a span `attrs` property. Verified against an SDK-generated fixture
+(`tests/fixtures/otlp/sdk_generated.otlp.json`, produced by the OpenTelemetry
+Python SDK). Auto-detection keys on `openinference.span.kind`; gen_ai-only
+documents need the explicit flag. Per-field lossless/lossy disclosure is
+generated into [docs/compatibility.md](docs/compatibility.md).
+
 ## Store
 
 The committed directory store `store/relatetrace` holds the nine synthetic
@@ -136,11 +163,14 @@ store, and the demo never calls an LLM.
 
 ## Limitations
 
-- The demo input is a synthetic fixture generated for this project (A-003);
-  real-trace compatibility is untested. The ingest claim is the
-  fixture contract, documented in
-  [docs/compatibility.md](docs/compatibility.md) (OD-004). No other OTLP
-  producer has been validated.
+- The demo input is a synthetic fixture generated for this project (A-003).
+  On the improvements branch, real OTLP/JSON ingest is verified against an
+  SDK-generated fixture from the OpenTelemetry Python SDK - one producer
+  shape, verified; no third-party producer validated yet. The ingest claim
+  remains the fixture contract (OD-004); the adapter extends it, documented
+  in [docs/compatibility.md](docs/compatibility.md). Claim-dependent
+  motifs cannot fire on pure OTLP input because OTLP carries no claim or
+  constraint concept.
 - Span times are stored at millisecond precision (`started_ms`); spans inside
   the same millisecond order by `seq` and span ID, so windows over them are a
   precision caveat, not exact timing.
