@@ -1,0 +1,35 @@
+"""Relate Bolt driver helpers and schema bootstrap."""
+from __future__ import annotations
+
+import os
+
+from neo4j import GraphDatabase
+
+SPAN_KEY_DDL = (
+    "CREATE CONSTRAINT span_key IF NOT EXISTS FOR (s:Span) "
+    "REQUIRE (s.run_id, s.span_id) IS NODE KEY"
+)
+SPAN_SEQ_DDL = (
+    "CREATE CONSTRAINT span_seq IF NOT EXISTS FOR (s:Span) "
+    "REQUIRE (s.run_id, s.seq) IS UNIQUE"
+)
+
+
+def driver():
+    url = os.environ.get("RELATE_BOLT_URL", "bolt://127.0.0.1:7687")
+    auth_value = os.environ.get("RELATE_AUTH")
+    if not auth_value:
+        raise RuntimeError("RELATE_AUTH is not set")
+    user, password = auth_value.split(":", 1)
+    return GraphDatabase.driver(
+        url,
+        auth=(user, password),
+        connection_timeout=2.0,
+        connection_acquisition_timeout=2.0,
+    )
+
+
+def init_schema(bolt_driver):
+    with bolt_driver.session() as session:
+        session.run(SPAN_KEY_DDL).consume()
+        session.run(SPAN_SEQ_DDL).consume()

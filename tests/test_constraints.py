@@ -1,7 +1,5 @@
 import os
 
-import pytest
-
 from relatetrace.store import driver, init_schema
 
 
@@ -9,7 +7,7 @@ def count_spans(session):
     return session.run("MATCH (s:Span) RETURN count(s) AS n").single()["n"]
 
 
-def test_duplicate_span_key_and_seq_are_refused_over_bolt(relate_server, capsys):
+def test_duplicate_span_key_and_seq_are_refused_over_bolt(relate_server):
     os.environ["RELATE_BOLT_URL"] = f"bolt://127.0.0.1:{relate_server.bolt_port}"
     os.environ["RELATE_AUTH"] = relate_server.auth
     bolt_driver = driver()
@@ -42,6 +40,3 @@ def test_duplicate_span_key_and_seq_are_refused_over_bolt(relate_server, capsys)
         bolt_driver.close()
     print(f"key_error_class={type(key_error).__name__}")
     print(f"seq_error_class={type(seq_error).__name__}")
-    captured = capsys.readouterr()
-    assert "key_error_class=" in captured.out
-    assert "seq_error_class=" in captured.out
