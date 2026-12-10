@@ -59,3 +59,13 @@ def existing_run_ids(bolt_driver, run_ids):
             run_ids=list(run_ids),
         )
         return {row["run_id"] for row in result}
+
+
+def open_read_only(path):
+    """Open a directory store read-only through the relate binding (D-002).
+
+    A missing path is an error and is never created.
+    """
+    import relate
+
+    return relate.connect(str(path), read_only=True)

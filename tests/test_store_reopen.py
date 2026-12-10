@@ -54,7 +54,7 @@ def test_readonly_open_of_missing_path_errors_and_creates_nothing(tmp_path):
 
 
 def test_readonly_count_matches_bolt_count(served):
-    server, store = served
+    _server, store = served
     bolt_driver = driver()
     with bolt_driver.session() as session:
         bolt_count = session.run("MATCH (s:Span) RETURN count(s) AS n").single()["n"]
