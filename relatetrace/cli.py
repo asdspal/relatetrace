@@ -318,6 +318,10 @@ def main(argv=None) -> int:
     guardrail_parser = sub.add_parser("guardrail")
     guardrail_parser.add_argument("--request-file", required=True)
     sub.add_parser("demo")
+    export_parser = sub.add_parser("export")
+    export_parser.add_argument("--format", choices=["explorer"], default="explorer")
+    export_parser.add_argument("--database", required=True, help="store path, opened read-only")
+    export_parser.add_argument("-o", "--out", required=True, help="output HTML path")
     args = parser.parse_args(argv)
     if args.command == "healthcheck":
         return healthcheck()
@@ -342,6 +346,17 @@ def main(argv=None) -> int:
         return writers_command(args.writers, args.txs, args.budget, args.hot, args.out)
     if args.command == "guardrail":
         return guardrail_command(args.request_file)
+    if args.command == "export":
+        from .exporter import export_store
+        try:
+            export = export_store(args.database, args.out)
+        except (OSError, RuntimeError, ValueError) as exc:
+            print(f"export failed: {exc}. Exit 1.", file=sys.stderr)
+            return 1
+        counts = export["counts"]
+        print(f"exported {counts['spans']} spans, {counts['runs']} runs, "
+              f"{counts['edges']} edges, {len(export['findings'])} findings -> {args.out}")
+        return 0
     if args.command == "demo":
         from .demo import main as demo_main
 
