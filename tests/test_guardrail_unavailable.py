@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import time
 
-import pytest
 from conftest import DeadListener
 
 from relatetrace.guardrail import STATUSES, check
