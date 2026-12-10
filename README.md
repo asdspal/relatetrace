@@ -46,28 +46,89 @@ through `DERIVED_FROM`.
 
 ## Setup
 
-Skeleton sentence; content lands in the setup section.
+Requires Linux x86_64 (the platform every measurement ran on), Python 3.13,
+and network access for the one-time dependency install.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt -r requirements-dev.txt
+bash scripts/install_relate.sh
+```
+
+`scripts/install_relate.sh` downloads the pinned Relate 1.6.0 binary, checks
+its SHA-256 against the signed sums, and installs it into `~/.local/bin`.
+Network access is an install prerequisite (OD-011): after the install, the
+demo and every measurement run fully offline.
 
 ## Demo
 
-Skeleton sentence; content lands in the demo section.
+```sh
+export DO_NOT_TRACK=1
+bash scripts/demo.sh
+```
+
+The demo writes only to a scratch store in `/tmp` (removed on exit), ingests
+the synthetic fixture through a local serve, runs contended writers, prints
+the motif findings, and replays one failed tool call through the fail-closed
+guardrail. It finishes with a read-only Cypher inspection of the committed
+store and proves the store is byte-identical before and after. No API key,
+LLM, or paid service is involved. On the build machine one run takes about
+two seconds.
 
 ## Store
 
-Skeleton sentence; content lands in the store section.
+The committed directory store `store/relatetrace` holds the nine synthetic
+fixture runs (22 spans). It is inspectable read-only beside a live writer,
+and its SHA-256 is stable across read-only opens (`results/store_hash.json`).
+Concurrency evidence lives in `results/concurrency.json`.
 
 ## AI tool use
 
-Skeleton sentence; content lands in the AI-use section.
+This repository was planned and implemented with AI assistance: Devin
+(Cognition) worked through the blueprint, system design, and implementation
+stages — writing the tests first, the implementations, the measurements, and
+this documentation — with operator review at each milestone. The product
+itself makes no live model call: detection is deterministic Cypher over the
+store, and the demo never calls an LLM.
 
 ## Third-party tools
 
-Skeleton sentence; content lands in the tools section.
+- Relate 1.6.0 — the graph store, Bolt server, and MCP server under test
+- relate-db — the embedded Python binding used for read-only opens
+- neo4j — the Bolt driver used as the client to Relate (OD-006)
+- pytest — the test runner
+- ruff — linting
+- PyYAML — configuration parsing
+- jsonschema — fixture validation
+- openapi-spec-validator — the guardrail OpenAPI contract check
+- SQLite (Python standard library) — the in-memory reference database the
+  schema contract test uses as an independent oracle
 
 ## Limitations
 
-Skeleton sentence; content lands in the limitations section.
+- The demo input is a synthetic fixture generated for this project (A-003);
+  real-trace compatibility is untested. The ingest claim is the fixture
+  contract, documented in [docs/compatibility.md](docs/compatibility.md)
+  (OD-004).
+- Span times are stored at millisecond precision (`started_ms`); spans inside
+  the same millisecond order by `seq` and span ID, so windows over them are a
+  precision caveat, not exact timing.
+- Install needs network access once, for the pinned Python packages and the
+  verified Relate binary (OD-011); everything after the install is offline.
+- Memory-exhaustion behavior is untested: the bounded probe finished inside
+  its 2 GiB cap, so the engine never hit pressure (`results/exhaustion.json`).
+- Guardrail enforcement lives in the demo harness only (A-008): the MCP query
+  supplies evidence, and the harness applies the block. Nothing enforces
+  inside an agent you do not control.
+- Platform scope is Linux x86_64 (A-102); no other platform was run.
+- Relate `--safe` mode as documented does not enforce through the MCP path in
+  Relate 1.6.0 — measured in `results/safe_mode.json` (`target_met: false`).
+  Protection comes from the read-only serve instead.
 
 ## Telemetry
 
-Skeleton sentence; content lands in the telemetry section.
+RelateTrace itself emits no telemetry. For the third-party tools, set
+`DO_NOT_TRACK=1` before running the demo (D-013); the demo script exports it
+as well. This is a configuration requirement — no claim is made about its
+effect on any vendor's telemetry behavior.
