@@ -44,11 +44,10 @@ class RelateServer:
                 self.process.wait(timeout=5)
 
 
-@pytest.fixture
-def relate_server(tmp_path):
+def launch_relate(store):
+    """Seed the skeleton marker and start serve on free loopback ports."""
     relate_bin = os.environ.get("RELATE_BIN") or shutil.which("relate")
     assert relate_bin, "relate binary is not on PATH"
-    store = tmp_path / "store"
     seed = subprocess.run(
         [relate_bin, "--database", str(store), "--json", MARKER_WRITE],
         text=True,
@@ -88,7 +87,12 @@ def relate_server(tmp_path):
         process.kill()
         out, err = process.communicate()
         raise AssertionError(f"serve did not open MCP port: {out}{err}")
-    server = RelateServer(process, store, bolt_port, mcp_port, auth)
+    return RelateServer(process, store, bolt_port, mcp_port, auth)
+
+
+@pytest.fixture
+def relate_server(tmp_path):
+    server = launch_relate(tmp_path / "store")
     try:
         yield server
     finally:
