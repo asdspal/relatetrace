@@ -16,7 +16,7 @@ def _properties(row):
 def ingest_file(path, bolt_driver):
     with open(path, encoding="utf-8") as handle:
         doc = json.load(handle)
-    spans, _claims, _constraints = parse_otlp(doc)
+    spans, claims, constraints = parse_otlp(doc)
     run_ids = list(OrderedDict((row["run_id"], None) for row in spans))
     existing = existing_run_ids(bolt_driver, run_ids)
     if existing:
@@ -27,6 +27,14 @@ def ingest_file(path, bolt_driver):
     grouped = OrderedDict((run_id, []) for run_id in run_ids)
     for row in spans:
         grouped[row["run_id"]].append(_properties(row))
+    claims_by_run = {run_id: [] for run_id in run_ids}
+    for claim in claims:
+        row = dict(claim)
+        row["verified"] = row["verified"] == "true"
+        claims_by_run[row["run_id"]].append(row)
+    constraints_by_run = {run_id: [] for run_id in run_ids}
+    for constraint in constraints:
+        constraints_by_run[constraint["run_id"]].append(constraint)
 
     written = {"runs": 0, "spans": 0}
     with bolt_driver.session() as session:
@@ -59,6 +67,48 @@ def ingest_file(path, bolt_driver):
                     "MATCH (right:Span {run_id: $run_id, span_id: pair[1]}) "
                     "CREATE (left)-[:FOLLOWED_BY]->(right)",
                     pairs=followed_pairs,
+                    run_id=run_id,
+                ).consume()
+                claim_rows = claims_by_run[run_id]
+                tx.run(
+                    "UNWIND $rows AS row CREATE (c:Claim) "
+                    "SET c += {run_id: row.run_id, claim_id: row.claim_id, "
+                    "text: row.text, verified: row.verified}",
+                    rows=claim_rows,
+                ).consume()
+                tx.run(
+                    "UNWIND $rows AS row "
+                    "MATCH (c:Claim {run_id: $run_id, claim_id: row.claim_id}) "
+                    "MATCH (s:Span {run_id: $run_id, span_id: row.span_id}) "
+                    "CREATE (c)-[:EMITTED_BY]->(s)",
+                    rows=claim_rows,
+                    run_id=run_id,
+                ).consume()
+                tx.run(
+                    "UNWIND $rows AS row "
+                    "MATCH (c:Claim {run_id: $run_id, claim_id: row.claim_id}) "
+                    "MATCH (s:Span {run_id: $run_id, span_id: row.derived_from_span_id}) "
+                    "CREATE (c)-[:DERIVED_FROM]->(s)",
+                    rows=[row for row in claim_rows if row.get("derived_from_span_id")],
+                    run_id=run_id,
+                ).consume()
+                constraint_rows = constraints_by_run[run_id]
+                tx.run(
+                    "UNWIND $rows AS row CREATE (k:Constraint) "
+                    "SET k += {run_id: row.run_id, id: row.constraint_id, text: row.text}",
+                    rows=constraint_rows,
+                ).consume()
+                carry_rows = [
+                    {"span_id": span_id, "constraint_id": row["constraint_id"]}
+                    for row in constraint_rows
+                    for span_id in row["carrier_span_ids"]
+                ]
+                tx.run(
+                    "UNWIND $rows AS row "
+                    "MATCH (s:Span {run_id: $run_id, span_id: row.span_id}) "
+                    "MATCH (k:Constraint {run_id: $run_id, id: row.constraint_id}) "
+                    "CREATE (s)-[:CARRIES_CONSTRAINT]->(k)",
+                    rows=carry_rows,
                     run_id=run_id,
                 ).consume()
                 tx.commit()

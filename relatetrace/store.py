@@ -14,6 +14,15 @@ SPAN_SEQ_DDL = (
     "REQUIRE (s.run_id, s.seq) IS UNIQUE"
 )
 
+CLAIM_KEY_DDL = (
+    "CREATE CONSTRAINT claim_key IF NOT EXISTS FOR (c:Claim) "
+    "REQUIRE (c.run_id, c.claim_id) IS NODE KEY"
+)
+CONSTRAINT_KEY_DDL = (
+    "CREATE CONSTRAINT constraint_key IF NOT EXISTS FOR (k:Constraint) "
+    "REQUIRE (k.run_id, k.id) IS NODE KEY"
+)
+
 
 def driver():
     url = os.environ.get("RELATE_BOLT_URL", "bolt://127.0.0.1:7687")
@@ -33,6 +42,8 @@ def init_schema(bolt_driver):
     with bolt_driver.session() as session:
         session.run(SPAN_KEY_DDL).consume()
         session.run(SPAN_SEQ_DDL).consume()
+        session.run(CLAIM_KEY_DDL).consume()
+        session.run(CONSTRAINT_KEY_DDL).consume()
 
 
 
