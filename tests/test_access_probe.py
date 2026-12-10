@@ -14,7 +14,7 @@ from relatetrace.queries import WINDOW_QUERY
 from relatetrace.store import driver
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "results" / "access_probe.json"
+RESULTS = Path(os.environ.get("RELATETRACE_RESULTS_DIR", ROOT / "results")) / "access_probe.json"
 GUARDRAIL_STATEMENT = (
     "MATCH (s:Span {run_id: $run, tool_name: $tool, args_hash: $ah, status: 'ERROR'}) "
     "RETURN count(s) AS prior_failures, collect(s.error_type)[0] AS error_type LIMIT 10"
