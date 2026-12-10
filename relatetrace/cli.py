@@ -15,6 +15,8 @@ from .otlp import OtlpValidationError
 from .store import driver
 from .writers import print_writer_summary, write_arm, write_evidence
 
+GUARDRAIL_REQUEST_KEYS = ("run", "tool", "ah")
+
 
 def healthcheck() -> int:
     url = os.environ.get("RELATE_MCP_URL", "http://127.0.0.1:7475/mcp")
@@ -228,6 +230,67 @@ def writers_command(writers, txs, budget, hot, out_path) -> int:
     return code
 
 
+def guardrail_command(request_file) -> int:
+    import re
+
+    import jsonschema
+
+    from .guardrail import check
+
+    try:
+        with open(request_file, encoding="utf-8") as handle:
+            request = json.load(handle)
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"argument-validation error: cannot read the request file: {exc}", file=sys.stderr)
+        return 2
+    if not isinstance(request, dict):
+        print("argument-validation error: the request file must hold one JSON object", file=sys.stderr)
+        return 2
+    unknown = sorted(set(request) - set(GUARDRAIL_REQUEST_KEYS))
+    if unknown:
+        print(f"argument-validation error: unknown request key {' '.join(unknown)}", file=sys.stderr)
+        return 2
+    missing = [key for key in GUARDRAIL_REQUEST_KEYS if key not in request]
+    if missing:
+        print(f"argument-validation error: missing request key {' '.join(missing)}", file=sys.stderr)
+        return 2
+    schema = {
+        "type": "object",
+        "required": ["run", "tool", "ah"],
+        "additionalProperties": False,
+        "properties": {
+            "run": {"type": "string", "minLength": 1, "maxLength": 200},
+            "tool": {"type": "string", "minLength": 1, "maxLength": 200},
+            "ah": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+        },
+    }
+    try:
+        jsonschema.validate(request, schema)
+    except jsonschema.ValidationError as exc:
+        print(f"argument-validation error: {exc.message}", file=sys.stderr)
+        return 2
+    if not re.fullmatch(r"[0-9a-f]{16}", request["ah"]):
+        print("argument-validation error: ah must be 16 lowercase hex characters", file=sys.stderr)
+        return 2
+    mcp_url = os.environ.get("RELATE_MCP_URL", "http://127.0.0.1:7475/mcp")
+    auth = os.environ.get("RELATE_AUTH")
+    if not auth:
+        print("RELATE_AUTH is not set", file=sys.stderr)
+        return 2
+    invocations = []
+    outcome = check(
+        request["run"],
+        request["tool"],
+        request["ah"],
+        mcp_url=mcp_url,
+        auth=auth,
+        invoke=lambda: invocations.append(1),
+    )
+    outcome["invocations"] = len(invocations)
+    print(json.dumps(outcome, sort_keys=True))
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="relatetrace")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -248,6 +311,8 @@ def main(argv=None) -> int:
     writers_parser.add_argument("--hot", action="store_true")
     writers_parser.add_argument("--out", default=None)
     writers_parser.add_argument("--evidence", default=None, help="run the three arms and write the evidence JSON")
+    guardrail_parser = sub.add_parser("guardrail")
+    guardrail_parser.add_argument("--request-file", required=True)
     args = parser.parse_args(argv)
     if args.command == "healthcheck":
         return healthcheck()
@@ -270,4 +335,6 @@ def main(argv=None) -> int:
             print(f"evidence written to {args.evidence}")
             return 0
         return writers_command(args.writers, args.txs, args.budget, args.hot, args.out)
+    if args.command == "guardrail":
+        return guardrail_command(args.request_file)
     return 2

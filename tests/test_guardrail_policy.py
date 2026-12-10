@@ -12,7 +12,7 @@ from conftest import launch_relate
 
 from relatetrace.guardrail import check
 from relatetrace.ingest import ingest_file
-from relatetrace.mcp import read_cypher
+from relatetrace.mcp import call_tool
 from relatetrace.store import driver
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,7 +59,14 @@ def test_wrong_credential_returns_401(served):
 
 
 def test_create_through_read_cypher_refused(served):
-    result = read_cypher(served.mcp_url, served.auth, "CREATE (:Nope {x: 1})", timeout_s=2.0)
+    envelope = call_tool(
+        served.mcp_url,
+        served.auth,
+        "read_cypher",
+        {"statement": "CREATE (:Nope {x: 1})", "parameters": {}, "timeout_seconds": 2},
+        timeout_s=2.0,
+    )
+    result = envelope.get("result", {})
     assert result.get("isError") is True
     assert "Only MATCH queries are allowed" in json.dumps(result)
 
@@ -98,8 +105,7 @@ def _args_hash_for(server, run_id):
     bolt_driver = driver()
     with bolt_driver.session() as session:
         row = session.run(
-            "MATCH (s:Span {run_id: $run, status: 'ERROR'})-[:READ_BLOB]->(b:ContentBlob) "
-            "RETURN b.hash AS hash LIMIT 1",
+            "MATCH (s:Span {run_id: $run, status: 'ERROR'}) RETURN s.args_hash AS hash LIMIT 1",
             run=run_id,
         ).single()
     bolt_driver.close()
@@ -114,7 +120,8 @@ def test_ports_bound_to_loopback_only(served):
         lines = [line for line in out.splitlines() if f":{port}" in line]
         assert lines, f"port {port} not listening"
         for line in lines:
-            assert "127.0.0.1" in line and "0.0.0.0" not in line and "[::]" not in line, line
+            local = line.split()[3]
+            assert local.startswith("127.0.0.1:"), line
 
 
 def test_guardrail_source_names_no_write_tools():
