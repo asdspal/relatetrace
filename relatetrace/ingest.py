@@ -7,6 +7,14 @@ from collections import OrderedDict
 from itertools import pairwise
 
 from .otlp import parse_otlp, validate_blob_hash
+
+
+class RunExistsError(ValueError):
+    def __init__(self, run_ids):
+        self.run_ids = sorted(run_ids)
+        super().__init__(
+            "run already exists, refusing whole file: " + ", ".join(self.run_ids)
+        )
 from .store import existing_run_ids, init_schema
 
 
@@ -21,8 +29,7 @@ def ingest_file(path, bolt_driver):
     run_ids = list(OrderedDict((row["run_id"], None) for row in spans))
     existing = existing_run_ids(bolt_driver, run_ids)
     if existing:
-        names = ", ".join(sorted(existing))
-        raise ValueError(f"run already exists, refusing whole file: {names}")
+        raise RunExistsError(existing)
 
     init_schema(bolt_driver)
     grouped = OrderedDict((run_id, []) for run_id in run_ids)
@@ -37,7 +44,15 @@ def ingest_file(path, bolt_driver):
     for constraint in constraints:
         constraints_by_run[constraint["run_id"]].append(constraint)
 
-    written = {"runs": 0, "spans": 0}
+    stats = {
+        "runs": 0,
+        "spans": 0,
+        "claims": len(claims),
+        "constraints": len(constraints),
+        "payloads": 0,
+        "raw_bytes": 0,
+    }
+    blob_bytes = {}
     with bolt_driver.session() as session:
         for run_id, rows in grouped.items():
             tx = session.begin_transaction()
@@ -121,12 +136,16 @@ def ingest_file(path, bolt_driver):
                         blob_hash = validate_blob_hash(
                             hashlib.sha256(text.encode()).hexdigest()
                         )
+                        size = len(text.encode())
+                        stats["payloads"] += 1
+                        stats["raw_bytes"] += size
+                        blob_bytes.setdefault(blob_hash, size)
                         payload_rows.append(
                             {
                                 "span_id": row["span_id"],
                                 "hash": blob_hash,
                                 "text": text,
-                                "bytes": len(text.encode()),
+                                "bytes": size,
                                 "edge": edge,
                             }
                         )
@@ -146,6 +165,8 @@ def ingest_file(path, bolt_driver):
             except Exception:
                 tx.close()
                 raise
-            written["runs"] += 1
-            written["spans"] += len(rows)
-    return written
+            stats["runs"] += 1
+            stats["spans"] += len(rows)
+    stats["unique_blobs"] = len(blob_bytes)
+    stats["unique_bytes"] = sum(blob_bytes.values())
+    return stats
