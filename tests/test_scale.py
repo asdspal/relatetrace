@@ -217,5 +217,5 @@ def test_scale_results_file():
             assert key not in data, f"outcome key {key} nested in scale.json"
     p95_data = json.loads((RESULTS_DIR / "scale_p95.json").read_text(encoding="utf-8"))
     assert p95_data["test"] == "T-025-p95"
-    assert set(("test", "measured", "target", "target_met", "decision_ref")) <= set(p95_data)
+    assert {"test", "measured", "target", "target_met", "decision_ref"} <= set(p95_data)
     assert p95_data["decision_ref"] is None
