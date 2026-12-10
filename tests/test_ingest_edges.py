@@ -1,11 +1,10 @@
-import json
 import os
 
 import oracle_pairs
+from test_store_preflight import minimal_span, write_doc
 
 from relatetrace.ingest import ingest_file
 from relatetrace.store import driver
-from test_store_preflight import minimal_span, write_doc
 
 FIXTURE = "fixtures/synthetic_runs.otlp.json"
 
