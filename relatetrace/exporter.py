@@ -19,6 +19,15 @@ SPAN_COLUMNS = [
 
 EDGE_TYPES = ("FOLLOWED_BY", "CHILD_OF", "EMITTED_BY", "DERIVED_FROM", "CARRIES_CONSTRAINT")
 
+SPAN_QUERY = (
+    "MATCH (s:Span) RETURN s.run_id AS run_id, s.span_id AS span_id, "
+    "s.parent AS parent, s.agent AS agent, s.kind AS kind, s.op AS op, "
+    "s.tool_name AS tool_name, s.call_id AS call_id, s.status AS status, "
+    "s.error_type AS error_type, s.started_ms AS started_ms, s.ended_ms AS ended_ms, "
+    "s.outcome AS outcome, s.target_agent AS target_agent, s.args_hash AS args_hash, "
+    "s.attrs AS attrs, s.name AS name, s.seq AS seq, s.args AS args, s.result AS result"
+)
+
 
 def _rows(runner, query):
     return sorted(runner(query), key=lambda row: json.dumps(row, sort_keys=True, default=str))
@@ -28,20 +37,17 @@ def build_export(backend):
     """Extract the rtexplorer/v1 document. Deterministic for a fixed store."""
     runner = as_runner(backend)
 
-    span_cols = ", ".join(f"s.{col} AS {col}" for col in SPAN_COLUMNS)
-    spans = _rows(runner, f"MATCH (s:Span) RETURN {span_cols}")
+    spans = _rows(runner, SPAN_QUERY)
 
     runs = _rows(runner, "MATCH (r:Run) RETURN r.run_id AS run_id")
     run_ids = sorted(row["run_id"] for row in runs)
 
-    edges = []
-    for edge_type in EDGE_TYPES:
-        rows = runner(
-            f"MATCH (a)-[r:{edge_type}]->(b) RETURN type(r) AS type, "
-            "a.run_id AS run_id, coalesce(a.span_id, a.claim_id, a.constraint_id) AS source, "
-            "coalesce(b.span_id, b.claim_id, b.constraint_id) AS target"
-        )
-        edges.extend(rows)
+    edges = runner(
+        "MATCH (a)-[r]->(b) WHERE type(r) IN $types RETURN type(r) AS type, "
+        "a.run_id AS run_id, coalesce(a.span_id, a.claim_id, a.constraint_id) AS source, "
+        "coalesce(b.span_id, b.claim_id, b.constraint_id) AS target",
+        {"types": list(EDGE_TYPES)},
+    )
     edges.sort(key=lambda row: json.dumps(row, sort_keys=True, default=str))
 
     claims = _rows(
