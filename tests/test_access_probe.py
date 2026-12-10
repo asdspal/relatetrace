@@ -8,8 +8,6 @@ import sys
 import time
 from pathlib import Path
 
-import pytest
-
 from relatetrace.ingest import ingest_file
 from relatetrace.mcp import read_cypher
 from relatetrace.queries import WINDOW_QUERY
@@ -92,7 +90,8 @@ def test_access_probe_at_1x(relate_server, tmp_path):
     def profile(statement, params):
         command = [relate_bin(), "--database", str(relate_server.store), "--json"]
         for key, value in params.items():
-            command += ["--param", f"{key}={value}"]
+            rendered = json.dumps(value) if isinstance(value, str) else str(value)
+            command += ["--param", f"{key}={rendered}"]
         command.append(f"PROFILE {statement}")
         result = subprocess.run(command, capture_output=True, text=True, timeout=60, check=False)
         return {"command_exit": result.returncode, "stdout": result.stdout, "stderr": result.stderr}
@@ -116,4 +115,24 @@ def test_access_probe_at_1x(relate_server, tmp_path):
     for name, prof in (("window", window_profile), ("guardrail", guard_profile)):
         assert prof["command_exit"] == 0, f"{name}: {prof['stderr'][-500:]}"
         assert len(prof["stdout"]) > 0
-    pytest.fail("probe assertions on operator names not yet implemented")
+
+
+def walk_plan(node):
+    yield node
+    for child in node.get("children", []):
+        yield from walk_plan(child)
+
+
+def test_access_probe_results_file():
+    data = json.loads(RESULTS.read_text(encoding="utf-8"))
+    assert data["span_count"] == 1633
+    assert data["guardrail_wall_s_20_calls"] > 0
+    for name in ("window", "guardrail"):
+        prof = data[name]
+        assert prof["bound"]["run"]
+        envelope = json.loads(prof["stdout"])
+        operators = list(walk_plan(envelope["plan"]))
+        names = [op["operatorType"] for op in operators]
+        assert names and all(isinstance(n, str) and n for n in names)
+        rows = [op.get("args", {}).get("Rows", 0) for op in operators]
+        assert any(r > 0 for r in rows), f"{name} PROFILE reports zero rows everywhere"
