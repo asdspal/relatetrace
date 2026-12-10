@@ -39,7 +39,8 @@ def doc(spans):
 
 
 def test_fixture_span_count():
-    fixture = json.load(open("fixtures/synthetic_runs.otlp.json"))
+    with open("fixtures/synthetic_runs.otlp.json", encoding="utf-8") as handle:
+        fixture = json.load(handle)
     spans, claims, constraints = parse_otlp(fixture)
     assert len(spans) == 22
     assert len(claims) == 2
