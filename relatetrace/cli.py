@@ -6,6 +6,8 @@ import json
 import os
 import sys
 
+from neo4j.exceptions import DriverError
+
 from .backends import as_runner
 from .confusion import CAUTION, confusion
 from .ingest import IngestExhaustedError, RunExistsError, ingest_file
@@ -166,8 +168,8 @@ def motifs(output_format, runs, labels_path, store=None, read_only=False) -> int
         close = backend.close
     try:
         payload = collect_motif_output(backend, runs, labels)
-    except (OSError, RuntimeError, ValueError) as exc:
-        print(f"query failed: {exc}. Exit 1.", file=sys.stderr)
+    except (OSError, RuntimeError, ValueError, DriverError) as exc:
+        print(f"query failed: scan_findings: {exc}. Exit 1.", file=sys.stderr)
         return 1
     finally:
         close()
@@ -196,7 +198,8 @@ def _print_motif_table(payload):
     for run_id in payload["runs"]:
         if run_id not in found_runs:
             print(f"{run_id}   none")
-    print(f"{len(findings)} findings for {len(payload['runs'])} runs. Exit 0.")
+    run_word = "run" if len(payload["runs"]) == 1 else "runs"
+    print(f"{len(findings)} findings for {len(payload['runs'])} {run_word}. Exit 0.")
     return 0
 
 
