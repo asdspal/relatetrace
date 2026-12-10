@@ -32,3 +32,31 @@ OD-004 fallback applies: the ingest claim is narrowed to the fixture contract,
 and no compatibility with any other trace producer is claimed. A trace from a
 real agent framework may use different attribute names or event shapes, and
 whether the ingest accepts such a trace is unknown until one is tested.
+
+<!-- GENERATED adapter disclosure: scripts/gen_compatibility.py -->
+
+## Adapter disclosure tables
+
+Generated from the adapters' machine-readable disclosure tables.
+
+### `native`
+
+| source field | canonical field | lossless | note |
+|---|---|---|---|
+| relate.* attributes | canonical model | yes | native contract, mapping documented in docs/compatibility.md |
+
+### `otlp_openinference`
+
+| source field | canonical field | lossless | note |
+|---|---|---|---|
+| traceId | run_id | yes | one traceId = one run |
+| spanId/parentSpanId | span_id/parent | yes | hex per OTLP/JSON spec; base64 forms (naive protobuf-JSON producers) normalized losslessly |
+| startTimeUnixNano/endTimeUnixNano | started_ms/ended_ms | no | nanoseconds truncated to milliseconds |
+| openinference.span.kind | kind | no | many-to-one mapping table; original value preserved in attrs |
+| status.code | status | no | accepts both enum-name strings (real OTLP/JSON) and integer codes; UNSET carried as UNSET, not coerced |
+| claims/constraints | Claim/Constraint | no | OTLP carries no claim/constraint concept; none emitted (specs.md S2.3) |
+| all other attributes | attrs | yes | passthrough JSON, sorted keys |
+
+The `otlp_openinference` adapter ingests real OTLP/JSON (verified against an SDK-generated fixture, `tests/fixtures/otlp/sdk_generated.otlp.json`). It emits no claims or constraints: OTLP carries no such concept, so claim-dependent motifs structurally cannot fire on pure OTLP input.
+
+<!-- /GENERATED -->
