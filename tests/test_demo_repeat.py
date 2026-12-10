@@ -4,7 +4,6 @@ from __future__ import annotations
 import json
 import os
 import subprocess
-import sys
 import time
 from pathlib import Path
 
@@ -33,7 +32,7 @@ def test_three_demos_identical_findings_and_timing(tmp_path):
         if demo_path.exists():
             demo_path.unlink()
         findings = sorted(
-            (json.dumps(finding, sort_keys=True) for finding in demo["findings"])
+            json.dumps(finding, sort_keys=True) for finding in demo["findings"]
         )
         import hashlib
 
