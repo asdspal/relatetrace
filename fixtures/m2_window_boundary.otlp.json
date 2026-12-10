@@ -1,0 +1,466 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "relatetrace-m2-boundary"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "synthetic"
+          },
+          "spans": [
+            {
+              "traceId": "run-m2b-pos",
+              "spanId": "run-m2b-pos-s00",
+              "parentSpanId": "",
+              "name": "execute_tool read_file",
+              "kind": 1,
+              "startTimeUnixNano": "1000000000000",
+              "endTimeUnixNano": "1000500000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m2b-pos"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "read_file"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "t0"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"path\": \"a.py\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "<file a.py bytes>"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m2b-pos",
+              "spanId": "run-m2b-pos-s01",
+              "parentSpanId": "",
+              "name": "execute_tool read_file",
+              "kind": 1,
+              "startTimeUnixNano": "1001000000000",
+              "endTimeUnixNano": "1001500000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m2b-pos"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "read_file"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "t1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"path\": \"a.py\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "<file a.py bytes>"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m2b-pos",
+              "spanId": "run-m2b-pos-s02",
+              "parentSpanId": "",
+              "name": "execute_tool read_file",
+              "kind": 1,
+              "startTimeUnixNano": "1059000000000",
+              "endTimeUnixNano": "1059500000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m2b-pos"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "read_file"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "t2"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"path\": \"a.py\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "<file a.py bytes>"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m2b-pos",
+              "spanId": "run-m2b-pos-s03",
+              "parentSpanId": "",
+              "name": "execute_tool read_file",
+              "kind": 1,
+              "startTimeUnixNano": "1061000000000",
+              "endTimeUnixNano": "1061500000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m2b-pos"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "read_file"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "t3"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"path\": \"a.py\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "<file a.py bytes>"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m2b-neg",
+              "spanId": "run-m2b-neg-s00",
+              "parentSpanId": "",
+              "name": "execute_tool read_file",
+              "kind": 1,
+              "startTimeUnixNano": "1000000000000",
+              "endTimeUnixNano": "1000500000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m2b-neg"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "read_file"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "t0"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"path\": \"a.py\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "<file a.py bytes>"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m2b-neg",
+              "spanId": "run-m2b-neg-s01",
+              "parentSpanId": "",
+              "name": "execute_tool read_file",
+              "kind": 1,
+              "startTimeUnixNano": "1001000000000",
+              "endTimeUnixNano": "1001500000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m2b-neg"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "read_file"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "t1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"path\": \"a.py\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "<file a.py bytes>"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m2b-neg",
+              "spanId": "run-m2b-neg-s02",
+              "parentSpanId": "",
+              "name": "execute_tool read_file",
+              "kind": 1,
+              "startTimeUnixNano": "1061000000000",
+              "endTimeUnixNano": "1061500000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m2b-neg"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "read_file"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "t2"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"path\": \"a.py\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "<file a.py bytes>"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

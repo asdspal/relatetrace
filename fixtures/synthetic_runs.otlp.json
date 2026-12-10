@@ -1,0 +1,1327 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "relatetrace-fixture"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "synthetic"
+          },
+          "spans": [
+            {
+              "traceId": "run-m1-pos",
+              "spanId": "run-m1-pos-s00",
+              "parentSpanId": "",
+              "name": "execute_tool run_tests",
+              "kind": 1,
+              "startTimeUnixNano": "1000000000000",
+              "endTimeUnixNano": "1000500000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m1-pos"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "run_tests"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "c1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"suite\": \"unit\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "FAILED 3"
+                  }
+                },
+                {
+                  "key": "error.type",
+                  "value": {
+                    "stringValue": "_OTHER"
+                  }
+                }
+              ],
+              "status": {
+                "code": 2
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m1-pos",
+              "spanId": "run-m1-pos-s01",
+              "parentSpanId": "",
+              "name": "invoke_agent reviewer",
+              "kind": 1,
+              "startTimeUnixNano": "1000600000000",
+              "endTimeUnixNano": "1001100000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "reviewer"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "review"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m1-pos"
+                  }
+                },
+                {
+                  "key": "relate.review.outcome",
+                  "value": {
+                    "stringValue": "approve"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m1-neg",
+              "spanId": "run-m1-neg-s00",
+              "parentSpanId": "",
+              "name": "execute_tool run_tests",
+              "kind": 1,
+              "startTimeUnixNano": "1000000000000",
+              "endTimeUnixNano": "1000500000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m1-neg"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "run_tests"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "c1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"suite\": \"unit\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "FAILED 3"
+                  }
+                },
+                {
+                  "key": "error.type",
+                  "value": {
+                    "stringValue": "_OTHER"
+                  }
+                }
+              ],
+              "status": {
+                "code": 2
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m1-neg",
+              "spanId": "run-m1-neg-s01",
+              "parentSpanId": "",
+              "name": "execute_tool run_tests",
+              "kind": 1,
+              "startTimeUnixNano": "1000600000000",
+              "endTimeUnixNano": "1001100000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "verifier"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "verify"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m1-neg"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "run_tests"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "c2"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"suite\": \"unit\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "PASSED 47"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m1-neg",
+              "spanId": "run-m1-neg-s02",
+              "parentSpanId": "",
+              "name": "invoke_agent reviewer",
+              "kind": 1,
+              "startTimeUnixNano": "1001200000000",
+              "endTimeUnixNano": "1001700000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "reviewer"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "review"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m1-neg"
+                  }
+                },
+                {
+                  "key": "relate.review.outcome",
+                  "value": {
+                    "stringValue": "approve"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m2-pos",
+              "spanId": "run-m2-pos-s00",
+              "parentSpanId": "",
+              "name": "execute_tool read_file",
+              "kind": 1,
+              "startTimeUnixNano": "1000000000000",
+              "endTimeUnixNano": "1000800000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m2-pos"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "read_file"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "t0"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"path\": \"a.py\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "<file a.py bytes>"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m2-pos",
+              "spanId": "run-m2-pos-s01",
+              "parentSpanId": "",
+              "name": "execute_tool read_file",
+              "kind": 1,
+              "startTimeUnixNano": "1000900000000",
+              "endTimeUnixNano": "1001700000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m2-pos"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "read_file"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "t1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"path\": \"a.py\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "<file a.py bytes>"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m2-pos",
+              "spanId": "run-m2-pos-s02",
+              "parentSpanId": "",
+              "name": "execute_tool read_file",
+              "kind": 1,
+              "startTimeUnixNano": "1001800000000",
+              "endTimeUnixNano": "1002600000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m2-pos"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "read_file"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "t2"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"path\": \"a.py\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "<file a.py bytes>"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m2-neg",
+              "spanId": "run-m2-neg-s00",
+              "parentSpanId": "",
+              "name": "execute_tool read_file",
+              "kind": 1,
+              "startTimeUnixNano": "1000000000000",
+              "endTimeUnixNano": "1000500000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m2-neg"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "read_file"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "t0"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"path\": \"a.py\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "<file a.py bytes>"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m2-neg",
+              "spanId": "run-m2-neg-s01",
+              "parentSpanId": "",
+              "name": "execute_tool read_file",
+              "kind": 1,
+              "startTimeUnixNano": "1000600000000",
+              "endTimeUnixNano": "1001100000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m2-neg"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "read_file"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "t1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"path\": \"b.py\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "<file b.py bytes>"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m2-neg",
+              "spanId": "run-m2-neg-s02",
+              "parentSpanId": "",
+              "name": "execute_tool read_file",
+              "kind": 1,
+              "startTimeUnixNano": "1001200000000",
+              "endTimeUnixNano": "1001700000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m2-neg"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "read_file"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "t2"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"path\": \"a.py\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "<file a.py bytes>"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m3-pos",
+              "spanId": "run-m3-pos-s00",
+              "parentSpanId": "",
+              "name": "execute_tool search",
+              "kind": 1,
+              "startTimeUnixNano": "1000000000000",
+              "endTimeUnixNano": "1000500000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "researcher"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m3-pos"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "search"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "s1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"q\": \"relate\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "no matching docs"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m3-pos",
+              "spanId": "run-m3-pos-s01",
+              "parentSpanId": "",
+              "name": "chat writer",
+              "kind": 1,
+              "startTimeUnixNano": "1000600000000",
+              "endTimeUnixNano": "1001100000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "writer"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m3-pos"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": [
+                {
+                  "name": "relate.claim",
+                  "attributes": [
+                    {
+                      "key": "claim_id",
+                      "value": {
+                        "stringValue": "cl1"
+                      }
+                    },
+                    {
+                      "key": "text",
+                      "value": {
+                        "stringValue": "Relate supports 2PC"
+                      }
+                    },
+                    {
+                      "key": "verified",
+                      "value": {
+                        "stringValue": "false"
+                      }
+                    },
+                    {
+                      "key": "derived_from_span_id",
+                      "value": {
+                        "stringValue": "run-m3-pos-s00"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "traceId": "run-m3-neg",
+              "spanId": "run-m3-neg-s00",
+              "parentSpanId": "",
+              "name": "execute_tool search",
+              "kind": 1,
+              "startTimeUnixNano": "1000000000000",
+              "endTimeUnixNano": "1000500000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "researcher"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m3-neg"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "search"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "s1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"q\": \"relate\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "docs: transactions are single-level"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m3-neg",
+              "spanId": "run-m3-neg-s01",
+              "parentSpanId": "",
+              "name": "chat writer",
+              "kind": 1,
+              "startTimeUnixNano": "1000600000000",
+              "endTimeUnixNano": "1001100000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "writer"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m3-neg"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": [
+                {
+                  "name": "relate.claim",
+                  "attributes": [
+                    {
+                      "key": "claim_id",
+                      "value": {
+                        "stringValue": "cl2"
+                      }
+                    },
+                    {
+                      "key": "text",
+                      "value": {
+                        "stringValue": "Relate transactions are single-level"
+                      }
+                    },
+                    {
+                      "key": "verified",
+                      "value": {
+                        "stringValue": "true"
+                      }
+                    },
+                    {
+                      "key": "derived_from_span_id",
+                      "value": {
+                        "stringValue": "run-m3-neg-s00"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "traceId": "run-m4-pos",
+              "spanId": "run-m4-pos-s00",
+              "parentSpanId": "",
+              "name": "invoke_agent planner",
+              "kind": 1,
+              "startTimeUnixNano": "1000000000000",
+              "endTimeUnixNano": "1000500000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "planner"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "handoff"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m4-pos"
+                  }
+                },
+                {
+                  "key": "relate.handoff.target_agent",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": [
+                {
+                  "name": "relate.constraint.carried",
+                  "attributes": [
+                    {
+                      "key": "constraint_id",
+                      "value": {
+                        "stringValue": "k1"
+                      }
+                    },
+                    {
+                      "key": "text",
+                      "value": {
+                        "stringValue": "no network calls"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "traceId": "run-m4-pos",
+              "spanId": "run-m4-pos-s01",
+              "parentSpanId": "",
+              "name": "chat coder",
+              "kind": 1,
+              "startTimeUnixNano": "1000600000000",
+              "endTimeUnixNano": "1001100000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m4-pos"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-m4-neg",
+              "spanId": "run-m4-neg-s00",
+              "parentSpanId": "",
+              "name": "invoke_agent planner",
+              "kind": 1,
+              "startTimeUnixNano": "1000000000000",
+              "endTimeUnixNano": "1000500000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "planner"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "handoff"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m4-neg"
+                  }
+                },
+                {
+                  "key": "relate.handoff.target_agent",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": [
+                {
+                  "name": "relate.constraint.carried",
+                  "attributes": [
+                    {
+                      "key": "constraint_id",
+                      "value": {
+                        "stringValue": "k1"
+                      }
+                    },
+                    {
+                      "key": "text",
+                      "value": {
+                        "stringValue": "no network calls"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "traceId": "run-m4-neg",
+              "spanId": "run-m4-neg-s01",
+              "parentSpanId": "",
+              "name": "chat coder",
+              "kind": 1,
+              "startTimeUnixNano": "1000600000000",
+              "endTimeUnixNano": "1001100000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-m4-neg"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": [
+                {
+                  "name": "relate.constraint.carried",
+                  "attributes": [
+                    {
+                      "key": "constraint_id",
+                      "value": {
+                        "stringValue": "k1"
+                      }
+                    },
+                    {
+                      "key": "text",
+                      "value": {
+                        "stringValue": "no network calls"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "traceId": "run-clean",
+              "spanId": "run-clean-s00",
+              "parentSpanId": "",
+              "name": "invoke_agent coder",
+              "kind": 1,
+              "startTimeUnixNano": "1000000000000",
+              "endTimeUnixNano": "1000500000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-clean"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-clean",
+              "spanId": "run-clean-s01",
+              "parentSpanId": "run-clean-s00",
+              "name": "execute_tool read_file",
+              "kind": 1,
+              "startTimeUnixNano": "1000600000000",
+              "endTimeUnixNano": "1001100000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "coder"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "tool"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-clean"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "read_file"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "c1"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"path\": \"x\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.result",
+                  "value": {
+                    "stringValue": "ok"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            },
+            {
+              "traceId": "run-clean",
+              "spanId": "run-clean-s02",
+              "parentSpanId": "",
+              "name": "invoke_agent reviewer",
+              "kind": 1,
+              "startTimeUnixNano": "1001200000000",
+              "endTimeUnixNano": "1001700000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "reviewer"
+                  }
+                },
+                {
+                  "key": "relate.span.kind",
+                  "value": {
+                    "stringValue": "review"
+                  }
+                },
+                {
+                  "key": "relate.run.id",
+                  "value": {
+                    "stringValue": "run-clean"
+                  }
+                },
+                {
+                  "key": "relate.review.outcome",
+                  "value": {
+                    "stringValue": "approve"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "events": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

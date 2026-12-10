@@ -1,0 +1,21 @@
+{
+  "run-m2b-pos": {
+    "M2": true,
+    "windows": [
+      [
+        "run-m2b-pos-s00",
+        "run-m2b-pos-s01",
+        "run-m2b-pos-s02"
+      ],
+      [
+        "run-m2b-pos-s01",
+        "run-m2b-pos-s02",
+        "run-m2b-pos-s03"
+      ]
+    ]
+  },
+  "run-m2b-neg": {
+    "M2": false,
+    "windows": []
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "run-m1-pos": {
+    "M1": true,
+    "M2": false,
+    "M3": false,
+    "M4": false
+  },
+  "run-m1-neg": {
+    "M1": false,
+    "M2": false,
+    "M3": false,
+    "M4": false
+  },
+  "run-m2-pos": {
+    "M1": false,
+    "M2": true,
+    "M3": false,
+    "M4": false
+  },
+  "run-m2-neg": {
+    "M1": false,
+    "M2": false,
+    "M3": false,
+    "M4": false
+  },
+  "run-m3-pos": {
+    "M1": false,
+    "M2": false,
+    "M3": true,
+    "M4": false
+  },
+  "run-m3-neg": {
+    "M1": false,
+    "M2": false,
+    "M3": false,
+    "M4": false
+  },
+  "run-m4-pos": {
+    "M1": false,
+    "M2": false,
+    "M3": false,
+    "M4": true
+  },
+  "run-m4-neg": {
+    "M1": false,
+    "M2": false,
+    "M3": false,
+    "M4": false
+  },
+  "run-clean": {
+    "M1": false,
+    "M2": false,
+    "M3": false,
+    "M4": false
+  }
+}
