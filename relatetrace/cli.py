@@ -316,6 +316,7 @@ def main(argv=None) -> int:
     writers_parser.add_argument("--evidence", default=None, help="run the three arms and write the evidence JSON")
     guardrail_parser = sub.add_parser("guardrail")
     guardrail_parser.add_argument("--request-file", required=True)
+    sub.add_parser("demo")
     args = parser.parse_args(argv)
     if args.command == "healthcheck":
         return healthcheck()
@@ -340,4 +341,8 @@ def main(argv=None) -> int:
         return writers_command(args.writers, args.txs, args.budget, args.hot, args.out)
     if args.command == "guardrail":
         return guardrail_command(args.request_file)
+    if args.command == "demo":
+        from .demo import main as demo_main
+
+        return demo_main()
     return 2
