@@ -45,3 +45,26 @@ def test_motif_matches_label(ingested, run_id, motif):
     assert results[motif] == LABELS[run_id][motif], (
         f"{motif} on {run_id}: got {results[motif]}, label {LABELS[run_id][motif]}"
     )
+
+
+def test_confusion_counts_are_tp1_fp0_tn8_fn0(ingested):
+    for motif in MOTIFS:
+        tp = fp = tn = fn = 0
+        for run_id in RUNS:
+            predicted = run_m1_m3_m4(ingested, run_id)[motif]
+            truth = LABELS[run_id][motif]
+            if predicted and truth:
+                tp += 1
+            elif predicted and not truth:
+                fp += 1
+            elif not predicted and truth:
+                fn += 1
+            else:
+                tn += 1
+        print(f"{motif} confusion TP={tp} FP={fp} TN={tn} FN={fn}")
+        assert (tp, fp, tn, fn) == (1, 0, 8, 0)
+
+
+def test_m3_derivations_for_positive_claim(ingested):
+    results = run_m1_m3_m4(ingested, "run-m3-pos")
+    assert "run-m3-pos-s00" in results["M3_derivations"]
