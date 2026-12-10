@@ -166,15 +166,28 @@ def ingest_file(path, bolt_driver):
                         rows=carry_rows,
                         run_id=run_id,
                     ).consume()
-                    for edge_type in ("READ_BLOB", "WROTE_BLOB"):
-                        edge_rows = [r for r in payload_rows if r["edge"] == edge_type]
-                        tx.run(
+                    blob_edge_statements = {
+                        "READ_BLOB": (
                             "UNWIND $rows AS row "
                             "MERGE (b:ContentBlob {hash: row.hash}) "
                             "ON CREATE SET b.text = row.text, b.bytes = row.bytes "
                             "WITH row, b "
                             "MATCH (s:Span {run_id: $run_id, span_id: row.span_id}) "
-                            f"CREATE (s)-[:{edge_type}]->(b)",
+                            "CREATE (s)-[:READ_BLOB]->(b)"
+                        ),
+                        "WROTE_BLOB": (
+                            "UNWIND $rows AS row "
+                            "MERGE (b:ContentBlob {hash: row.hash}) "
+                            "ON CREATE SET b.text = row.text, b.bytes = row.bytes "
+                            "WITH row, b "
+                            "MATCH (s:Span {run_id: $run_id, span_id: row.span_id}) "
+                            "CREATE (s)-[:WROTE_BLOB]->(b)"
+                        ),
+                    }
+                    for edge_type, statement in blob_edge_statements.items():
+                        edge_rows = [r for r in payload_rows if r["edge"] == edge_type]
+                        tx.run(
+                            statement,
                             rows=edge_rows,
                             run_id=run_id,
                         ).consume()
