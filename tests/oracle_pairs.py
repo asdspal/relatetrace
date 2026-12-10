@@ -39,7 +39,8 @@ def expected_pairs(path):
             "agent": attrs.get("gen_ai.agent.name", ""),
             "kind": attrs.get("relate.span.kind", ""),
             "op": attrs.get("gen_ai.operation.name", ""),
-            "tool_name": attrs.get("gen_ai.tool.name", ""),
+            "tool_name": attrs.get("gen_ai.tool.name"),
+            "seq": None,
         }
         properties[span["spanId"]] = row
         grouped.setdefault(run, []).append(row)
@@ -47,6 +48,8 @@ def expected_pairs(path):
             child_of.append((row["span_id"], row["parent"]))
     for group in grouped.values():
         ordered = sorted(group, key=lambda row: (row["started_ms"], row["span_id"]))
+        for seq, row in enumerate(ordered):
+            row["seq"] = seq
         for left, right in pairwise(ordered):
             followed_by.append((left["span_id"], right["span_id"]))
     return child_of, followed_by, properties

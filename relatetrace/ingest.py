@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from collections import OrderedDict
+from itertools import pairwise
 
 from .otlp import parse_otlp
 from .store import existing_run_ids, init_schema
@@ -36,6 +37,29 @@ def ingest_file(path, bolt_driver):
                 tx.run(
                     "UNWIND $rows AS props CREATE (s:Span) SET s += props",
                     rows=rows,
+                ).consume()
+                child_pairs = [
+                    (row["span_id"], row["parent"]) for row in rows if row.get("parent")
+                ]
+                tx.run(
+                    "UNWIND $pairs AS pair "
+                    "MATCH (child:Span {run_id: $run_id, span_id: pair[0]}) "
+                    "MATCH (parent:Span {run_id: $run_id, span_id: pair[1]}) "
+                    "CREATE (child)-[:CHILD_OF]->(parent)",
+                    pairs=child_pairs,
+                    run_id=run_id,
+                ).consume()
+                followed_pairs = [
+                    (left["span_id"], right["span_id"])
+                    for left, right in pairwise(rows)
+                ]
+                tx.run(
+                    "UNWIND $pairs AS pair "
+                    "MATCH (left:Span {run_id: $run_id, span_id: pair[0]}) "
+                    "MATCH (right:Span {run_id: $run_id, span_id: pair[1]}) "
+                    "CREATE (left)-[:FOLLOWED_BY]->(right)",
+                    pairs=followed_pairs,
+                    run_id=run_id,
                 ).consume()
                 tx.commit()
             except Exception:
