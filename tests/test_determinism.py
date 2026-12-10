@@ -20,9 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]
 @pytest.fixture(scope="module")
 def served(tmp_path_factory):
     server = launch_relate(tmp_path_factory.mktemp("determinism") / "store")
+    os.environ["RELATE_BOLT_URL"] = f"bolt://127.0.0.1:{server.bolt_port}"
+    os.environ["RELATE_AUTH"] = server.auth
     env = dict(os.environ)
-    env["RELATE_BOLT_URL"] = f"bolt://127.0.0.1:{server.bolt_port}"
-    env["RELATE_AUTH"] = server.auth
     bolt_driver = driver()
     ingest_file(ROOT / "fixtures" / "synthetic_runs.otlp.json", bolt_driver)
     bolt_driver.close()
