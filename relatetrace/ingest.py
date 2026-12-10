@@ -33,10 +33,12 @@ class IngestExhaustedError(RuntimeError):
         super().__init__(f"run {run_id} not written after {attempts} attempts")
 
 
-def ingest_file(path, bolt_driver):
+def ingest_file(path, bolt_driver, adapter=None):
+    from .adapters import adapt, detect
     with open(path, encoding="utf-8") as handle:
         doc = json.load(handle)
-    spans, claims, constraints = parse_otlp(doc)
+    chosen = adapter or detect(doc)
+    spans, claims, constraints = parse_otlp(doc) if chosen == "native" else adapt(doc, adapter=chosen)
     run_ids = list(OrderedDict((row["run_id"], None) for row in spans))
     existing = existing_run_ids(bolt_driver, run_ids)
     if existing:

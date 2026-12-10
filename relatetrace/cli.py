@@ -85,14 +85,14 @@ def _print_table(summary):
     print("exit                  0")
 
 
-def ingest(path, output_format) -> int:
+def ingest(path, output_format, adapter=None) -> int:
     try:
         bolt_driver = driver()
     except RuntimeError as exc:
         print(str(exc), file=sys.stderr)
         return 2
     try:
-        stats = ingest_file(path, bolt_driver)
+        stats = ingest_file(path, bolt_driver, adapter=adapter)
     except OtlpValidationError as exc:
         print(f"rejected: {exc}")
         print("runs written 0. No write was made. Exit 1.")
@@ -301,6 +301,7 @@ def main(argv=None) -> int:
     ingest_parser = sub.add_parser("ingest")
     ingest_parser.add_argument("file")
     ingest_parser.add_argument("--format", choices=["table", "json"], default="table")
+    ingest_parser.add_argument("--adapter", default=None, help="ingest adapter name; default auto-detect")
     motifs_parser = sub.add_parser("motifs")
     motifs_parser.add_argument("--format", choices=["table", "json"], default="table")
     motifs_parser.add_argument("--runs", default=None, help="comma-separated explicit run list")
@@ -321,7 +322,7 @@ def main(argv=None) -> int:
     if args.command == "healthcheck":
         return healthcheck()
     if args.command == "ingest":
-        return ingest(args.file, args.format)
+        return ingest(args.file, args.format, adapter=args.adapter)
     if args.command == "motifs":
         runs = sorted(args.runs.split(",")) if args.runs else None
         return motifs(args.format, runs, args.labels, store=args.store, read_only=args.read_only)
