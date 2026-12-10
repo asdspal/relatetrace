@@ -12,7 +12,7 @@ def readme():
 
 
 def section(text, heading):
-    match = re.search(rf"^## {re.escape(heading)}\n(.*?)(?=^## |\Z)", text, re.DOTALL | re.M)
+    match = re.search(rf"^## {re.escape(heading)}\n(.*?)(?=^## |\Z)", text, re.DOTALL | re.MULTILINE)
     assert match, f"section {heading} missing"
     return match.group(1)
 
@@ -31,7 +31,7 @@ def test_telemetry_do_not_track():
     assert "DO_NOT_TRACK=1" in text
     telemetry = section(text, "Telemetry")
     assert "DO_NOT_TRACK" in telemetry
-    assert re.search(r"set[^.]*before[^.]*demo|before[^.]*demo", telemetry, re.I), (
+    assert re.search(r"set[^.]*before[^.]*demo|before[^.]*demo", telemetry, re.IGNORECASE), (
         "telemetry section must say to set DO_NOT_TRACK=1 before the demo"
     )
 
