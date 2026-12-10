@@ -91,9 +91,10 @@ def _normalize_id(value):
     JSON emit base64 (24/12 chars). Normalize base64 to hex losslessly."""
     import base64
     if value and len(value) in (12, 24) and not all(c in "0123456789abcdef" for c in value.lower()):
+        import binascii
         try:
             return base64.b64decode(value).hex()
-        except Exception:
+        except (binascii.Error, ValueError):
             return value
     return value
 

@@ -20,7 +20,8 @@ def connect(relate_server):
 
 
 def test_sdk_fixture_is_real_otlp_envelope():
-    doc = json.load(open(FIXTURE))
+    with open(FIXTURE) as fh:
+        doc = json.load(fh)
     span = doc["resourceSpans"][0]["scopeSpans"][0]["spans"][0]
     assert len(span["traceId"]) == 32 and len(span["spanId"]) == 16
     # enum-name status serialization is the genuine OTLP/JSON shape marker

@@ -157,7 +157,7 @@ def bulk_ingest(input_path, database, adapter=None, relate_bin="relate", scratch
         command += ["--nodes", f"{label}={path}"]
     for etype, path in rel_files.items():
         command += ["--relationships", f"{etype}={path}"]
-    result = subprocess.run(command, capture_output=True, text=True)
+    result = subprocess.run(command, capture_output=True, text=True, check=False)
     if result.returncode != 0:
         raise BulkImportError(
             f"relate import failed ({result.returncode}): {result.stderr[-400:]}"

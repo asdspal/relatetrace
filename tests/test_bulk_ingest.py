@@ -82,9 +82,10 @@ def test_bulk_timing_measurement(tmp_path):
     results_dir = os.environ.get("RELATETRACE_RESULTS_DIR", str(tmp_path))
     os.makedirs(results_dir, exist_ok=True)
     import json
-    json.dump({
-        "measurement": "bulk import wall time, 22-span fixture, includes parse+csv+relate import",
-        "elapsed_s": round(elapsed, 3),
-        "note": "fixture scale only; no scale claim is made or implied",
-    }, open(os.path.join(results_dir, "bulk_import.json"), "w"), indent=1)
+    with open(os.path.join(results_dir, "bulk_import.json"), "w") as fh:
+        json.dump({
+            "measurement": "bulk import wall time, 22-span fixture, includes parse+csv+relate import",
+            "elapsed_s": round(elapsed, 3),
+            "note": "fixture scale only; no scale claim is made or implied",
+        }, fh, indent=1)
     assert elapsed < 30  # sanity bound, not a target
