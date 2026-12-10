@@ -1,0 +1,95 @@
+import os
+import shutil
+import socket
+import subprocess
+import time
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+MARKER_WRITE = "CREATE (:SkeletonMarker {name: 'skeleton', value: 1})"
+
+
+def free_port():
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        return sock.getsockname()[1]
+
+
+def port_open(port, host="127.0.0.1"):
+    try:
+        with socket.create_connection((host, port), timeout=0.2):
+            return True
+    except OSError:
+        return False
+
+
+class RelateServer:
+    def __init__(self, process, store, bolt_port, mcp_port, auth):
+        self.process = process
+        self.store = store
+        self.bolt_port = bolt_port
+        self.mcp_port = mcp_port
+        self.auth = auth
+        self.mcp_url = f"http://127.0.0.1:{mcp_port}/mcp"
+
+    def stop(self):
+        if self.process.poll() is None:
+            self.process.terminate()
+            try:
+                self.process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self.process.kill()
+                self.process.wait(timeout=5)
+
+
+@pytest.fixture
+def relate_server(tmp_path):
+    relate_bin = os.environ.get("RELATE_BIN") or shutil.which("relate")
+    assert relate_bin, "relate binary is not on PATH"
+    store = tmp_path / "store"
+    seed = subprocess.run(
+        [relate_bin, "--database", str(store), "--json", MARKER_WRITE],
+        text=True,
+        capture_output=True,
+        timeout=10,
+        check=False,
+    )
+    assert seed.returncode == 0, seed.stdout + seed.stderr
+
+    bolt_port = free_port()
+    mcp_port = free_port()
+    auth = "relatetrace:test-local-credential"
+    env = os.environ.copy()
+    env.update(
+        {
+            "RELATE_DATABASE": str(store),
+            "RELATE_BOLT_PORT": str(bolt_port),
+            "RELATE_MCP_PORT": str(mcp_port),
+            "RELATE_AUTH": auth,
+        }
+    )
+    process = subprocess.Popen(
+        ["bash", str(ROOT / "scripts" / "serve.sh")],
+        cwd=ROOT,
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    deadline = time.monotonic() + 10
+    while time.monotonic() < deadline and not port_open(mcp_port):
+        if process.poll() is not None:
+            out, err = process.communicate()
+            raise AssertionError(f"serve exited {process.returncode}: {out}{err}")
+        time.sleep(0.05)
+    if not port_open(mcp_port):
+        process.kill()
+        out, err = process.communicate()
+        raise AssertionError(f"serve did not open MCP port: {out}{err}")
+    server = RelateServer(process, store, bolt_port, mcp_port, auth)
+    try:
+        yield server
+    finally:
+        server.stop()
