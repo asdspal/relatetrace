@@ -33,3 +33,13 @@ def init_schema(bolt_driver):
     with bolt_driver.session() as session:
         session.run(SPAN_KEY_DDL).consume()
         session.run(SPAN_SEQ_DDL).consume()
+
+
+
+def existing_run_ids(bolt_driver, run_ids):
+    with bolt_driver.session() as session:
+        result = session.run(
+            "MATCH (r:Run) WHERE r.run_id IN $run_ids RETURN r.run_id AS run_id",
+            run_ids=list(run_ids),
+        )
+        return {row["run_id"] for row in result}
