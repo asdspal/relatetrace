@@ -1,0 +1,205 @@
+{
+  "format_version": 9,
+  "next_node_id": 47,
+  "next_rel_id": 45,
+  "checkpoint_lsn": 14,
+  "commit_ts": 14,
+  "node_parts": [
+    {
+      "path": "nodes/0-262144-19f9a8fa34745889ebd554b41f123948.parquet",
+      "id_lo": 0,
+      "id_hi": 262144,
+      "rows": 47,
+      "bytes": 4090
+    }
+  ],
+  "rel_parts": [
+    {
+      "path": "relationships/0-262144-22b67f5c990fdec3ba2c623046413d72.parquet",
+      "id_lo": 0,
+      "id_hi": 262144,
+      "rows": 45,
+      "bytes": 1834
+    }
+  ],
+  "bytes_per_node": 87.02127659574468,
+  "bytes_per_rel": 40.75555555555555,
+  "codec": "parquet",
+  "indexes": [
+    {
+      "name": "blob_key",
+      "label": "ContentBlob",
+      "property": "hash#RANGE#blob_key"
+    },
+    {
+      "name": "claim_key",
+      "label": "Claim",
+      "property": "run_id#RANGE#claim_key"
+    },
+    {
+      "name": "constraint_key",
+      "label": "Constraint",
+      "property": "run_id#RANGE#constraint_key"
+    },
+    {
+      "name": "span_key",
+      "label": "Span",
+      "property": "run_id#RANGE#span_key"
+    },
+    {
+      "name": "span_seq",
+      "label": "Span",
+      "property": "run_id#RANGE#span_seq"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "blob_key",
+      "relationship": false,
+      "label": "ContentBlob",
+      "properties": [
+        "hash"
+      ],
+      "kind": "key",
+      "property_type": null
+    },
+    {
+      "name": "claim_key",
+      "relationship": false,
+      "label": "Claim",
+      "properties": [
+        "run_id",
+        "claim_id"
+      ],
+      "kind": "key",
+      "property_type": null
+    },
+    {
+      "name": "constraint_key",
+      "relationship": false,
+      "label": "Constraint",
+      "properties": [
+        "run_id",
+        "id"
+      ],
+      "kind": "key",
+      "property_type": null
+    },
+    {
+      "name": "span_key",
+      "relationship": false,
+      "label": "Span",
+      "properties": [
+        "run_id",
+        "span_id"
+      ],
+      "kind": "key",
+      "property_type": null
+    },
+    {
+      "name": "span_seq",
+      "relationship": false,
+      "label": "Span",
+      "properties": [
+        "run_id",
+        "seq"
+      ],
+      "kind": "unique",
+      "property_type": null
+    }
+  ],
+  "theater": {
+    "databases": {
+      "neo4j": [
+        25,
+        false
+      ],
+      "system": [
+        25,
+        false
+      ],
+      "system_ontologies": [
+        25,
+        false
+      ]
+    },
+    "index_details": {
+      "blob_key": {
+        "kind": "Range",
+        "relationship": false,
+        "labels": [
+          "ContentBlob"
+        ],
+        "properties": [
+          "hash"
+        ],
+        "with_properties": []
+      },
+      "claim_key": {
+        "kind": "Range",
+        "relationship": false,
+        "labels": [
+          "Claim"
+        ],
+        "properties": [
+          "run_id",
+          "claim_id"
+        ],
+        "with_properties": []
+      },
+      "constraint_key": {
+        "kind": "Range",
+        "relationship": false,
+        "labels": [
+          "Constraint"
+        ],
+        "properties": [
+          "run_id",
+          "id"
+        ],
+        "with_properties": []
+      },
+      "span_key": {
+        "kind": "Range",
+        "relationship": false,
+        "labels": [
+          "Span"
+        ],
+        "properties": [
+          "run_id",
+          "span_id"
+        ],
+        "with_properties": []
+      },
+      "span_seq": {
+        "kind": "Range",
+        "relationship": false,
+        "labels": [
+          "Span"
+        ],
+        "properties": [
+          "run_id",
+          "seq"
+        ],
+        "with_properties": []
+      }
+    },
+    "index_options": {
+      "blob_key": {},
+      "claim_key": {},
+      "constraint_key": {},
+      "span_key": {},
+      "span_seq": {}
+    },
+    "graph_types": {},
+    "current_graph_type": {
+      "node_types": [],
+      "edge_types": [],
+      "constraints": [],
+      "drop_constraint_names": []
+    },
+    "derived_constraints": {}
+  },
+  "query_engine": "in-memory",
+  "write_engine": "local"
+}

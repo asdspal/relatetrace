@@ -1,0 +1,1 @@
+{"decision_ref": null, "measured": "H0 3c5ecd2aa6145c6b H1 3c5ecd2aa6145c6b", "measurement_valid": true, "target": "H0 equals H1 under a read-only open", "target_met": true, "test": "T-027"}
