@@ -13,7 +13,7 @@ from .mcp import read_cypher
 from .motifs import RUN_LIST, scan_findings
 from .otlp import OtlpValidationError
 from .store import driver
-from .writers import print_writer_summary, write_arm
+from .writers import print_writer_summary, write_arm, write_evidence
 
 
 def healthcheck() -> int:
@@ -247,6 +247,7 @@ def main(argv=None) -> int:
     writers_parser.add_argument("--budget", type=int, default=20)
     writers_parser.add_argument("--hot", action="store_true")
     writers_parser.add_argument("--out", default=None)
+    writers_parser.add_argument("--evidence", default=None, help="run the three arms and write the evidence JSON")
     args = parser.parse_args(argv)
     if args.command == "healthcheck":
         return healthcheck()
@@ -256,5 +257,17 @@ def main(argv=None) -> int:
         runs = sorted(args.runs.split(",")) if args.runs else None
         return motifs(args.format, runs, args.labels, store=args.store, read_only=args.read_only)
     if args.command == "writers":
+        if args.evidence:
+            try:
+                bolt_driver = driver()
+            except RuntimeError as exc:
+                print(str(exc), file=sys.stderr)
+                return 2
+            try:
+                write_evidence(bolt_driver, args.evidence)
+            finally:
+                bolt_driver.close()
+            print(f"evidence written to {args.evidence}")
+            return 0
         return writers_command(args.writers, args.txs, args.budget, args.hot, args.out)
     return 2

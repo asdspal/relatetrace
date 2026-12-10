@@ -198,3 +198,43 @@ def print_writer_summary(arm, out=print):
         return 1
     out("integrity: stored equals acknowledged for each writer. Exit 0.")
     return 0
+
+
+def arm_integrity(arm):
+    """stored equals acknowledged for each writer."""
+    return all(row["stored"] == row["acknowledged"] for row in arm["writers"])
+
+
+def arm_completion(arm, writers, txs):
+    """every planned transaction was acknowledged."""
+    return arm["total"]["acknowledged"] == writers * txs
+
+
+def write_evidence(driver, path, writers=3, txs=50):
+    """Run the three arms and write the concurrency evidence JSON."""
+    import json
+    import secrets
+
+    arms = {}
+    for label, budget, hot in (
+        ("plain", 20, False),
+        ("hot_budget_5", 5, True),
+        ("hot_budget_20", 20, True),
+    ):
+        nonce = secrets.token_hex(4)
+        arm = write_arm(driver, writers=writers, txs=txs, budget=budget, hot=hot, nonce=nonce)
+        arms[label] = {
+            "acknowledged": arm["total"]["acknowledged"],
+            "stored": arm["total"]["stored"],
+            "retried": arm["total"]["retried"],
+            "exhausted": arm["total"]["exhausted"],
+            "integrity": arm_integrity(arm),
+            "completion": arm_completion(arm, writers, txs),
+            "nonce": nonce,
+            "budget": budget,
+            "hot": hot,
+        }
+    payload = {"arms": arms, "claim_scope": ["plain", "hot_budget_20"]}
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(json.dumps(payload, sort_keys=True) + "\n")
+    return payload
