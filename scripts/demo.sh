@@ -7,6 +7,12 @@ cd "$(dirname "$0")/.."
 scratch_dir=$(mktemp -d /tmp/relatetrace-demo.XXXXXX); trap 'rm -rf -- "$scratch_dir"' EXIT
 export DO_NOT_TRACK=1
 
+if [ -x "$(pwd)/.venv/bin/python" ]; then
+  PYTHON="$(pwd)/.venv/bin/python"
+else
+  PYTHON="$(command -v python3 || command -v python)"
+fi
+
 if [ -z "${RELATE_AUTH:-}" ]; then
   RELATE_AUTH="relate:$(openssl rand -hex 16)"
 fi
@@ -23,4 +29,4 @@ export RELATE_SCRATCH_DIR="$scratch_dir"
 export RELATE_FIXTURE="${DEMO_FIXTURE:-fixtures/synthetic_runs.otlp.json}"
 
 echo "scratch store: $scratch_dir"
-python -m relatetrace demo
+"$PYTHON" -m relatetrace demo
