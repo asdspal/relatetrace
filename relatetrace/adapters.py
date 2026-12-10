@@ -222,18 +222,16 @@ def detect(doc):
     """Highest-confidence adapter name for a decoded JSON document."""
     if not isinstance(doc, dict) or "resourceSpans" not in doc:
         raise AdapterError("adapter detect error: document has no resourceSpans")
-    saw_relate = False
-    saw_openinference = False
+    # Detection must keep the native contract byte-identical: only a
+    # positive openinference marker reroutes; bare gen_ai.* keys also appear
+    # in native fixtures, so they never trigger detection on their own.
+    # Real-world gen_ai-only OTLP needs an explicit --adapter flag.
     for span, _res in _iter_spans(doc):
         keys = {item.get("key") for item in span.get("attributes") or []}
         if "relate.run.id" in keys:
-            saw_relate = True
-        if "openinference.span.kind" in keys or any(
-            key.startswith("gen_ai.") for key in keys if key != "gen_ai.tool.call.arguments"
-        ):
-            saw_openinference = True
-        if saw_relate:
             return "native"
-    if saw_openinference:
-        return "otlp_openinference"
+    for span, _res in _iter_spans(doc):
+        keys = {item.get("key") for item in span.get("attributes") or []}
+        if "openinference.span.kind" in keys:
+            return "otlp_openinference"
     return "native"
