@@ -2,12 +2,22 @@ import os
 import shutil
 import socket
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# Committed files under results/ are frozen evidence (OD-016 item 1). A pytest
+# session writes measurements to a scratch directory unless the operator
+# explicitly sets RELATETRACE_RESULTS_DIR (for example to `results` when
+# refreshing committed evidence on purpose).
+if "RELATETRACE_RESULTS_DIR" not in os.environ:
+    os.environ["RELATETRACE_RESULTS_DIR"] = tempfile.mkdtemp(
+        prefix="relatetrace-test-results-"
+    )
 MARKER_WRITE = "CREATE (:SkeletonMarker {name: 'skeleton', value: 1})"
 
 
