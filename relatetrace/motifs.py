@@ -1,6 +1,8 @@
 """Deterministic failure-motif queries, run-bound per D-020."""
 from __future__ import annotations
 
+from .queries import WINDOW_QUERY
+
 MOTIF_WINDOW_SPANS = 5
 THRASH_WINDOW_MS = 60000
 THRASH_REPEATS = 3
@@ -46,3 +48,32 @@ def run_m1_m3_m4(bolt_driver, run_id, window=MOTIF_WINDOW_SPANS):
         )
         m4 = _hits(session.run(M4_DROPPED_CONSTRAINT, run=run_id))
     return {"M1": m1, "M3": m3, "M4": m4, "M3_derivations": derivations}
+
+
+def m2_windows(bolt_driver, run_id, window_ms=THRASH_WINDOW_MS, min_calls=THRASH_REPEATS):
+    """Distinct same-key tool-span windows within window_ms, sorted members."""
+    with bolt_driver.session() as session:
+        rows = list(
+            session.run(
+                WINDOW_QUERY,
+                run=run_id,
+                window_ms=window_ms,
+                repeats=min_calls,
+            )
+        )
+        seqs = {
+            row["span_id"]: row["seq"]
+            for row in session.run(
+                "MATCH (s:Span {run_id: $run}) RETURN s.span_id AS span_id, s.seq AS seq",
+                run=run_id,
+            )
+        }
+    seen = set()
+    windows = []
+    for row in rows:
+        members = sorted(row["window"], key=lambda span_id: (seqs[span_id], span_id))
+        key = tuple(members)
+        if len(members) >= min_calls and key not in seen:
+            seen.add(key)
+            windows.append(members)
+    return sorted(windows)
