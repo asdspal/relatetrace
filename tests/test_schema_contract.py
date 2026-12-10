@@ -165,13 +165,13 @@ def test_eleven_negative_rows_rejected(conn):
 
 
 def test_two_positive_controls_accepted(conn):
-    for name, sql in POSITIVE_CASES.items():
+    for sql in POSITIVE_CASES.values():
         conn.execute(sql)
         conn.rollback()
 
 
 def test_cross_run_payload_one_blob_row_two_run_scoped_rows(conn):
-    run_id, span_id, blob = conn.execute(
+    _run_id, _span_id, blob = conn.execute(
         "SELECT run_id, span_id, blob_hash FROM read_blob ORDER BY run_id, span_id LIMIT 1"
     ).fetchone()
     before = conn.execute("SELECT count(*) FROM content_blob").fetchone()[0]
