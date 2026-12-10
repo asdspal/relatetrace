@@ -86,6 +86,18 @@ MAPPED_ATTRIBUTES = {
 }
 
 
+def _normalize_id(value):
+    """OTLP/JSON mandates hex ids, but producers using canonical protobuf
+    JSON emit base64 (24/12 chars). Normalize base64 to hex losslessly."""
+    import base64
+    if value and len(value) in (12, 24) and not all(c in "0123456789abcdef" for c in value.lower()):
+        try:
+            return base64.b64decode(value).hex()
+        except Exception:
+            return value
+    return value
+
+
 def _canonical_args(text):
     if text is None:
         return None, None
@@ -120,8 +132,14 @@ def _openinference_parse(doc):
         else:
             kind = "chat"
 
+        # real OTLP/JSON serializes the status enum by name
+        # ("STATUS_CODE_ERROR"); hand-shaped docs often use integers.
         status_code = source.get("status", {}).get("code", 0)
-        status = {1: "OK", 2: "ERROR"}.get(status_code, "UNSET")
+        status = {
+            1: "OK", 2: "ERROR",
+            "STATUS_CODE_OK": "OK", "STATUS_CODE_ERROR": "ERROR",
+            "OK": "OK", "ERROR": "ERROR",
+        }.get(status_code, "UNSET")
         raw_args = attrs.get("gen_ai.tool.call.arguments") or attrs.get("input.value")
         args, args_hash = _canonical_args(raw_args)
         leftover = {
@@ -130,9 +148,9 @@ def _openinference_parse(doc):
             if key not in MAPPED_ATTRIBUTES
         }
         rows.append({
-            "run_id": source["traceId"],
-            "span_id": source["spanId"],
-            "parent": source.get("parentSpanId") or None,
+            "run_id": _normalize_id(source["traceId"]),
+            "span_id": _normalize_id(source["spanId"]),
+            "parent": _normalize_id(source.get("parentSpanId")) or None,
             "agent": attrs.get("gen_ai.agent.name"),
             "kind": kind,
             "op": operation,
@@ -159,13 +177,13 @@ def _openinference_disclosure():
         {"source_field": "traceId", "canonical_field": "run_id", "lossless": True,
          "note": "one traceId = one run"},
         {"source_field": "spanId/parentSpanId", "canonical_field": "span_id/parent", "lossless": True,
-         "note": "direct"},
+         "note": "hex per OTLP/JSON spec; base64 forms (naive protobuf-JSON producers) normalized losslessly"},
         {"source_field": "startTimeUnixNano/endTimeUnixNano", "canonical_field": "started_ms/ended_ms",
          "lossless": False, "note": "nanoseconds truncated to milliseconds"},
         {"source_field": "openinference.span.kind", "canonical_field": "kind", "lossless": False,
          "note": "many-to-one mapping table; original value preserved in attrs"},
         {"source_field": "status.code", "canonical_field": "status", "lossless": False,
-         "note": "UNSET carried as UNSET, not coerced"},
+         "note": "accepts both enum-name strings (real OTLP/JSON) and integer codes; UNSET carried as UNSET, not coerced"},
         {"source_field": "claims/constraints", "canonical_field": "Claim/Constraint", "lossless": False,
          "note": "OTLP carries no claim/constraint concept; none emitted (specs.md S2.3)"},
         {"source_field": "all other attributes", "canonical_field": "attrs", "lossless": True,

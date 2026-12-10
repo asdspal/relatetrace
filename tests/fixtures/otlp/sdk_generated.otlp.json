@@ -1,0 +1,325 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "relatetrace-fixture-sim"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "fixture-sim"
+     },
+     "spans": [
+      {
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "local-stub-model"
+         }
+        },
+        {
+         "key": "llm.token_count.prompt",
+         "value": {
+          "intValue": "128"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1796914896177651794",
+       "flags": 256,
+       "kind": "SPAN_KIND_INTERNAL",
+       "name": "llm-call",
+       "parentSpanId": "1b5a23c04c2e352f",
+       "spanId": "23befc27d33a34f6",
+       "startTimeUnixNano": "1796914896177631137",
+       "status": {},
+       "traceId": "74f311b013a32e428a33c2e63e7cc127"
+      },
+      {
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "shell"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call-0001"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"cmd\": \"grep -r TODO src/\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "src/x.py:12"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1796914896177736810",
+       "flags": 256,
+       "kind": "SPAN_KIND_INTERNAL",
+       "name": "run-shell",
+       "parentSpanId": "1b5a23c04c2e352f",
+       "spanId": "d7a565e6264c7178",
+       "startTimeUnixNano": "1796914896177717782",
+       "status": {},
+       "traceId": "74f311b013a32e428a33c2e63e7cc127"
+      },
+      {
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "read_file"
+         }
+        },
+        {
+         "key": "error.type",
+         "value": {
+          "stringValue": "FileNotFoundError"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1796914896177807912",
+       "flags": 256,
+       "kind": "SPAN_KIND_INTERNAL",
+       "name": "failing-tool",
+       "parentSpanId": "1b5a23c04c2e352f",
+       "spanId": "2c415f4516c055ce",
+       "startTimeUnixNano": "1796914896177774045",
+       "status": {
+        "code": "STATUS_CODE_ERROR",
+        "message": "read_file failed"
+       },
+       "traceId": "74f311b013a32e428a33c2e63e7cc127"
+      },
+      {
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "AGENT"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "planner"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1796914896177819861",
+       "flags": 256,
+       "kind": "SPAN_KIND_INTERNAL",
+       "name": "agent-turn",
+       "spanId": "1b5a23c04c2e352f",
+       "startTimeUnixNano": "1796914896177553378",
+       "status": {},
+       "traceId": "74f311b013a32e428a33c2e63e7cc127"
+      },
+      {
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "local-stub-model"
+         }
+        },
+        {
+         "key": "llm.token_count.prompt",
+         "value": {
+          "intValue": "128"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1796914896177934550",
+       "flags": 256,
+       "kind": "SPAN_KIND_INTERNAL",
+       "name": "llm-call",
+       "parentSpanId": "4bb97e552bc3e04c",
+       "spanId": "f468bb46a8af061f",
+       "startTimeUnixNano": "1796914896177913083",
+       "status": {},
+       "traceId": "20af79ce9dfe0a0633ca870c7cc26855"
+      },
+      {
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "shell"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "call-0001"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.arguments",
+         "value": {
+          "stringValue": "{\"cmd\": \"grep -r TODO src/\"}"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.result",
+         "value": {
+          "stringValue": "src/x.py:12"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1796914896178036842",
+       "flags": 256,
+       "kind": "SPAN_KIND_INTERNAL",
+       "name": "run-shell",
+       "parentSpanId": "4bb97e552bc3e04c",
+       "spanId": "6edd7d369b88150e",
+       "startTimeUnixNano": "1796914896177977748",
+       "status": {},
+       "traceId": "20af79ce9dfe0a0633ca870c7cc26855"
+      },
+      {
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "read_file"
+         }
+        },
+        {
+         "key": "error.type",
+         "value": {
+          "stringValue": "FileNotFoundError"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1796914896178129710",
+       "flags": 256,
+       "kind": "SPAN_KIND_INTERNAL",
+       "name": "failing-tool",
+       "parentSpanId": "4bb97e552bc3e04c",
+       "spanId": "ed3e67eb8ef454c0",
+       "startTimeUnixNano": "1796914896178108600",
+       "status": {
+        "code": "STATUS_CODE_ERROR",
+        "message": "read_file failed"
+       },
+       "traceId": "20af79ce9dfe0a0633ca870c7cc26855"
+      },
+      {
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "AGENT"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "invoke_agent"
+         }
+        },
+        {
+         "key": "gen_ai.agent.name",
+         "value": {
+          "stringValue": "planner"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1796914896178143988",
+       "flags": 256,
+       "kind": "SPAN_KIND_INTERNAL",
+       "name": "agent-turn",
+       "spanId": "4bb97e552bc3e04c",
+       "startTimeUnixNano": "1796914896177857117",
+       "status": {},
+       "traceId": "20af79ce9dfe0a0633ca870c7cc26855"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
