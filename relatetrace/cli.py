@@ -134,23 +134,37 @@ def collect_motif_output(backend, runs, labels=None):
     return payload
 
 
-def motifs(output_format, runs, labels_path) -> int:
-    try:
-        bolt_driver = driver()
-    except RuntimeError as exc:
-        print(str(exc), file=sys.stderr)
-        return 2
+def motifs(output_format, runs, labels_path, store=None, read_only=False) -> int:
     labels = None
     if labels_path:
         with open(labels_path, encoding="utf-8") as handle:
             labels = json.load(handle)
+    if store is not None:
+        import relate
+
+        if read_only and not os.path.exists(store):
+            print(f"query failed: read-only open requires an existing database: {store}. Exit 1.", file=sys.stderr)
+            return 1
+        try:
+            backend = relate.connect(store, read_only=read_only)
+        except (OSError, RuntimeError) as exc:
+            print(f"query failed: {exc}. Exit 1.", file=sys.stderr)
+            return 1
+        close = backend.close
+    else:
+        try:
+            backend = driver()
+        except RuntimeError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
+        close = backend.close
     try:
-        payload = collect_motif_output(bolt_driver, runs, labels)
+        payload = collect_motif_output(backend, runs, labels)
     except (OSError, RuntimeError, ValueError) as exc:
         print(f"query failed: {exc}. Exit 1.", file=sys.stderr)
         return 1
     finally:
-        bolt_driver.close()
+        close()
     if output_format == "json":
         sys.stdout.write(json.dumps(payload, sort_keys=True) + "\n")
         return 0
@@ -191,6 +205,8 @@ def main(argv=None) -> int:
     motifs_parser.add_argument("--format", choices=["table", "json"], default="table")
     motifs_parser.add_argument("--runs", default=None, help="comma-separated explicit run list")
     motifs_parser.add_argument("--labels", default=None, help="labels JSON for the confusion table")
+    motifs_parser.add_argument("--store", default=None, help="open the store at PATH directly")
+    motifs_parser.add_argument("--read-only", action="store_true", help="open the store read-only")
     args = parser.parse_args(argv)
     if args.command == "healthcheck":
         return healthcheck()
@@ -198,5 +214,5 @@ def main(argv=None) -> int:
         return ingest(args.file, args.format)
     if args.command == "motifs":
         runs = sorted(args.runs.split(",")) if args.runs else None
-        return motifs(args.format, runs, args.labels)
+        return motifs(args.format, runs, args.labels, store=args.store, read_only=args.read_only)
     return 2
