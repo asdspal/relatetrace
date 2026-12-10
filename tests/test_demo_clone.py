@@ -25,6 +25,14 @@ def test_demo_from_clean_clone():
         )
         assert clone.returncode == 0, clone.stderr[-300:]
         work = Path(tmp) / "relatetrace"
+        # follow the README setup in the clone: venv plus pinned install
+        setup = subprocess.run(
+            ["bash", "-c",
+             ("python3 -m venv .venv && . .venv/bin/activate && "
+              "pip install -q -r requirements.txt -r requirements-dev.txt")],
+            capture_output=True, text=True, cwd=work, timeout=600, check=False,
+        )
+        assert setup.returncode == 0, f"README setup failed in clone: {setup.stderr[-400:]}"
         results_dir = Path(tmp) / "results"
         env = {
             "PATH": f"{Path.home()}/.local/bin:/usr/local/bin:/usr/bin:/bin",

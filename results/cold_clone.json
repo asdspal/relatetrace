@@ -1,0 +1,9 @@
+{
+  "decision_ref": null,
+  "elapsed_s": 157,
+  "measured": "157 s",
+  "measurement_valid": true,
+  "target": "600 s (ASSUMPTION threshold, R-036)",
+  "target_met": true,
+  "test": "T-036"
+}
