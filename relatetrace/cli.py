@@ -8,11 +8,12 @@ import sys
 
 from .backends import as_runner
 from .confusion import CAUTION, confusion
-from .ingest import RunExistsError, ingest_file
+from .ingest import IngestExhaustedError, RunExistsError, ingest_file
 from .mcp import read_cypher
 from .motifs import RUN_LIST, scan_findings
 from .otlp import OtlpValidationError
 from .store import driver
+from .writers import print_writer_summary, write_arm
 
 
 def healthcheck() -> int:
@@ -58,7 +59,7 @@ def _summary(stats):
         "raw_bytes": raw,
         "unique_bytes": unique_bytes,
         "transactions_written": stats["runs"],
-        "transactions_exhausted": 0,
+        "transactions_exhausted": stats.get("exhausted", 0),
     }
 
 
@@ -94,6 +95,9 @@ def ingest(path, output_format) -> int:
         return 1
     except RunExistsError as exc:
         print(f"refused: run {' '.join(exc.run_ids)} already in the store. No run was written. Exit 1.")
+        return 1
+    except IngestExhaustedError as exc:
+        print(f"exhausted: run {exc.run_id} not written after {exc.attempts} attempts. Exit 1.")
         return 1
     finally:
         bolt_driver.close()
@@ -194,6 +198,36 @@ def _print_motif_table(payload):
     return 0
 
 
+def writers_command(writers, txs, budget, hot, out_path) -> int:
+    import secrets
+
+    try:
+        bolt_driver = driver()
+    except RuntimeError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    nonce = secrets.token_hex(4)
+    try:
+        arm = write_arm(bolt_driver, writers=writers, txs=txs, budget=budget, hot=hot, nonce=nonce)
+    finally:
+        bolt_driver.close()
+    code = print_writer_summary(arm)
+    if out_path:
+        artifact = {
+            "nonce": arm["nonce"],
+            "hot": arm["hot"],
+            "budget": arm["budget"],
+            "writers": [
+                {key: value for key, value in row.items() if key != "span_ids"}
+                for row in arm["writers"]
+            ],
+            "total": arm["total"],
+        }
+        with open(out_path, "w", encoding="utf-8") as handle:
+            handle.write(json.dumps(artifact, sort_keys=True) + "\n")
+    return code
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="relatetrace")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -207,6 +241,12 @@ def main(argv=None) -> int:
     motifs_parser.add_argument("--labels", default=None, help="labels JSON for the confusion table")
     motifs_parser.add_argument("--store", default=None, help="open the store at PATH directly")
     motifs_parser.add_argument("--read-only", action="store_true", help="open the store read-only")
+    writers_parser = sub.add_parser("writers")
+    writers_parser.add_argument("--writers", type=int, default=3)
+    writers_parser.add_argument("--txs", type=int, default=50)
+    writers_parser.add_argument("--budget", type=int, default=20)
+    writers_parser.add_argument("--hot", action="store_true")
+    writers_parser.add_argument("--out", default=None)
     args = parser.parse_args(argv)
     if args.command == "healthcheck":
         return healthcheck()
@@ -215,4 +255,6 @@ def main(argv=None) -> int:
     if args.command == "motifs":
         runs = sorted(args.runs.split(",")) if args.runs else None
         return motifs(args.format, runs, args.labels, store=args.store, read_only=args.read_only)
+    if args.command == "writers":
+        return writers_command(args.writers, args.txs, args.budget, args.hot, args.out)
     return 2

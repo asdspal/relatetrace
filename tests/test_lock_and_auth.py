@@ -49,8 +49,7 @@ def test_bolt_without_credential_refused(served):
         connection_timeout=2.0,
         connection_acquisition_timeout=2.0,
     )
-    with pytest.raises((AuthError, Exception)) as excinfo, no_auth:
-        with no_auth.session() as session:
+    with pytest.raises((AuthError, Exception)) as excinfo, no_auth, no_auth.session() as session:
             session.run("CREATE (:Span {run_id: 'x', span_id: 'y'})").consume()
     print(f"no-credential error: {type(excinfo.value).__name__}")
     assert _span_count(driver()) == before
@@ -65,8 +64,7 @@ def test_bolt_with_wrong_credential_refused(served):
         connection_timeout=2.0,
         connection_acquisition_timeout=2.0,
     )
-    with pytest.raises((AuthError, Exception)) as excinfo, bad:
-        with bad.session() as session:
+    with pytest.raises((AuthError, Exception)) as excinfo, bad, bad.session() as session:
             session.run("CREATE (:Span {run_id: 'x', span_id: 'y'})").consume()
     print(f"wrong-credential error: {type(excinfo.value).__name__}")
     assert _span_count(driver()) == before
