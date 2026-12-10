@@ -6,8 +6,11 @@ import json
 import os
 import sys
 
+from .backends import as_runner
+from .confusion import CAUTION, confusion
 from .ingest import RunExistsError, ingest_file
 from .mcp import read_cypher
+from .motifs import RUN_LIST, scan_findings
 from .otlp import OtlpValidationError
 from .store import driver
 
@@ -102,6 +105,81 @@ def ingest(path, output_format) -> int:
     return 0
 
 
+MOTIF_TITLES = {
+    "M1": "M1_sycophantic_consensus",
+    "M2": "M2_tool_thrashing",
+    "M3": "M3_unsupported_claim",
+    "M4": "M4_dropped_constraint",
+}
+
+
+def collect_motif_output(backend, runs, labels=None):
+    runner = as_runner(backend)
+    if runs is None:
+        runs = [row["run_id"] for row in runner(RUN_LIST)]
+    runs = sorted(runs)
+    findings = []
+    for run_id in runs:
+        findings.extend(scan_findings(backend, run_id))
+    payload = {"findings": findings, "runs": runs}
+    if labels is not None:
+        per_run = {}
+        for run_id in runs:
+            row = {motif: False for motif in ("M1", "M2", "M3", "M4")}
+            for finding in findings:
+                if finding["run"] == run_id:
+                    row[finding["motif"]] = True
+            per_run[run_id] = row
+        payload["confusion"] = confusion(per_run, labels)
+    return payload
+
+
+def motifs(output_format, runs, labels_path) -> int:
+    try:
+        bolt_driver = driver()
+    except RuntimeError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    labels = None
+    if labels_path:
+        with open(labels_path, encoding="utf-8") as handle:
+            labels = json.load(handle)
+    try:
+        payload = collect_motif_output(bolt_driver, runs, labels)
+    except (OSError, RuntimeError, ValueError) as exc:
+        print(f"query failed: {exc}. Exit 1.", file=sys.stderr)
+        return 1
+    finally:
+        bolt_driver.close()
+    if output_format == "json":
+        sys.stdout.write(json.dumps(payload, sort_keys=True) + "\n")
+        return 0
+    return _print_motif_table(payload)
+
+
+def _print_motif_table(payload):
+    if "confusion" in payload:
+        print(f"{'motif':27} TP  FP  TN  FN  precision  recall")
+        for motif in sorted(payload["confusion"]):
+            row = payload["confusion"][motif]
+            tp, fp, tn, fn = row["tp"], row["fp"], row["tn"], row["fn"]
+            precision = round(tp / (tp + fp), 2) if tp + fp else 0
+            recall = round(tp / (tp + fn), 2) if tp + fn else 0
+            print(f"{MOTIF_TITLES[motif]:27} {tp}   {fp}   {tn}   {fn}   {precision:<10} {recall}")
+        print(CAUTION)
+    findings = payload["findings"]
+    for finding in findings:
+        spans = ",".join(finding["spans"])
+        window = ",".join(finding["window"]) if finding["window"] else "-"
+        print(f"{finding['run']}  {finding['motif']}  spans {spans}  window {window}")
+    found_runs = {finding["run"] for finding in findings}
+    for run_id in payload["runs"]:
+        if run_id not in found_runs:
+            print(f"{run_id}   none")
+    print(f"{len(findings)} findings for {len(payload['runs'])} runs. Exit 0.")
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="relatetrace")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -109,9 +187,16 @@ def main(argv=None) -> int:
     ingest_parser = sub.add_parser("ingest")
     ingest_parser.add_argument("file")
     ingest_parser.add_argument("--format", choices=["table", "json"], default="table")
+    motifs_parser = sub.add_parser("motifs")
+    motifs_parser.add_argument("--format", choices=["table", "json"], default="table")
+    motifs_parser.add_argument("--runs", default=None, help="comma-separated explicit run list")
+    motifs_parser.add_argument("--labels", default=None, help="labels JSON for the confusion table")
     args = parser.parse_args(argv)
     if args.command == "healthcheck":
         return healthcheck()
     if args.command == "ingest":
         return ingest(args.file, args.format)
+    if args.command == "motifs":
+        runs = sorted(args.runs.split(",")) if args.runs else None
+        return motifs(args.format, runs, args.labels)
     return 2

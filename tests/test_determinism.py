@@ -39,6 +39,7 @@ def _run_motifs(env):
         cwd=ROOT,
         env=env,
         timeout=60,
+        check=False,
     )
 
 
