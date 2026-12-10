@@ -12,7 +12,7 @@ def readme():
 
 
 def section(text, heading):
-    match = re.search(rf"^## {re.escape(heading)}\n(.*?)(?=^## |\Z)", text, re.S | re.M)
+    match = re.search(rf"^## {re.escape(heading)}\n(.*?)(?=^## |\Z)", text, re.DOTALL | re.MULTILINE)
     assert match, f"section {heading} missing"
     return match.group(1)
 
