@@ -195,10 +195,46 @@ def print_summary(outcomes):
         print(f"{name:24} {evidence:52} {'PASS' if outcome['passed'] else 'FAIL'}")
 
 
+TAIL_STATEMENT = (
+    "MATCH (r:Run) RETURN r.run_id AS run_id ORDER BY run_id"
+)
+
+
+def store_hash(store_path):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import store_hash as store_hash_module
+
+    return store_hash_module.hash_store(store_path)["sha256"]
+
+
+def step_tail():
+    """Read-only Cypher tail of the committed store (R-029)."""
+    import shutil
+
+    relate_bin = shutil.which("relate")
+    result = subprocess.run(
+        [
+            relate_bin,
+            "--database", str(ROOT / "store" / "relatetrace"),
+            "--read-only",
+            "--json", TAIL_STATEMENT,
+        ],
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise DemoFailure(f"read-only tail failed: {result.stdout}{result.stderr}"[:300])
+    return result.stdout.strip()
+
+
 def run_demo():
     fixture = os.environ.get("RELATE_FIXTURE", "fixtures/synthetic_runs.otlp.json")
     serve_process = None
     results = {}
+    h0 = store_hash(ROOT / "store" / "relatetrace")
+    print(f"H0={h0}")
     try:
         _fail_check("validate")
         run_ids = validate_fixture(fixture)
@@ -242,6 +278,27 @@ def run_demo():
         print(f"results written to {results_dir / 'demo.json'}")
         if not all(outcome["passed"] for outcome in outcomes.values()):
             raise DemoFailure("not every outcome passed")
+        _fail_check("tail")
+        print("Read-only Cypher inspection of the committed store follows below.")
+        tail = step_tail()
+        print(tail)
+        results["tail"] = tail
+        h1 = store_hash(ROOT / "store" / "relatetrace")
+        print(f"H1={h1}")
+        if h0 != h1:
+            raise DemoFailure("committed store hash changed during the demo run")
+        print("H1 equals H0: the committed store is unchanged.")
+        from .store import open_read_only
+
+        connection = open_read_only(ROOT / "store" / "relatetrace")
+        try:
+            spans = connection.execute("MATCH (s:Span) RETURN count(s) AS n").fetchall()[0]["n"]
+            runs = connection.execute("MATCH (r:Run) RETURN count(r) AS n").fetchall()[0]["n"]
+        finally:
+            connection.close()
+        print(f"counts: {spans} spans, {runs} runs (equal to the fixture counts)")
+        if spans != 22 or runs != 9:
+            raise DemoFailure(f"committed store counts differ: {spans} spans, {runs} runs")
         return results
     finally:
         if serve_process is not None:
