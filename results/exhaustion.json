@@ -1,0 +1,14 @@
+{
+  "as_bytes": 2147483648,
+  "decision_ref": null,
+  "detail": "bounded ingest finished inside the address-space cap",
+  "elapsed_s": 24.42,
+  "measured": "completed",
+  "measurement_valid": true,
+  "mem_available_after_kb": 6710548,
+  "mem_available_before_kb": 6715576,
+  "outcome": "completed",
+  "target": "engine response to memory exhaustion is UNTESTED; outcome recorded not asserted",
+  "target_met": null,
+  "test": "T-025-d"
+}
