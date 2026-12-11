@@ -1,0 +1,508 @@
+{
+  "by_benchmark": {
+    "appworld": {
+      "baseline_failure_rate": 0.752,
+      "chain_edges_failed_mean": 34.98,
+      "chain_edges_success_mean": 20.16,
+      "error_adjacent_tools": {
+        "failure_rate_with": 0.6988,
+        "failure_rate_without": 0.7631,
+        "rate_ratio": 0.92,
+        "runs_with": 259,
+        "runs_without": 1241
+      },
+      "error_spans": {
+        "failure_rate_with": 0.6715,
+        "failure_rate_without": 0.77,
+        "rate_ratio": 0.87,
+        "runs_with": 274,
+        "runs_without": 1226
+      },
+      "hierarchy_edges_failed_mean": 0.0,
+      "hierarchy_edges_success_mean": 0.0,
+      "immediate_retries": {
+        "failure_rate_with": 0.752,
+        "failure_rate_without": null,
+        "rate_ratio": null,
+        "runs_with": 1500,
+        "runs_without": 0
+      },
+      "n_failed": 1128,
+      "n_runs": 1500,
+      "repeated_tool_calls": {
+        "skipped": "tool_name/args_hash are structurally absent from this chat-only corpus"
+      },
+      "span_count_failed_mean": 35.98,
+      "span_count_success_mean": 21.16
+    },
+    "browsecompplus": {
+      "baseline_failure_rate": 0.5672,
+      "chain_edges_failed_mean": 21.95,
+      "chain_edges_success_mean": 14.47,
+      "error_adjacent_tools": {
+        "failure_rate_with": 0.6457,
+        "failure_rate_without": 0.5595,
+        "rate_ratio": 1.15,
+        "runs_with": 175,
+        "runs_without": 1773
+      },
+      "error_spans": {
+        "failure_rate_with": 0.6457,
+        "failure_rate_without": 0.5595,
+        "rate_ratio": 1.15,
+        "runs_with": 175,
+        "runs_without": 1773
+      },
+      "hierarchy_edges_failed_mean": 0.0,
+      "hierarchy_edges_success_mean": 0.0,
+      "immediate_retries": {
+        "failure_rate_with": 0.5672,
+        "failure_rate_without": null,
+        "rate_ratio": null,
+        "runs_with": 1948,
+        "runs_without": 0
+      },
+      "n_failed": 1105,
+      "n_runs": 1948,
+      "repeated_tool_calls": {
+        "skipped": "tool_name/args_hash are structurally absent from this chat-only corpus"
+      },
+      "span_count_failed_mean": 22.95,
+      "span_count_success_mean": 15.47
+    },
+    "swebench": {
+      "baseline_failure_rate": 0.0793,
+      "chain_edges_failed_mean": 48.39,
+      "chain_edges_success_mean": 45.44,
+      "error_adjacent_tools": {
+        "failure_rate_with": 0.2486,
+        "failure_rate_without": 0.0432,
+        "rate_ratio": 5.75,
+        "runs_with": 346,
+        "runs_without": 1620
+      },
+      "error_spans": {
+        "failure_rate_with": 0.2486,
+        "failure_rate_without": 0.0432,
+        "rate_ratio": 5.75,
+        "runs_with": 346,
+        "runs_without": 1620
+      },
+      "hierarchy_edges_failed_mean": 0.0,
+      "hierarchy_edges_success_mean": 0.0,
+      "immediate_retries": {
+        "failure_rate_with": 0.0793,
+        "failure_rate_without": null,
+        "rate_ratio": null,
+        "runs_with": 1966,
+        "runs_without": 0
+      },
+      "n_failed": 156,
+      "n_runs": 1966,
+      "repeated_tool_calls": {
+        "skipped": "tool_name/args_hash are structurally absent from this chat-only corpus"
+      },
+      "span_count_failed_mean": 49.39,
+      "span_count_success_mean": 46.44
+    },
+    "tau2_airline": {
+      "baseline_failure_rate": 0.4744,
+      "chain_edges_failed_mean": 10.75,
+      "chain_edges_success_mean": 10.1,
+      "error_adjacent_tools": {
+        "failure_rate_with": 0.4259,
+        "failure_rate_without": 0.4773,
+        "rate_ratio": 0.89,
+        "runs_with": 54,
+        "runs_without": 903
+      },
+      "error_spans": {
+        "failure_rate_with": 0.4182,
+        "failure_rate_without": 0.4778,
+        "rate_ratio": 0.88,
+        "runs_with": 55,
+        "runs_without": 902
+      },
+      "hierarchy_edges_failed_mean": 0.0,
+      "hierarchy_edges_success_mean": 0.0,
+      "immediate_retries": {
+        "failure_rate_with": 0.4012,
+        "failure_rate_without": 1.0,
+        "rate_ratio": 0.4,
+        "runs_with": 840,
+        "runs_without": 117
+      },
+      "n_failed": 454,
+      "n_runs": 957,
+      "repeated_tool_calls": {
+        "skipped": "tool_name/args_hash are structurally absent from this chat-only corpus"
+      },
+      "span_count_failed_mean": 11.75,
+      "span_count_success_mean": 11.1
+    },
+    "tau2_retail": {
+      "baseline_failure_rate": 0.3642,
+      "chain_edges_failed_mean": 8.33,
+      "chain_edges_success_mean": 12.33,
+      "error_adjacent_tools": {
+        "failure_rate_with": 0.2114,
+        "failure_rate_without": 0.3751,
+        "rate_ratio": 0.56,
+        "runs_with": 123,
+        "runs_without": 1725
+      },
+      "error_spans": {
+        "failure_rate_with": 0.2114,
+        "failure_rate_without": 0.3751,
+        "rate_ratio": 0.56,
+        "runs_with": 123,
+        "runs_without": 1725
+      },
+      "hierarchy_edges_failed_mean": 0.0,
+      "hierarchy_edges_success_mean": 0.0,
+      "immediate_retries": {
+        "failure_rate_with": 0.2665,
+        "failure_rate_without": 1.0,
+        "rate_ratio": 0.27,
+        "runs_with": 1602,
+        "runs_without": 246
+      },
+      "n_failed": 673,
+      "n_runs": 1848,
+      "repeated_tool_calls": {
+        "skipped": "tool_name/args_hash are structurally absent from this chat-only corpus"
+      },
+      "span_count_failed_mean": 9.33,
+      "span_count_success_mean": 13.33
+    },
+    "tau2_telecom": {
+      "baseline_failure_rate": 0.3856,
+      "chain_edges_failed_mean": 12.98,
+      "chain_edges_success_mean": 16.69,
+      "error_adjacent_tools": {
+        "failure_rate_with": 0.2677,
+        "failure_rate_without": 0.3943,
+        "rate_ratio": 0.68,
+        "runs_with": 127,
+        "runs_without": 1717
+      },
+      "error_spans": {
+        "failure_rate_with": 0.2677,
+        "failure_rate_without": 0.3943,
+        "rate_ratio": 0.68,
+        "runs_with": 127,
+        "runs_without": 1717
+      },
+      "hierarchy_edges_failed_mean": 0.0,
+      "hierarchy_edges_success_mean": 0.0,
+      "immediate_retries": {
+        "failure_rate_with": 0.2892,
+        "failure_rate_without": 1.0,
+        "rate_ratio": 0.29,
+        "runs_with": 1594,
+        "runs_without": 250
+      },
+      "n_failed": 711,
+      "n_runs": 1844,
+      "repeated_tool_calls": {
+        "skipped": "tool_name/args_hash are structurally absent from this chat-only corpus"
+      },
+      "span_count_failed_mean": 13.98,
+      "span_count_success_mean": 17.69
+    }
+  },
+  "caveats": [
+    "immediate_retries is same-name adjacency in a chat-only corpus, not proof of retry behavior",
+    "same-name adjacency is constant in several benchmarks and otherwise confounded by run length/early termination",
+    "error_adjacent_tools is error-adjacent spans; the corpus has no structured tool spans",
+    "seven source sessions carry two trace ids each, so graph-run counts are 10063 while source sessions are 10056",
+    "correlation is not causation; benchmark mix is a confounder"
+  ],
+  "counts": {
+    "child_of": 0,
+    "error_span_parity": "EXACT",
+    "followed_by": 231410,
+    "joined_error_spans": 21388,
+    "joined_spans": 241473,
+    "label_join_rate": 1.0,
+    "label_joined_runs": 10063,
+    "missing_store_status_backfilled": 1727,
+    "multi_trace_sessions": 7,
+    "name_mismatches": 0,
+    "relationships": 231410,
+    "source_error_spans": 21388,
+    "source_sessions": 10056,
+    "source_spans": 241473,
+    "source_traces": 10063,
+    "status_mismatches": 0,
+    "store_span_traces": 10063,
+    "store_spans": 241473
+  },
+  "dataset": "Exgentic/agent-llm-traces-v2",
+  "elapsed_seconds": 7.35,
+  "error_type_by_benchmark": {
+    "BadGatewayError": {
+      "appworld": {
+        "skipped": "only 17 runs have it - too few"
+      },
+      "browsecompplus": {
+        "skipped": "only 10 runs have it - too few"
+      },
+      "swebench": {
+        "skipped": "only 0 runs have it - too few"
+      },
+      "tau2_airline": {
+        "skipped": "only 0 runs have it - too few"
+      },
+      "tau2_retail": {
+        "skipped": "only 0 runs have it - too few"
+      },
+      "tau2_telecom": {
+        "skipped": "only 0 runs have it - too few"
+      }
+    },
+    "BadRequestError": {
+      "appworld": {
+        "skipped": "only 15 runs have it - too few"
+      },
+      "browsecompplus": {
+        "failure_rate_with": 1.0,
+        "failure_rate_without": 0.5568,
+        "rate_ratio": 1.8,
+        "runs_with": 46,
+        "runs_without": 1902
+      },
+      "swebench": {
+        "failure_rate_with": 0.9841,
+        "failure_rate_without": 0.0494,
+        "rate_ratio": 19.92,
+        "runs_with": 63,
+        "runs_without": 1903
+      },
+      "tau2_airline": {
+        "skipped": "only 0 runs have it - too few"
+      },
+      "tau2_retail": {
+        "skipped": "only 2 runs have it - too few"
+      },
+      "tau2_telecom": {
+        "skipped": "only 0 runs have it - too few"
+      }
+    },
+    "InternalServerError": {
+      "appworld": {
+        "skipped": "only 1 runs have it - too few"
+      },
+      "browsecompplus": {
+        "skipped": "only 0 runs have it - too few"
+      },
+      "swebench": {
+        "skipped": "only 4 runs have it - too few"
+      },
+      "tau2_airline": {
+        "skipped": "only 0 runs have it - too few"
+      },
+      "tau2_retail": {
+        "skipped": "only 1 runs have it - too few"
+      },
+      "tau2_telecom": {
+        "skipped": "only 0 runs have it - too few"
+      }
+    },
+    "RateLimitError": {
+      "appworld": {
+        "failure_rate_with": 0.9495,
+        "failure_rate_without": 0.738,
+        "rate_ratio": 1.29,
+        "runs_with": 99,
+        "runs_without": 1401
+      },
+      "browsecompplus": {
+        "failure_rate_with": 0.5526,
+        "failure_rate_without": 0.5675,
+        "rate_ratio": 0.97,
+        "runs_with": 38,
+        "runs_without": 1910
+      },
+      "swebench": {
+        "failure_rate_with": 0.1216,
+        "failure_rate_without": 0.0777,
+        "rate_ratio": 1.56,
+        "runs_with": 74,
+        "runs_without": 1892
+      },
+      "tau2_airline": {
+        "skipped": "only 10 runs have it - too few"
+      },
+      "tau2_retail": {
+        "skipped": "only 1 runs have it - too few"
+      },
+      "tau2_telecom": {
+        "skipped": "only 20 runs have it - too few"
+      }
+    },
+    "Unknown": {
+      "appworld": {
+        "failure_rate_with": 0.374,
+        "failure_rate_without": 0.7882,
+        "rate_ratio": 0.47,
+        "runs_with": 131,
+        "runs_without": 1369
+      },
+      "browsecompplus": {
+        "failure_rate_with": 0.5116,
+        "failure_rate_without": 0.5685,
+        "rate_ratio": 0.9,
+        "runs_with": 43,
+        "runs_without": 1905
+      },
+      "swebench": {
+        "failure_rate_with": 0.0333,
+        "failure_rate_without": 0.0823,
+        "rate_ratio": 0.4,
+        "runs_with": 120,
+        "runs_without": 1846
+      },
+      "tau2_airline": {
+        "skipped": "only 21 runs have it - too few"
+      },
+      "tau2_retail": {
+        "failure_rate_with": 0.2211,
+        "failure_rate_without": 0.3719,
+        "rate_ratio": 0.59,
+        "runs_with": 95,
+        "runs_without": 1753
+      },
+      "tau2_telecom": {
+        "failure_rate_with": 0.2152,
+        "failure_rate_without": 0.3932,
+        "rate_ratio": 0.55,
+        "runs_with": 79,
+        "runs_without": 1765
+      }
+    },
+    "chat_error": {
+      "appworld": {
+        "skipped": "only 29 runs have it - too few"
+      },
+      "browsecompplus": {
+        "failure_rate_with": 0.4512,
+        "failure_rate_without": 0.5723,
+        "rate_ratio": 0.79,
+        "runs_with": 82,
+        "runs_without": 1866
+      },
+      "swebench": {
+        "failure_rate_with": 0.0545,
+        "failure_rate_without": 0.0822,
+        "rate_ratio": 0.66,
+        "runs_with": 202,
+        "runs_without": 1764
+      },
+      "tau2_airline": {
+        "failure_rate_with": 0.3778,
+        "failure_rate_without": 0.4792,
+        "rate_ratio": 0.79,
+        "runs_with": 45,
+        "runs_without": 912
+      },
+      "tau2_retail": {
+        "failure_rate_with": 0.1933,
+        "failure_rate_without": 0.3759,
+        "rate_ratio": 0.51,
+        "runs_with": 119,
+        "runs_without": 1729
+      },
+      "tau2_telecom": {
+        "failure_rate_with": 0.271,
+        "failure_rate_without": 0.3926,
+        "rate_ratio": 0.69,
+        "runs_with": 107,
+        "runs_without": 1737
+      }
+    }
+  },
+  "error_type_results": {
+    "BadGatewayError": {
+      "skipped": "only 27 runs have it - too few"
+    },
+    "BadRequestError": {
+      "failure_rate_with": 0.9921,
+      "failure_rate_without": 0.4128,
+      "rate_ratio": 2.4,
+      "runs_with": 126,
+      "runs_without": 9937
+    },
+    "InternalServerError": {
+      "skipped": "only 6 runs have it - too few"
+    },
+    "RateLimitError": {
+      "failure_rate_with": 0.562,
+      "failure_rate_without": 0.4166,
+      "rate_ratio": 1.35,
+      "runs_with": 242,
+      "runs_without": 9821
+    },
+    "Unknown": {
+      "failure_rate_with": 0.2515,
+      "failure_rate_without": 0.4287,
+      "rate_ratio": 0.59,
+      "runs_with": 489,
+      "runs_without": 9574
+    },
+    "chat_error": {
+      "failure_rate_with": 0.2449,
+      "failure_rate_without": 0.4308,
+      "rate_ratio": 0.57,
+      "runs_with": 584,
+      "runs_without": 9479
+    }
+  },
+  "method": {
+    "access": "direct read-only parquet checkpoint scan",
+    "join": "source parquet trace_id -> session metadata; no attrs/properties scan",
+    "memory_controls": "duckdb threads=1, memory_limit=2GB; small columns only",
+    "store": "/media/big/rt-large-store"
+  },
+  "peak_rss_bytes": 607461376,
+  "results": {
+    "baseline_failure_rate": 0.4201,
+    "chain_edges_failed_mean": 21.52,
+    "chain_edges_success_mean": 24.06,
+    "error_adjacent_tools": {
+      "failure_rate_with": 0.4271,
+      "failure_rate_without": 0.4192,
+      "rate_ratio": 1.02,
+      "runs_with": 1084,
+      "runs_without": 8979
+    },
+    "error_spans": {
+      "failure_rate_with": 0.4236,
+      "failure_rate_without": 0.4196,
+      "rate_ratio": 1.01,
+      "runs_with": 1100,
+      "runs_without": 8963
+    },
+    "hierarchy_edges_failed_mean": 0.0,
+    "hierarchy_edges_success_mean": 0.0,
+    "immediate_retries": {
+      "failure_rate_with": 0.3824,
+      "failure_rate_without": 1.0,
+      "rate_ratio": 0.38,
+      "runs_with": 9450,
+      "runs_without": 613
+    },
+    "n_failed": 4227,
+    "n_runs": 10063,
+    "repeated_tool_calls": {
+      "skipped": "tool_name/args_hash are structurally absent from this chat-only corpus"
+    },
+    "span_count_failed_mean": 22.52,
+    "span_count_success_mean": 25.06
+  },
+  "timings": {
+    "feature_query_seconds": 0.17,
+    "source_scan_seconds": 6.85,
+    "store_small_column_scan_seconds": 0.16
+  }
+}

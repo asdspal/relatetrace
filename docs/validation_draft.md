@@ -71,9 +71,61 @@ End-to-end pass on Exgentic agent-llm-traces-v2:
   absent from this dataset by data truth, not processing error. Any tool
   ingesting filtered corpora must handle this or crash - as relate import
   correctly did before the closure fix.
-- ground truth: 10,056 runs with success labels (58% success, 4,227
-  failed), across 6 benchmarks - enables the failure-signature
-  correlation analysis (results in failure_signatures.json)
+- ground truth: 10,056 source sessions with success labels (58% success,
+  4,227 failed), across 6 benchmarks. Seven sessions contain two trace ids
+  each, so the graph holds 10,063 trace-level runs. This enables the
+  failure-signature correlation analysis below.
+
+## Tier 3 failure signatures: generic ERROR is null; typed errors carry signal
+
+The failure-signature analysis ran directly over the existing 9.7GB parquet
+checkpoint, read-only. It did not rebuild CSVs, reopen the store through a
+server, or scan the huge `attrs`/residual `properties` text columns. Small
+promoted store columns were joined to narrow nested leaf fields from the
+source parquet; DuckDB ran single-threaded under a 2GB memory limit.
+Measured end-to-end time 7.35s, peak RSS 579MB. Correctness checks:
+241,473/241,473 spans joined, 21,388/21,388 ERROR spans exact, label join
+rate 100%, zero status/name mismatches. The 1,727 early rows whose scalar
+fields were only in the residual storage representation were backfilled
+from the source leaf columns after the promoted rows showed zero mismatch.
+
+Primary result is honestly negative: generic ERROR presence is not a useful
+cross-benchmark failure predictor. Runs with at least one ERROR span fail
+42.36% of the time versus 41.96% for runs without one (ratio 1.01;
+1,100 runs with errors, 8,963 without). Error-adjacent spans are the same
+signal almost exactly (ratio 1.02). Hierarchy and tool-repeat signatures are
+structurally absent from this chat-only corpus: 0 CHILD_OF edges and no
+`tool_name`/`args_hash` fields.
+
+Benchmark stratification shows why no global claim is legitimate. ERROR
+presence is strongly positive in SWE-bench (24.86% failure with errors vs
+4.32% without, ratio 5.75), weakly positive in BrowseCompPlus (1.15x), and
+neutral-to-inverse in AppWorld, tau2-airline, tau2-retail, and tau2-telecom
+(ratios 0.56-0.92). Benchmark mix dominates any unstratified number.
+
+Typed errors are more informative than the generic ERROR bit:
+
+- `BadRequestError`: 126 affected runs; 99.21% failure vs 41.28% without
+  (ratio 2.40). In SWE-bench: 98.41% vs 4.94% (ratio 19.92). In
+  BrowseCompPlus: 100% vs 55.68% (ratio 1.80). Strong but narrow coverage.
+- `RateLimitError`: 242 affected runs; 56.20% failure vs 41.66% without
+  (ratio 1.35). Benchmark-dependent: positive in AppWorld (94.95% vs
+  73.80%) and SWE-bench (12.16% vs 7.77%), neutral in BrowseCompPlus.
+- `chat_error` and `Unknown` are inverse associations overall (about 24-25%
+  failure with them vs about 43% without). They often represent recoverable
+  model/tool interaction failures rather than terminal task failure.
+
+Same-name adjacency (`immediate_retries` in the original feature sketch) is
+not a valid retry signal here: it is constant in several benchmarks and
+otherwise entangled with run length and early termination. Failed runs are
+shorter on average than successful ones (22.52 vs 25.06 spans), so length
+and termination bias must be controlled before making any stronger claim.
+
+These are correlations, not causal effects or detector precision/recall.
+They do show a concrete cross-run question a single-trace viewer cannot
+answer, but the supportable product claim is narrow: typed error classes
+carry benchmark-specific failure signal; generic ERROR presence alone does
+not.
 
 ## What this validation does NOT claim
 
