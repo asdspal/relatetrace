@@ -54,10 +54,30 @@ all status absent -> UNSET. Detection claims are not made for this data.
 
 ## Tier 3 - Exgentic large scale (RUNNING - results pending)
 
-First impressions already visible in the streaming CSVs: spans.csv exceeds
-6GB before completion because real-world gen_ai instrumentation embeds the
-cumulative message history in EVERY span - storage cost is quadratic in
-session length. This is a finding users need to hear.
+Findings already established before import completes:
+
+1. Quadratic payload: real-world gen_ai instrumentation embeds the cumulative
+   message history in EVERY span. 241,473 spans canonicalize to ~36GB of CSV
+   from a 230MB compressed source - storage cost is quadratic in session
+   length. Any observability backend pays this; it is a finding users need
+   to hear, and it motivates content-addressed payload architecture.
+
+2. Phase 1 conversion throughput: 10,056 runs / 241,473 spans through the
+   real strict adapter in 17.8 minutes (226 spans/sec sustained), zero
+   adapter errors, memory bounded.
+
+3. Dangling parentage: the corpus is filtered to chat-only spans, so
+   parent_span_id references point at removed scaffold spans. Referential
+   closure enforced at ingest (dangling reference dropped, counted,
+   disclosed) - a real property of filtered trace corpora that any
+   import pipeline must handle.
+
+4. Duplicate traces exist in the published corpus (same session exported
+   more than once); deduplicated by trace id, count disclosed.
+
+5. Tooling ergonomics observation (for relate upstream, not a defect in
+   scope here): relate import processed ~15 minutes before failing on the
+   first dangling row; up-front validation would be cheaper.
 
 ## What this validation does NOT claim
 
