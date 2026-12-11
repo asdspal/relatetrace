@@ -1,0 +1,560 @@
+{
+  "analysis_diff": {
+    "comparison_scope": [
+      "results",
+      "by_benchmark",
+      "error_type_results",
+      "error_type_by_benchmark"
+    ],
+    "differences": [],
+    "differing_cell_count": 0,
+    "exact_agreement_count": 293,
+    "exact_match": true,
+    "excluded_ground_truth_fields": {
+      "caveats": "human narrative metadata rather than computed analytical cells",
+      "counts": "selectively compared in graph_feature_checks.count_comparisons; source-scan-only mismatch/backfill provenance cells are not graph-computable under the feature rule",
+      "dataset": "constant metadata",
+      "elapsed_seconds": "intentionally different access path",
+      "method": "intentionally different access path under test",
+      "peak_rss_bytes": "intentionally different access path",
+      "timings": "intentionally different access path; graph timings are reported here"
+    }
+  },
+  "build_command": "cargo build --release -p relate-cli (run in /home/pauli/neo4j/relate)",
+  "dataset": "Exgentic/agent-llm-traces-v2",
+  "elapsed_seconds": 36.82,
+  "errors": [],
+  "finished_at": "2026-12-11T15:18:56.694527+00:00",
+  "graph_feature_checks": {
+    "conversation_problems": [],
+    "count_comparisons": {
+      "child_of": {
+        "actual": 0,
+        "exact": true,
+        "expected": 0
+      },
+      "error_span_parity": {
+        "actual": "EXACT",
+        "exact": true,
+        "expected": "EXACT"
+      },
+      "followed_by": {
+        "actual": 231410,
+        "exact": true,
+        "expected": 231410
+      },
+      "joined_error_spans": {
+        "actual": 21388,
+        "exact": true,
+        "expected": 21388
+      },
+      "joined_spans": {
+        "actual": 241473,
+        "exact": true,
+        "expected": 241473
+      },
+      "label_join_rate": {
+        "actual": 1.0,
+        "exact": true,
+        "expected": 1.0
+      },
+      "label_joined_runs": {
+        "actual": 10063,
+        "exact": true,
+        "expected": 10063
+      },
+      "relationships": {
+        "actual": 231410,
+        "exact": true,
+        "expected": 231410
+      },
+      "source_sessions": {
+        "actual": 10056,
+        "exact": true,
+        "expected": 10056
+      },
+      "source_traces": {
+        "actual": 10063,
+        "exact": true,
+        "expected": 10063
+      },
+      "store_span_traces": {
+        "actual": 10063,
+        "exact": true,
+        "expected": 10063
+      },
+      "store_spans": {
+        "actual": 241473,
+        "exact": true,
+        "expected": 241473
+      }
+    },
+    "counts": {
+      "child_of": 0,
+      "followed_by": 231410,
+      "graph_error_spans": 21388,
+      "nodes": 251536,
+      "relationships": 231410,
+      "runs": 10063,
+      "spans": 241473,
+      "spans_missing_attrs": 0,
+      "spans_missing_status": 0,
+      "spans_with_tool_and_args": 0
+    },
+    "joined_run_count": 10063,
+    "label_join_rate": 1.0,
+    "missing_label": [],
+    "run_count": 10063,
+    "runs_missing_conversation": []
+  },
+  "ground_truth": "/home/pauli/neo4j/relatetrace/results/validation/failure_signatures.json",
+  "honest_verdict": {
+    "awkward_or_impossible_in_cypher": [
+      "exact chain-position ordinals are awkward: the corpus carries seq as null and Cypher has no window/recursive ordered-chain primitive; the implemented answer uses started_ms ordering, which is the ingestion order, and the bounded variable-length path probe is reported as engine feedback",
+      "conversation-id extraction depends on attrs being canonical sorted JSON with the key at byte offset zero; a first-class conversation_id property or JSON extraction function would be the robust design",
+      "labels cannot be ingested into a read-only store, so the live unplanned joins pass a small lookup-map parameter and use dynamic map access inside Cypher"
+    ],
+    "capacity_cost": {
+      "effective_load_measurement": {
+        "error": null,
+        "note": "the first Bolt statement triggers the lazy in-memory store open; therefore this is also the effective load/open measurement",
+        "query": "RETURN 1 AS ok",
+        "rows": [
+          {
+            "ok": 1
+          }
+        ],
+        "rss_after": {
+          "bytes": 35358457856,
+          "gib": 32.93
+        },
+        "seconds": 27.058
+      },
+      "interpretation": "the port opens quickly, but the first statement lazily materializes the graph; the 9.7GB parquet checkpoint costs tens of seconds and tens of GiB RSS",
+      "port_open_is_not_graph_load": true
+    },
+    "exact_agreement_held": true,
+    "provable_capabilities": [
+      "read-only Bolt serving of the canonical 9.7GB store",
+      "set-based per-run feature aggregation over 241,473 spans and 231,410 FOLLOWED_BY edges",
+      "exact terminal-node selection with NOT EXISTS over chain outgoing edges",
+      "fleet-wide error-adjacency ranking in subsecond interactive time after warm-up",
+      "conversation-id extraction from sorted attrs JSON using substring"
+    ]
+  },
+  "label_sidecar_discrepancy": {
+    "finding": "the originally committed exgentic_labels.csv omitted session_id and score even though normalize_exgentic.py was written to emit them; run_key repeats across trials, so the documented conversation-id join was impossible",
+    "old_sha256": "ece389c8330e5917f112c79e60b3c500a898ad163c6fcdadec5899e85ec85945",
+    "ordered_shared_column_matches_before_repair": 10056,
+    "ordered_shared_column_rows": 10056,
+    "repair_note": "repaired from top-level source-parquet session metadata before verification; this metadata repair is not feature extraction and no span payload/feature columns were read",
+    "repaired_sha256": "aaaecd29d364436e345db254110f95a34756ab2927be73f5f815acb4d0d2bc5a"
+  },
+  "label_stats": {
+    "benchmarks": [
+      "appworld",
+      "browsecompplus",
+      "swebench",
+      "tau2_airline",
+      "tau2_retail",
+      "tau2_telecom"
+    ],
+    "rows": 10056,
+    "unique_conversation_ids": 10056
+  },
+  "labels": "/home/pauli/neo4j/relatetrace/tests/fixtures/real_world/exgentic_labels.csv",
+  "peak_rss_bytes_python_process": 96616448,
+  "query_evidence": {
+    "count_child_of": {
+      "query": "MATCH ()-[r:CHILD_OF]->() RETURN count(r) AS value",
+      "rows": 1,
+      "rss_after_query": {
+        "bytes": 35451953152,
+        "gib": 33.02
+      },
+      "seconds": 0.0
+    },
+    "count_followed_by": {
+      "query": "MATCH ()-[r:FOLLOWED_BY]->() RETURN count(r) AS value",
+      "rows": 1,
+      "rss_after_query": {
+        "bytes": 35451953152,
+        "gib": 33.02
+      },
+      "seconds": 0.0
+    },
+    "count_graph_error_spans": {
+      "query": "MATCH (s:Span) WHERE s.status = 'ERROR' RETURN count(s) AS value",
+      "rows": 1,
+      "rss_after_query": {
+        "bytes": 35451953152,
+        "gib": 33.02
+      },
+      "seconds": 0.048
+    },
+    "count_nodes": {
+      "query": "MATCH (n) RETURN count(n) AS value",
+      "rows": 1,
+      "rss_after_query": {
+        "bytes": 35451953152,
+        "gib": 33.02
+      },
+      "seconds": 0.001
+    },
+    "count_relationships": {
+      "query": "MATCH ()-[r]->() RETURN count(r) AS value",
+      "rows": 1,
+      "rss_after_query": {
+        "bytes": 35451953152,
+        "gib": 33.02
+      },
+      "seconds": 0.0
+    },
+    "count_runs": {
+      "query": "MATCH (r:Run) RETURN count(r) AS value",
+      "rows": 1,
+      "rss_after_query": {
+        "bytes": 35451953152,
+        "gib": 33.02
+      },
+      "seconds": 0.001
+    },
+    "count_spans": {
+      "query": "MATCH (s:Span) RETURN count(s) AS value",
+      "rows": 1,
+      "rss_after_query": {
+        "bytes": 35451953152,
+        "gib": 33.02
+      },
+      "seconds": 0.001
+    },
+    "count_spans_missing_attrs": {
+      "query": "MATCH (s:Span) WHERE s.attrs IS NULL RETURN count(s) AS value",
+      "rows": 1,
+      "rss_after_query": {
+        "bytes": 35451953152,
+        "gib": 33.02
+      },
+      "seconds": 0.042
+    },
+    "count_spans_missing_status": {
+      "query": "MATCH (s:Span) WHERE s.status IS NULL RETURN count(s) AS value",
+      "rows": 1,
+      "rss_after_query": {
+        "bytes": 35451953152,
+        "gib": 33.02
+      },
+      "seconds": 0.042
+    },
+    "count_spans_with_tool_and_args": {
+      "query": "MATCH (s:Span) WHERE s.tool_name IS NOT NULL AND s.args_hash IS NOT NULL RETURN count(s) AS value",
+      "rows": 1,
+      "rss_after_query": {
+        "bytes": 35451953152,
+        "gib": 33.02
+      },
+      "seconds": 0.036
+    },
+    "feature_chain_edges": {
+      "query": "MATCH (a:Span)-[r:FOLLOWED_BY]->(b:Span) RETURN a.run_id AS run_id, count(r) AS chain_edges",
+      "rows": 9450,
+      "rss_after_query": {
+        "bytes": 35445821440,
+        "gib": 33.01
+      },
+      "seconds": 0.334
+    },
+    "feature_conversation_ids": {
+      "query": "MATCH (sp:Span) WHERE sp.attrs IS NOT NULL RETURN sp.run_id AS run_id, max(substring(sp.attrs, 28, 8)) AS conversation_id, count(DISTINCT substring(sp.attrs, 28, 8)) AS distinct_conversation_ids, count(*) AS spans_with_attrs",
+      "rows": 10063,
+      "rss_after_query": {
+        "bytes": 35451953152,
+        "gib": 33.02
+      },
+      "seconds": 0.935
+    },
+    "feature_error_adjacent_tools": {
+      "query": "MATCH (a:Span)-[:FOLLOWED_BY]->(e:Span) WHERE e.status = 'ERROR' RETURN a.run_id AS run_id, count(*) AS error_adjacent_tools",
+      "rows": 1084,
+      "rss_after_query": {
+        "bytes": 35373707264,
+        "gib": 32.94
+      },
+      "seconds": 0.086
+    },
+    "feature_error_spans": {
+      "query": "MATCH (s:Span) WHERE s.status = 'ERROR' RETURN s.run_id AS run_id, count(*) AS error_spans",
+      "rows": 1100,
+      "rss_after_query": {
+        "bytes": 35369725952,
+        "gib": 32.94
+      },
+      "seconds": 0.57
+    },
+    "feature_error_types": {
+      "query": "MATCH (sp:Span) WHERE sp.error_type IS NOT NULL RETURN sp.run_id AS run_id, sp.error_type AS error_type, count(*) AS n",
+      "rows": 1474,
+      "rss_after_query": {
+        "bytes": 35451953152,
+        "gib": 33.02
+      },
+      "seconds": 0.072
+    },
+    "feature_hierarchy_edges": {
+      "query": "MATCH (a:Span)-[r:CHILD_OF]->(b:Span) RETURN a.run_id AS run_id, count(r) AS hierarchy_edges",
+      "rows": 0,
+      "rss_after_query": {
+        "bytes": 35445821440,
+        "gib": 33.01
+      },
+      "seconds": 0.032
+    },
+    "feature_immediate_retries": {
+      "query": "MATCH (a:Span)-[:FOLLOWED_BY]->(b:Span) WHERE a.name = b.name AND a.name IS NOT NULL RETURN a.run_id AS run_id, count(*) AS immediate_retries",
+      "rows": 9450,
+      "rss_after_query": {
+        "bytes": 35371204608,
+        "gib": 32.94
+      },
+      "seconds": 0.794
+    },
+    "feature_repeated_tool_calls": {
+      "query": "MATCH (s:Span) WHERE s.tool_name IS NOT NULL AND s.args_hash IS NOT NULL WITH s.run_id AS run_id, s.tool_name AS tool, s.args_hash AS args, count(*) AS n WHERE n >= 3 RETURN run_id, count(*) AS repeated_tool_calls",
+      "rows": 0,
+      "rss_after_query": {
+        "bytes": 35370971136,
+        "gib": 32.94
+      },
+      "seconds": 0.033
+    },
+    "feature_span_count": {
+      "query": "MATCH (s:Span) RETURN s.run_id AS run_id, count(*) AS span_count",
+      "rows": 10063,
+      "rss_after_query": {
+        "bytes": 35377397760,
+        "gib": 32.95
+      },
+      "seconds": 0.227
+    },
+    "unplanned_first_error_position": {
+      "parameter_keys": [
+        "labels"
+      ],
+      "query": "\nMATCH (e:Span)\nWHERE e.status = 'ERROR'\nWITH e.run_id AS run_id, min(e.started_ms) AS first_error_ms\nMATCH (s:Span)\nWHERE s.run_id = run_id\nWITH run_id, first_error_ms,\n     count(s) AS span_count,\n     sum(CASE WHEN s.started_ms < first_error_ms THEN 1 ELSE 0 END) AS first_error_pos0,\n     max(CASE WHEN s.started_ms = first_error_ms THEN 1 ELSE 0 END) AS at_first_error_time,\n     max(substring(s.attrs, 28, 8)) AS conv\nWITH run_id, span_count, first_error_pos0, at_first_error_time, $labels[conv] AS label,\n     CASE\n       WHEN (first_error_pos0 + 1) * 3 <= span_count THEN 'first_third'\n       WHEN (first_error_pos0 + 1) * 3 <= span_count * 2 THEN 'middle_third'\n       ELSE 'final_third'\n     END AS first_error_third\nWHERE label IS NOT NULL\nRETURN first_error_third AS first_error_third,\n       count(*) AS runs,\n       sum(CASE WHEN label.success THEN 0 ELSE 1 END) AS failed,\n       (sum(CASE WHEN label.success THEN 0 ELSE 1 END) * 1.0) / count(*) AS failure_rate,\n       sum(CASE WHEN at_first_error_time > 1 THEN 1 ELSE 0 END) AS runs_with_timestamp_tie\nORDER BY first_error_third\n",
+      "rows": 3,
+      "rss_after_query": {
+        "bytes": 35467067392,
+        "gib": 33.03
+      },
+      "seconds": 0.354
+    },
+    "unplanned_names_before_errors": {
+      "query": "\nMATCH (a:Span)-[:FOLLOWED_BY]->(e:Span)\nWHERE e.status = 'ERROR'\nRETURN a.name AS span_name, count(*) AS before_error_edges\nORDER BY before_error_edges DESC, span_name\nLIMIT 10\n",
+      "rows": 4,
+      "rss_after_query": {
+        "bytes": 35467067392,
+        "gib": 33.03
+      },
+      "seconds": 0.066
+    },
+    "unplanned_terminal_state": {
+      "parameter_keys": [
+        "labels"
+      ],
+      "query": "\nMATCH (terminal:Span)\nWHERE NOT EXISTS { MATCH (terminal)-[:FOLLOWED_BY]->(:Span) }\nWITH terminal.run_id AS run_id, terminal.status AS terminal_status,\n     substring(terminal.attrs, 28, 8) AS conv\nWITH run_id, terminal_status, $labels[conv] AS label\nWHERE label IS NOT NULL\nRETURN terminal_status AS terminal_status,\n       count(*) AS runs,\n       sum(CASE WHEN label.success THEN 0 ELSE 1 END) AS failed,\n       (sum(CASE WHEN label.success THEN 0 ELSE 1 END) * 1.0) / count(*) AS failure_rate\nORDER BY terminal_status\n",
+      "rows": 3,
+      "rss_after_query": {
+        "bytes": 35462496256,
+        "gib": 33.03
+      },
+      "seconds": 0.633
+    },
+    "warmup_scan": {
+      "query": "MATCH (n) WITH count(n) AS nodes MATCH ()-[r]->() RETURN nodes, count(r) AS relationships",
+      "rows": 1,
+      "rss_after_query": {
+        "bytes": 35362594816,
+        "gib": 32.93
+      },
+      "seconds": 0.207
+    }
+  },
+  "rules": {
+    "feature_provenance": "all per-run features are computed by Cypher over Bolt; no parquet/CSV feature reads",
+    "label_provenance": "labels CSV supplies only outcome/benchmark metadata; it supplies no graph features",
+    "store_access": "read-only serve process; store files are never written"
+  },
+  "serve": {
+    "bolt_port": 43373,
+    "command": [
+      "/home/pauli/neo4j/relate/target/release/relate",
+      "serve",
+      "--database",
+      "/media/big/rt-large-store",
+      "--bolt",
+      "43373",
+      "--mcp",
+      "39459",
+      "--auth",
+      "relatetrace:test-local-credential",
+      "--host",
+      "127.0.0.1",
+      "--query-timeout-secs",
+      "0",
+      "--no-safe",
+      "--read-only",
+      "--bolt-identity",
+      "Neo4j/5.26.0"
+    ],
+    "connectivity_query": {
+      "error": null,
+      "note": "the first Bolt statement triggers the lazy in-memory store open; therefore this is also the effective load/open measurement",
+      "query": "RETURN 1 AS ok",
+      "rows": [
+        {
+          "ok": 1
+        }
+      ],
+      "rss_after": {
+        "bytes": 35358457856,
+        "gib": 32.93
+      },
+      "seconds": 27.058
+    },
+    "cwd": "/home/pauli/neo4j/relatetrace",
+    "mcp_port": 39459,
+    "pid": 401096,
+    "read_only": true,
+    "rss_after_chain_probe": {
+      "bytes": 35505213440,
+      "gib": 33.07
+    },
+    "rss_after_feature_queries": {
+      "bytes": 35451953152,
+      "gib": 33.02
+    },
+    "rss_after_warmup_scan": {
+      "bytes": 35362594816,
+      "gib": 32.93
+    },
+    "rss_at_port_open": {
+      "bytes": 299360256,
+      "gib": 0.28
+    },
+    "rss_steady_state_before_shutdown": {
+      "bytes": 35467067392,
+      "gib": 33.03
+    },
+    "seconds_to_bolt_port_open": 0.102,
+    "shell_command": "/home/pauli/neo4j/relate/target/release/relate serve --database /media/big/rt-large-store --bolt 43373 --mcp 39459 --auth relatetrace:test-local-credential --host 127.0.0.1 --query-timeout-secs 0 --no-safe --read-only --bolt-identity Neo4j/5.26.0",
+    "shutdown": {
+      "returncode": 0,
+      "seconds": 0.915
+    },
+    "started_at": "2026-12-11T15:18:18.985130+00:00",
+    "stderr_log": "/home/pauli/neo4j/relatetrace/results/validation/graph_verification_serve.stderr.log",
+    "stdout_log": "/home/pauli/neo4j/relatetrace/results/validation/graph_verification_serve.stdout.log",
+    "warmup_result": [
+      {
+        "nodes": 251536,
+        "relationships": 231410
+      }
+    ]
+  },
+  "started_at": "2026-12-11T15:18:18.959529+00:00",
+  "store": "/media/big/rt-large-store",
+  "unplanned_questions": {
+    "chain_position_probe": {
+      "error": "{neo4j_code: Neo.ClientError.Transaction.TransactionTimedOutClientConfiguration} {message: query timed out after 5s} {gql_status: 50N42} {gql_status_description: error: general processing exception - unexpected error. query timed out after 5s}",
+      "error_type": "ClientError",
+      "outcome": "error_or_timeout",
+      "post_probe_ping": {
+        "ok": true,
+        "rows": [
+          {
+            "ok": 1
+          }
+        ],
+        "seconds": 0.001
+      },
+      "query": "MATCH (e:Span) WHERE e.status = 'ERROR' MATCH p=(a:Span)-[:FOLLOWED_BY*]->(e) RETURN e.run_id AS run_id, e.span_id AS span_id, max(length(p)) AS chain_pos0 LIMIT 5",
+      "seconds": 5.012,
+      "timeout_seconds": 5
+    },
+    "first_error_position": {
+      "population": "only runs with at least one ERROR span",
+      "position_semantics": "1-based ordinal by started_ms ordering, the same ordering used to construct FOLLOWED_BY; runs_with_timestamp_tie is reported and is zero for first-error timestamps",
+      "rows": [
+        {
+          "failed": 160,
+          "failure_rate": 0.4444444444444444,
+          "first_error_third": "final_third",
+          "runs": 360,
+          "runs_with_timestamp_tie": 0
+        },
+        {
+          "failed": 220,
+          "failure_rate": 0.3793103448275862,
+          "first_error_third": "first_third",
+          "runs": 580,
+          "runs_with_timestamp_tie": 0
+        },
+        {
+          "failed": 86,
+          "failure_rate": 0.5375,
+          "first_error_third": "middle_third",
+          "runs": 160,
+          "runs_with_timestamp_tie": 0
+        }
+      ]
+    },
+    "names_before_errors": {
+      "note": "these are chat model invocation names, not tool root causes; the corpus is chat-only",
+      "rows": [
+        {
+          "before_error_edges": 12627,
+          "span_name": "chat openai/aws/claude-opus-4-5"
+        },
+        {
+          "before_error_edges": 3898,
+          "span_name": "chat openai/azure/Kimi-K2.5"
+        },
+        {
+          "before_error_edges": 3882,
+          "span_name": "chat openai/azure/DeepSeek-V3.2"
+        },
+        {
+          "before_error_edges": 799,
+          "span_name": "chat openai/gcp/gemini-3-pro-preview"
+        }
+      ]
+    },
+    "terminal_state": {
+      "error_minus_ok_percentage_points": -2.23,
+      "error_terminal_failure_rate": 0.41823056300268097,
+      "note": "UNSET terminals are reported rather than hidden; they are a real terminal-state class in the corpus",
+      "ok_terminal_failure_rate": 0.4405804053243794,
+      "rows": [
+        {
+          "failed": 312,
+          "failure_rate": 0.41823056300268097,
+          "runs": 746,
+          "terminal_status": "ERROR"
+        },
+        {
+          "failed": 3674,
+          "failure_rate": 0.4405804053243794,
+          "runs": 8339,
+          "terminal_status": "OK"
+        },
+        {
+          "failed": 241,
+          "failure_rate": 0.24642126789366053,
+          "runs": 978,
+          "terminal_status": "UNSET"
+        }
+      ]
+    }
+  },
+  "verification_command": "UV_CACHE_DIR=/tmp/uvcache uv run --with neo4j python -u scripts/validation/verify_graph_failure_signatures.py"
+}

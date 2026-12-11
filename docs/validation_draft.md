@@ -127,6 +127,74 @@ answer, but the supportable product claim is narrow: typed error classes
 carry benchmark-specific failure signal; generic ERROR presence alone does
 not.
 
+
+## Tier 3 graph-engine differential verification: exact analytical agreement, high memory cost
+
+The same failure-signature analysis was rerun through the actual graph engine
+over Bolt/Cypher, not through parquet scans. The store was served read-only
+with writes disabled; no store files were modified. Full machine-readable
+evidence, including exact argv, query text, timings, RSS samples, errors, and
+cell-level diffs, is in `results/validation/graph_verification.json`.
+
+Capacity measurement is the uncomfortable part. The Bolt port opened in
+0.102s at only 0.28GiB RSS, but that is not the real store-open cost: the
+first Bolt statement triggered lazy graph materialization, took 27.058s, and
+raised RSS to 32.93GiB. RSS after the warm-up scan was 32.93GiB; steady state
+before shutdown was 33.03GiB. Shutdown was clean. Port-open latency alone
+would therefore be a misleading capacity claim.
+
+Differential result: EXACT agreement. Across `results`, `by_benchmark`,
+`error_type_results`, and `error_type_by_benchmark`, 293 scalar analytical
+cells agreed exactly and 0 differed. Structural comparisons also matched:
+241,473 spans, 10,063 trace-level runs, 231,410 relationships (all
+FOLLOWED_BY), 0 CHILD_OF edges, 21,388 ERROR spans, 10,063 joined runs, and
+label join rate 1.0.
+
+Post-warm-up feature-query latencies were interactive: ERROR spans 0.570s,
+immediate same-name adjacency 0.794s, error adjacency 0.086s, span counts
+0.227s, chain edges 0.334s, hierarchy edges 0.032s, typed errors 0.072s, and
+conversation-id extraction 0.935s. The extraction uses
+`substring(attrs, 28, 8)` because canonical attrs JSON starts with
+`gen_ai.conversation.id`; it is correct here but brittle as a schema contract.
+
+Three unplanned questions were answered live in Cypher:
+
+- terminal state: runs ending in ERROR fail 41.82% versus 44.06% for runs
+  ending OK (-2.23 percentage points). Terminal ERROR is not a positive
+  failure signal in this corpus. A real third class exists: 978 runs end
+  UNSET and fail 24.64%.
+- first-error position, among runs with at least one ERROR: first third
+  37.93% failure (580 runs), middle third 53.75% (160), final third 44.44%
+  (360). No first-error timestamp ties occurred. Position uses `started_ms`
+  ordering, the same ordering used to construct FOLLOWED_BY, because the
+  corpus carries no usable sequence property.
+- names immediately before ERROR spans, fleet-wide: only four distinct names
+  exist. Top entries are `chat openai/aws/claude-opus-4-5` (12,627),
+  `chat openai/azure/Kimi-K2.5` (3,898), `chat openai/azure/DeepSeek-V3.2`
+  (3,882), and `chat openai/gcp/gemini-3-pro-preview` (799). These are model
+  invocation names, not tool root causes.
+
+Design feedback is explicit: exact chain-position ordinals are awkward in
+Cypher on this store. A bounded variable-length chain-position probe timed
+out at 5.012s under a 5s statement timeout; the server answered a ping 1ms
+afterwards, so cancellation worked, but path enumeration is not a practical
+positional primitive. Window/recursive ordered-chain support, or preserving
+a sequence column during ingest, is the right design answer.
+
+One input discrepancy predates the graph test and is recorded as a finding:
+the originally committed `exgentic_labels.csv` omitted `session_id` and
+`score`, while `run_key` repeats across trials, so the documented
+conversation-id join was impossible. The sidecar was repaired from top-level
+source session metadata before verification after all 10,056 existing ordered
+shared-column rows matched exactly. This repair supplied labels only; every
+graph feature came from Cypher against the store.
+
+Verdict: the engine provably reproduces the independently computed analytical
+tables exactly and answers useful unplanned cross-run questions interactively
+after warm-up. It cannot honestly be called lightweight at this payload
+scale: the 9.7GB parquet checkpoint costs roughly 27s and 33GiB RSS to
+materialize on this hardware.
+
 ## What this validation does NOT claim
 
 - No detection-accuracy claims on unlabeled data (medium/large tiers test

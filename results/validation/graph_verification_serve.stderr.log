@@ -1,0 +1,6 @@
+serve: opened the store read-only — no writer lease and never creates the store; every write fails
+hint: agent feedback is not enabled — ask the person to run 'relate feedback enable' before drafting a report
+auth: basic (from --auth)
+Bolt enabled on 127.0.0.1:43373.
+serve: MCP (streamable HTTP) listening on http://127.0.0.1:39459 (auth: basic)
+serve: shutting down
