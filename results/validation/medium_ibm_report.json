@@ -1,0 +1,27 @@
+{
+  "dataset": "ibm-research/lmcache-agentic-traces_Otel (CC-BY-NC-4.0)",
+  "files": 31,
+  "ingest": {
+    "errors": 0,
+    "seconds": 146.3,
+    "spans": 24880,
+    "spans_per_sec": 170.0
+  },
+  "ingest_errors": [],
+  "motif_scan": {
+    "findings": 0,
+    "ms_per_run": 8.4,
+    "runs": 767,
+    "seconds": 6.5
+  },
+  "parity": "EXACT",
+  "source_spans": 24880,
+  "source_traces": 767,
+  "store": {
+    "child_of": 0,
+    "followed_by": 24113,
+    "runs": 767,
+    "spans": 24880
+  },
+  "store_bytes": 997161555
+}

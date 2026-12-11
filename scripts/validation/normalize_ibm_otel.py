@@ -10,6 +10,7 @@ ways - each normalization is documented here and counted in the report:
 Spans are emitted in start_time order within each trace; the FOLLOWED_BY
 chain the ingest derives from document order then means temporal order.
 """
+
 import hashlib
 import json
 import sys
@@ -50,11 +51,25 @@ def normalize(in_path, out_dir, traces_per_file=25):
         if not batch:
             return
         stats["files"] += 1
-        doc = {"resourceSpans": [{
-            "resource": {"attributes": [
-                {"key": "service.name", "value": {"stringValue": "ibm-lmcache-agentic"}},
-                {"key": "rt.normalizer", "value": {"stringValue": "normalize_ibm_otel.py v1"}}]},
-            "scopeSpans": [{"scope": {}, "spans": batch}]}]}
+        doc = {
+            "resourceSpans": [
+                {
+                    "resource": {
+                        "attributes": [
+                            {
+                                "key": "service.name",
+                                "value": {"stringValue": "ibm-lmcache-agentic"},
+                            },
+                            {
+                                "key": "rt.normalizer",
+                                "value": {"stringValue": "normalize_ibm_otel.py v1"},
+                            },
+                        ]
+                    },
+                    "scopeSpans": [{"scope": {}, "spans": batch}],
+                }
+            ]
+        }
         # one resourceSpans entry per file is wrong for multi-trace batches:
         # spans carry their own traceIds, so a single bucket is fine.
         path = out_dir / f"ibm_otel_{stats['files']:04d}.json"
@@ -77,21 +92,28 @@ def normalize(in_path, out_dir, traces_per_file=25):
                 if prior is not None and prior != span["span_id"]:
                     stats["span_id_collisions"] += 1
                 seen_span_ids[hex_sid] = span["span_id"]
-                attrs = [kv("rt.original.span_id", span["span_id"]),
-                         kv("rt.original.trace_id", tid)]
+                attrs = [
+                    kv("rt.original.span_id", span["span_id"]),
+                    kv("rt.original.trace_id", tid),
+                ]
                 for key, value in sorted(span.get("attributes", {}).items()):
                     attrs.append(kv(key, value))
-                batch.append({
-                    "traceId": hex_tid,
-                    "spanId": hex_sid,
-                    "name": span["span_id"].rsplit("-", 1)[-1],
-                    "startTimeUnixNano": nano(span["start_time"]),
-                    "endTimeUnixNano": nano(span["end_time"]),
-                    "attributes": attrs,
-                })
+                batch.append(
+                    {
+                        "traceId": hex_tid,
+                        "spanId": hex_sid,
+                        "name": span["span_id"].rsplit("-", 1)[-1],
+                        "startTimeUnixNano": nano(span["start_time"]),
+                        "endTimeUnixNano": nano(span["end_time"]),
+                        "attributes": attrs,
+                    }
+                )
                 batch_spans += 1
                 stats["spans"] += 1
-            if batch_spans >= traces_per_file * 40 or len({s["traceId"] for s in batch}) >= traces_per_file:
+            if (
+                batch_spans >= traces_per_file * 40
+                or len({s["traceId"] for s in batch}) >= traces_per_file
+            ):
                 flush()
     flush()
     print(json.dumps(stats))
@@ -99,6 +121,11 @@ def normalize(in_path, out_dir, traces_per_file=25):
 
 
 if __name__ == "__main__":
-    sys.exit(0 if normalize(
-        "tests/fixtures/real_world/ibm_otel_traces.jsonl",
-        "tests/fixtures/real_world/ibm_otel_normalized") else 1)
+    sys.exit(
+        0
+        if normalize(
+            "tests/fixtures/real_world/ibm_otel_traces.jsonl",
+            "tests/fixtures/real_world/ibm_otel_normalized",
+        )
+        else 1
+    )

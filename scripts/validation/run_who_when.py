@@ -2,6 +2,7 @@
 score against ground truth. Honest-report contract (specs.md S5):
 negative results are reported, never omitted.
 """
+
 import json
 import sys
 import time
@@ -12,12 +13,13 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tests"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from conftest import launch_relate  # noqa: E402
+import os
 
-from relatetrace.ingest import ingest_file  # noqa: E402
-from relatetrace.motifs import scan_findings  # noqa: E402
-from relatetrace.store import driver  # noqa: E402
-import os  # noqa: E402
+from conftest import launch_relate
+
+from relatetrace.ingest import ingest_file
+from relatetrace.motifs import scan_findings
+from relatetrace.store import driver
 
 
 def main():
@@ -31,8 +33,12 @@ def main():
     os.environ["RELATE_BOLT_URL"] = f"bolt://127.0.0.1:{server.bolt_port}"
     os.environ["RELATE_AUTH"] = server.auth
     bolt = driver()
-    report = {"dataset": "Who&When (Zhang et al., ICML 2025)",
-              "tasks": len(tasks), "ingest_errors": [], "per_task": []}
+    report = {
+        "dataset": "Who&When (Zhang et al., ICML 2025)",
+        "tasks": len(tasks),
+        "ingest_errors": [],
+        "per_task": [],
+    }
     try:
         t0 = time.monotonic()
         total_spans = 0
@@ -41,10 +47,15 @@ def main():
                 stats = ingest_file(str(path), bolt, adapter="who_when")
                 total_spans += stats["spans"]
             except Exception as exc:  # noqa: BLE001 - report every failure, never hide one
-                report["ingest_errors"].append({"file": path.name, "error": str(exc)[:300]})
+                report["ingest_errors"].append(
+                    {"file": path.name, "error": str(exc)[:300]}
+                )
         ingest_s = time.monotonic() - t0
-        report["ingest"] = {"spans": total_spans, "seconds": round(ingest_s, 2),
-                            "errors": len(report["ingest_errors"])}
+        report["ingest"] = {
+            "spans": total_spans,
+            "seconds": round(ingest_s, 2),
+            "errors": len(report["ingest_errors"]),
+        }
 
         # motif scan per run
         t0 = time.monotonic()
@@ -83,13 +94,21 @@ def main():
                 scored += 1
                 agent_hits += hit_agent
                 step_hits += hit_step
-            report["per_task"].append({
-                "qid": qid, "n_messages": len(doc["history"]),
-                "findings": [{"motif": f["motif"], "spans": f.get("spans")} for f in findings],
-                "mistake_agent": None if label is None else label["mistake_agent"],
-                "mistake_step": None if label is None else int(label["mistake_step"]),
-                "hit_agent": hit_agent, "hit_step": hit_step,
-            })
+            report["per_task"].append(
+                {
+                    "qid": qid,
+                    "n_messages": len(doc["history"]),
+                    "findings": [
+                        {"motif": f["motif"], "spans": f.get("spans")} for f in findings
+                    ],
+                    "mistake_agent": None if label is None else label["mistake_agent"],
+                    "mistake_step": None
+                    if label is None
+                    else int(label["mistake_step"]),
+                    "hit_agent": hit_agent,
+                    "hit_step": hit_step,
+                }
+            )
         scan_s = time.monotonic() - t0
         report["scan"] = {"seconds": round(scan_s, 2)}
         report["results"] = {
