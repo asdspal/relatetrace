@@ -1,0 +1,11 @@
+{
+  "adapter_errors": 0,
+  "dangling_parents_dropped": 241473,
+  "empty_runs": 0,
+  "import_rc": 0,
+  "import_seconds": 1796.8,
+  "import_tail": "e\":\"status\",\"type\":\"string\"},{\"name\":\"target_agent\",\"type\":\"string\"},{\"name\":\"tool_name\",\"type\":\"string\"}]},{\"kind\":\"relationships\",\"tag\":\"FOLLOWED_BY\",\"files\":[\"/home/pauli/rt-large-csv/rel_followed_by.csv\"],\"columns\":[{\"name\":\":START_ID()\",\"type\":\"string\"},{\"name\":\":END_ID()\",\"type\":\"string\"}]}],\"rejected\":{\"total\":0,\"rows\":[],\"truncated\":false},\"elapsed_ms\":1794937,\"peak_rss_bytes\":5172805632}\n",
+  "phase1_seconds": 1033.2,
+  "runs": 10056,
+  "spans": 241473
+}

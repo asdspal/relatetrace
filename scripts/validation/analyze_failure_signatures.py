@@ -14,9 +14,11 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tests"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from conftest import launch_relate  # noqa: E402
-from relatetrace.store import driver  # noqa: E402
-import os  # noqa: E402
+import os
+
+from conftest import launch_relate
+
+from relatetrace.store import driver
 
 # Structural features per run, computed in set-based Cypher (not per-run loops).
 FEATURE_QUERIES = {
@@ -74,6 +76,18 @@ def main():
     bolt = driver()
     out = {}
     try:
+        # large stores take time to open; probe with patient retries instead
+        # of dying on the first handshake timeout
+        deadline = time.monotonic() + 300
+        while True:
+            try:
+                with bolt.session() as s:
+                    s.run("RETURN 1 AS ok").consume()
+                break
+            except Exception:  # noqa: BLE001
+                if time.monotonic() > deadline:
+                    raise
+                time.sleep(3)
         frames = {}
         for name, query in FEATURE_QUERIES.items():
             t0 = time.monotonic()

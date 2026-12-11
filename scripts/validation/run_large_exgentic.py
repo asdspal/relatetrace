@@ -20,7 +20,6 @@ import pyarrow.parquet as pq
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-import csv as csvmod
 
 from relatetrace.adapters import adapt
 from relatetrace.bulk import write_csvs
@@ -64,37 +63,6 @@ def run_to_doc(row):
     }
 
 
-class CsvAppender:
-    """Incremental CSV writer matching write_csvs' exact header contract."""
-
-    def __init__(self, directory):
-        self.dir = Path(directory)
-        self.dir.mkdir(parents=True, exist_ok=True)
-        self.handles = {}
-        self.writers = {}
-        # reuse write_csvs with one empty batch to learn exact headers
-        probe = write_csvs(self.dir / "probe", [], [], [])
-        self.headers = {}
-        for key, path in probe.items():
-            with open(path, encoding="utf-8") as fh:
-                self.headers[key] = next(csvmod.reader(fh))
-
-    def append(self, key, rows):
-        if key not in self.writers:
-            path = self.dir / f"{key}.csv"
-            fh = open(path, "a", newline="", encoding="utf-8")
-            self.handles[key] = fh
-            self.writers[key] = csvmod.writer(fh)
-            if path.stat().st_size == 0:
-                self.writers[key].writerow(self.headers[key])
-        for row in rows:
-            self.writers[key].writerow(row)
-
-    def close(self):
-        for fh in self.handles.values():
-            fh.close()
-
-
 def main():
     in_dir = Path("tests/fixtures/real_world/exgentic")
     database = Path("/home/pauli/rt-large-store")
@@ -122,6 +90,7 @@ def main():
         buf_spans = []
 
     first_flush = True
+    seen_traces = set()
     for pq_path in sorted(in_dir.glob("*.parquet")):
         pf = pq.ParquetFile(pq_path)
         for batch in pf.iter_batches(batch_size=25):
@@ -130,6 +99,11 @@ def main():
                 if row["spans"] is None or len(row["spans"]) == 0:
                     stats["empty_runs"] += 1
                     continue
+                dedup_key = str(dict(row["spans"][0])["trace_id"])
+                if dedup_key in seen_traces:
+                    stats["duplicate_traces"] = stats.get("duplicate_traces", 0) + 1
+                    continue
+                seen_traces.add(dedup_key)
                 labels_rows.append(
                     {
                         "run_key": str(row["run_id"]),
@@ -145,6 +119,17 @@ def main():
                     rows, _claims, _constraints = adapt(
                         doc, adapter="otlp_openinference"
                     )
+                    # referential closure: the corpus is filtered to chat-only
+                    # spans, so parent_span_id can point at removed scaffold
+                    # spans. A dangling reference is not a graph edge - drop it,
+                    # count it, disclose it. Never invent the missing node.
+                    present = {r["span_id"] for r in rows}
+                    for r in rows:
+                        if r.get("parent") and r["parent"] not in present:
+                            r["parent"] = None
+                            stats["dangling_parents_dropped"] = (
+                                stats.get("dangling_parents_dropped", 0) + 1
+                            )
                     buf_spans.extend(rows)
                     stats["spans"] += len(rows)
                     stats["runs"] += 1
@@ -212,7 +197,7 @@ def write_csvs_streaming(csv_dir, spans, mode):
     if scratch.exists():
         shutil.rmtree(scratch)
     node_files, rel_files = write_csvs(scratch, spans, [], [])
-    for key, path in {**node_files, **rel_files}.items():
+    for path in {**node_files, **rel_files}.values():
         target = Path(csv_dir) / Path(path).name
         with open(path, encoding="utf-8") as src:
             lines = src.readlines()
