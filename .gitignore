@@ -8,3 +8,10 @@ relate-linux-amd64
 SHA256SUMS
 SHA256SUMS.sig
 allowed_signers
+
+# raw validation datasets - multi-GB, download per docs/validation.md
+tests/fixtures/real_world/*.parquet
+tests/fixtures/real_world/*.jsonl
+tests/fixtures/real_world/exgentic/
+tests/fixtures/real_world/exgentic_normalized/
+tests/fixtures/real_world/ibm_otel_normalized/
