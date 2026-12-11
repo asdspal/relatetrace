@@ -16,8 +16,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tests"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import os
 
-from conftest import launch_relate
-
 from relatetrace.store import driver
 
 # Structural features per run, computed in set-based Cypher (not per-run loops).
@@ -133,7 +131,7 @@ def main():
                 with bolt.session() as s:
                     s.run("RETURN 1 AS ok").consume()
                 break
-            except Exception:  # noqa: BLE001
+            except Exception:
                 if time.monotonic() > deadline:
                     raise
                 time.sleep(3)

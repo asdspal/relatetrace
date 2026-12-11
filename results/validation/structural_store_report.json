@@ -1,0 +1,1345 @@
+{
+  "architecture_transformation": {
+    "attribute_value_bytes_before": 31635049236,
+    "attribute_values_total": 2745931,
+    "attrs_json_bytes_after": 279308625,
+    "attrs_json_bytes_before": 34719472198,
+    "externalized_by_key": {
+      "gen_ai.input.messages": {
+        "max_original_bytes": 1188338,
+        "original_bytes": 15713331591,
+        "values": 238640
+      },
+      "gen_ai.output.messages": {
+        "max_original_bytes": 254835,
+        "original_bytes": 169551194,
+        "values": 55615
+      },
+      "gen_ai.system_instructions": {
+        "max_original_bytes": 214291,
+        "original_bytes": 1252136429,
+        "values": 51150
+      },
+      "gen_ai.tool.definitions": {
+        "max_original_bytes": 421833,
+        "original_bytes": 14372142558,
+        "values": 147121
+      }
+    },
+    "externalized_examples": [
+      {
+        "bytes": 2772,
+        "key": "gen_ai.input.messages",
+        "run_id": "4caf14f2a545ad8bbabe39a4264eb575",
+        "sha256": "635c875857ab38f0d755e77fdb57154206cc3283f774b3ba88d8558205f56fea",
+        "span_id": "29f911a143e3283a"
+      },
+      {
+        "bytes": 421833,
+        "key": "gen_ai.tool.definitions",
+        "run_id": "4caf14f2a545ad8bbabe39a4264eb575",
+        "sha256": "1cf76fd71500954fd402ae6cae73259a6d96c2eb956c5d1965c309a2f53465f3",
+        "span_id": "29f911a143e3283a"
+      },
+      {
+        "bytes": 4069,
+        "key": "gen_ai.input.messages",
+        "run_id": "4caf14f2a545ad8bbabe39a4264eb575",
+        "sha256": "dba4c2f2456e472813f06d5f1f36912f7a7decc20d7d62e687d3a43b66201c7a",
+        "span_id": "95c07a3c0667a563"
+      },
+      {
+        "bytes": 421833,
+        "key": "gen_ai.tool.definitions",
+        "run_id": "4caf14f2a545ad8bbabe39a4264eb575",
+        "sha256": "1cf76fd71500954fd402ae6cae73259a6d96c2eb956c5d1965c309a2f53465f3",
+        "span_id": "95c07a3c0667a563"
+      },
+      {
+        "bytes": 5176,
+        "key": "gen_ai.input.messages",
+        "run_id": "4caf14f2a545ad8bbabe39a4264eb575",
+        "sha256": "872f1296166114cb3f4ad5f3105819cca280f5003c76f3b1df730a99580c71a4",
+        "span_id": "3bdcd18f331713c8"
+      },
+      {
+        "bytes": 421833,
+        "key": "gen_ai.tool.definitions",
+        "run_id": "4caf14f2a545ad8bbabe39a4264eb575",
+        "sha256": "1cf76fd71500954fd402ae6cae73259a6d96c2eb956c5d1965c309a2f53465f3",
+        "span_id": "3bdcd18f331713c8"
+      },
+      {
+        "bytes": 5890,
+        "key": "gen_ai.input.messages",
+        "run_id": "4caf14f2a545ad8bbabe39a4264eb575",
+        "sha256": "9d3bfe4b673ff1ff822d5e9a6c659b12b0478f3e9150bda02d991beff0775cca",
+        "span_id": "54c693b969bf04c4"
+      },
+      {
+        "bytes": 421833,
+        "key": "gen_ai.tool.definitions",
+        "run_id": "4caf14f2a545ad8bbabe39a4264eb575",
+        "sha256": "1cf76fd71500954fd402ae6cae73259a6d96c2eb956c5d1965c309a2f53465f3",
+        "span_id": "54c693b969bf04c4"
+      },
+      {
+        "bytes": 7065,
+        "key": "gen_ai.input.messages",
+        "run_id": "4caf14f2a545ad8bbabe39a4264eb575",
+        "sha256": "5518ecbdb1c61ecdb16594cccfbcc4b7ea6db89475abca995e60f554cedbe7ee",
+        "span_id": "c3ed11c5c9275c00"
+      },
+      {
+        "bytes": 421833,
+        "key": "gen_ai.tool.definitions",
+        "run_id": "4caf14f2a545ad8bbabe39a4264eb575",
+        "sha256": "1cf76fd71500954fd402ae6cae73259a6d96c2eb956c5d1965c309a2f53465f3",
+        "span_id": "c3ed11c5c9275c00"
+      }
+    ],
+    "externalized_original_bytes": 31507161772,
+    "externalized_reference_json_bytes": 56557343,
+    "externalized_string_values": 492526,
+    "externalized_values": 492526,
+    "nonstring_container_values": 0,
+    "reference_contract": {
+      "note": "the structural store carries content references only; this test does not build a payload blob service because structural analytics are the claim under test",
+      "payload_blobs_written": false,
+      "replacement": {
+        "rt.externalized": {
+          "bytes": "<integer>",
+          "sha256": "<hex>"
+        }
+      }
+    },
+    "rows_with_attrs": 241473,
+    "rows_with_externalized_attrs": 241362,
+    "rows_without_attrs": 0,
+    "size_semantics": "bytes is the UTF-8 byte length of the canonical string value; nested containers would use their sorted JSON serialization, but canonical Exgentic attrs are already strings",
+    "small_scalar_values": 310860,
+    "small_string_or_container_values": 1942545,
+    "threshold_bytes": 1024,
+    "unique_payload_hashes": 265143
+  },
+  "build_command": "UV_CACHE_DIR=/tmp/uvcache uv run --with pyarrow --with pandas python -u scripts/validation/build_structural_store.py",
+  "capacity_comparison": {
+    "24gb_workstation": {
+      "full_mode": {
+        "current_store_multiples_linear": 0.6,
+        "estimated_max_store_bytes_linear": 6264651307,
+        "estimated_max_store_gb_linear": 6.265,
+        "estimated_span_equivalent_linear": 144884,
+        "estimated_span_plus_relationship_equivalent_linear": 283730,
+        "rss_to_store_byte_amplification": 3.43
+      },
+      "rss_budget_bytes": 21474836480,
+      "structural_mode": {
+        "current_store_multiples_linear": 19.36,
+        "estimated_max_store_bytes_linear": 1628581182,
+        "estimated_max_store_gb_linear": 1.629,
+        "estimated_span_equivalent_linear": 4674917,
+        "estimated_span_plus_relationship_equivalent_linear": 9155015,
+        "rss_to_store_byte_amplification": 13.19
+      }
+    },
+    "full_store": {
+      "materialization_seconds": 27.058,
+      "peak_rss": {
+        "bytes": 35505213440,
+        "gib": 33.07,
+        "method": "maximum post-query RSS sample; the original full-store harness predates the high-frequency monitor, so this is a measured lower bound on peak",
+        "path": "serve.rss_after_chain_probe"
+      },
+      "rss_after_materialization": {
+        "bytes": 35358457856,
+        "gib": 32.93
+      },
+      "rss_at_port_open": {
+        "bytes": 299360256,
+        "gib": 0.28
+      },
+      "seconds_to_bolt_port_open": 0.102,
+      "steady_state_rss": {
+        "bytes": 35467067392,
+        "gib": 33.03
+      },
+      "store_bytes": 10357600720
+    },
+    "graph_object_scale_estimates": {
+      "current_corpus_relationships": 231410,
+      "current_corpus_spans": 241473,
+      "note": "span-equivalent estimates scale the current corpus shape linearly; they are often more interpretable than physical compressed-store bytes"
+    },
+    "linear_extrapolation_warning": "these are first-order estimates, not measured maxima: memory scales primarily with graph objects and property payloads, while store bytes depend on compression and corpus shape",
+    "materialization_speedup": 13.77,
+    "memory_basis": {
+      "machine_mem_available_at_report_bytes": 61363769344,
+      "machine_mem_available_at_report_gib": 57.15,
+      "machine_mem_total_bytes": 67456475136,
+      "machine_mem_total_gib": 62.82,
+      "workstation_assumption": "24GB workstation with 20GiB usable after OS/client allowance"
+    },
+    "peak_rss_reduction": 32.01,
+    "steady_state_rss_reduction": 35.4,
+    "structural_store": {
+      "materialization_seconds": 1.965,
+      "peak_rss": {
+        "bytes": 1109254144,
+        "gib": 1.03,
+        "method": "0.2s /proc/<pid>/status VmRSS monitor throughout serve+queries",
+        "samples": 57
+      },
+      "rss_after_materialization": {
+        "bytes": 889192448,
+        "gib": 0.83
+      },
+      "rss_at_port_open": {
+        "bytes": 310321152,
+        "gib": 0.29
+      },
+      "seconds_to_bolt_port_open": 0.102,
+      "steady_state_rss": {
+        "bytes": 1001869312,
+        "gib": 0.93
+      },
+      "store_bytes": 84122197
+    },
+    "this_machine": {
+      "full_mode": {
+        "current_store_multiples_linear": 1.73,
+        "estimated_max_store_bytes_linear": 17901073109,
+        "estimated_max_store_gb_linear": 17.901,
+        "estimated_span_equivalent_linear": 417748,
+        "estimated_span_plus_relationship_equivalent_linear": 818088,
+        "rss_to_store_byte_amplification": 3.43
+      },
+      "rss_budget_bytes": 61363769344,
+      "structural_mode": {
+        "current_store_multiples_linear": 55.32,
+        "estimated_max_store_bytes_linear": 4653627053,
+        "estimated_max_store_gb_linear": 4.654,
+        "estimated_span_equivalent_linear": 13358286,
+        "estimated_span_plus_relationship_equivalent_linear": 26159888,
+        "rss_to_store_byte_amplification": 13.19
+      }
+    }
+  },
+  "claim_under_test": "full-payload trace storage is quadratic in session length, but structural analysis never needs the payload; externalizing payloads to hash+size references should make the store about 30x smaller, servable on modest hardware, with identical analytics",
+  "correctness": {
+    "analysis_diff": {
+      "comparison_scope": [
+        "results",
+        "by_benchmark",
+        "error_type_results",
+        "error_type_by_benchmark"
+      ],
+      "differences": [],
+      "differing_cell_count": 0,
+      "exact_agreement_count": 293,
+      "exact_match": true,
+      "excluded_ground_truth_fields": {
+        "caveats": "human narrative metadata rather than computed analytical cells",
+        "counts": "selectively compared in graph_feature_checks.count_comparisons; source-scan-only mismatch/backfill provenance cells are not graph-computable under the feature rule",
+        "dataset": "constant metadata",
+        "elapsed_seconds": "intentionally different access path",
+        "method": "intentionally different access path under test",
+        "peak_rss_bytes": "intentionally different access path",
+        "timings": "intentionally different access path; graph timings are reported here"
+      }
+    },
+    "count_comparisons": {
+      "child_of": {
+        "actual": 0,
+        "exact": true,
+        "expected": 0
+      },
+      "error_span_parity": {
+        "actual": "EXACT",
+        "exact": true,
+        "expected": "EXACT"
+      },
+      "followed_by": {
+        "actual": 231410,
+        "exact": true,
+        "expected": 231410
+      },
+      "joined_error_spans": {
+        "actual": 21388,
+        "exact": true,
+        "expected": 21388
+      },
+      "joined_spans": {
+        "actual": 241473,
+        "exact": true,
+        "expected": 241473
+      },
+      "label_join_rate": {
+        "actual": 1.0,
+        "exact": true,
+        "expected": 1.0
+      },
+      "label_joined_runs": {
+        "actual": 10063,
+        "exact": true,
+        "expected": 10063
+      },
+      "relationships": {
+        "actual": 231410,
+        "exact": true,
+        "expected": 231410
+      },
+      "source_sessions": {
+        "actual": 10056,
+        "exact": true,
+        "expected": 10056
+      },
+      "source_traces": {
+        "actual": 10063,
+        "exact": true,
+        "expected": 10063
+      },
+      "store_span_traces": {
+        "actual": 10063,
+        "exact": true,
+        "expected": 10063
+      },
+      "store_spans": {
+        "actual": 241473,
+        "exact": true,
+        "expected": 241473
+      }
+    },
+    "join_comparison_against_full_store": {
+      "conversation_problems": {
+        "exact": true,
+        "full_store": [],
+        "structural_store": []
+      },
+      "joined_run_count": {
+        "exact": true,
+        "full_store": 10063,
+        "structural_store": 10063
+      },
+      "label_join_rate": {
+        "exact": true,
+        "full_store": 1.0,
+        "structural_store": 1.0
+      },
+      "missing_label": {
+        "exact": true,
+        "full_store": [],
+        "structural_store": []
+      },
+      "run_count": {
+        "exact": true,
+        "full_store": 10063,
+        "structural_store": 10063
+      },
+      "runs_missing_conversation": {
+        "exact": true,
+        "full_store": [],
+        "structural_store": []
+      }
+    },
+    "payload_dependent_cells": {
+      "classification": "gen_ai.conversation.id is small run-correlation metadata, not payload; it remains inline and therefore the documented join is preserved",
+      "conversation_id_extraction": true
+    },
+    "structural_standard": "EXACT agreement on every structural analytical cell"
+  },
+  "csv_measurement": {
+    "full_payload_csv_bytes_by_file_exact_recomputed": {
+      "rel_followed_by.csv": 23372429,
+      "runs.csv": 674242,
+      "spans.csv": 36301783040
+    },
+    "full_payload_csv_bytes_exact_recomputed": 36325829711,
+    "full_payload_csv_measurement_method": "same canonical rows and csv.writer shape as write_csvs_streaming, serialized into a UTF-8 byte-counting sink before externalization; payload bytes never written",
+    "published_rounded_full_csv_baseline_bytes": 36300000000,
+    "structural_csv_bytes": 371016356,
+    "structural_csv_files": {
+      "rel_followed_by.csv": {
+        "bytes": 23141018,
+        "sha256": "6eb95ee714c15494533425323e960eac9d5fe5a42e67a5da099d9124e8f3d6e5"
+      },
+      "runs.csv": {
+        "bytes": 664178,
+        "sha256": "c6af6bea0c893cb7eccfb867f3ebe2ede7a87f2d04dd49cb604f51473800738e"
+      },
+      "spans.csv": {
+        "bytes": 347211160,
+        "sha256": "46e70a3c275f7d422ca72c40175a1d1df908ab9dd078b92f54bf2afa9fdecc3f"
+      }
+    }
+  },
+  "dataset": "Exgentic/agent-llm-traces-v2",
+  "elapsed_seconds": 549.0,
+  "finalized_at": "2026-12-11T17:15:29.441877+00:00",
+  "finished_at": "2026-12-11T16:39:44.434831+00:00",
+  "import_memory_evidence": {
+    "command": "/usr/bin/time -v /home/pauli/neo4j/relate/target/release/relate import --database /media/big/rt-structural-import-test --nodes Run=/media/big/rt-structural-csv/runs.csv --nodes Span=/media/big/rt-structural-csv/spans.csv --relationships FOLLOWED_BY=/media/big/rt-structural-csv/rel_followed_by.csv",
+    "inheritance_reproduction": {
+      "child_initial_bytes": 326782976,
+      "command": "python3 parent allocates 300MiB then subprocess python prints resource.getrusage(RUSAGE_SELF).ru_maxrss",
+      "interpretation": "child high-water mark starts at approximately the parent high-water mark before doing work",
+      "parent_bytes": 326451200
+    },
+    "measurement_finding": "The peak originally embedded in the build report (6,872,027,136 bytes) is a fork/exec measurement artifact: Linux ru_maxrss is inherited across fork/exec, so a child spawned by the Python builder inherits the builder high-water mark. A direct shell import of the same structural CSVs peaks at 79,933,440 bytes. The same caveat means the earlier full-import 5.2GB number is an upper-bound artifact, not a clean importer measurement.",
+    "nodes": 251536,
+    "rejected_total": 0,
+    "relate_report_elapsed_ms": 3981,
+    "relate_report_peak_rss_bytes": 79933440,
+    "relationships": 231410,
+    "returncode": 0,
+    "test_store_bytes_before_cleanup": null,
+    "test_store_bytes_note": "not measured exactly before cleanup; canonical structural store bytes were measured separately",
+    "test_store_removed_after_measurement": true,
+    "time_maxrss_bytes": 79933440,
+    "time_maxrss_kib": 78060,
+    "wall_clock": "0:04.00"
+  },
+  "ingest": {
+    "adapter_errors": 0,
+    "dangling_parents_dropped": 241473,
+    "duplicate_traces": 0,
+    "empty_runs": 0,
+    "import_rc": 0,
+    "import_seconds": 3.9,
+    "import_tail": "{\"check\":false,\"store\":\"/media/big/rt-structural-store\",\"nodes\":251536,\"relationships\":231410,\"nodes_by_label\":{\"Run\":10063,\"Span\":241473},\"relationships_by_type\":{\"FOLLOWED_BY\":231410},\"indexes\":[\":Run(id)\",\":Span(id)\"],\"schema\":[{\"kind\":\"nodes\",\"tag\":\"Run\",\"files\":[\"/media/big/rt-structural-csv/runs.csv\"],\"columns\":[{\"name\":\"id:ID()\",\"type\":\"string\"},{\"name\":\"run_id\",\"type\":\"string\"}]},{\"kind\":\"nodes\",\"tag\":\"Span\",\"files\":[\"/media/big/rt-structural-csv/spans.csv\"],\"columns\":[{\"name\":\"id:ID()\",\"type\":\"string\"},{\"name\":\"agent\",\"type\":\"string\"},{\"name\":\"args\",\"type\":\"string\"},{\"name\":\"args_hash\",\"type\":\"string\"},{\"name\":\"attrs\",\"type\":\"string\"},{\"name\":\"call_id\",\"type\":\"string\"},{\"name\":\"ended_ms\",\"type\":\"int\"},{\"name\":\"error_type\",\"type\":\"string\"},{\"name\":\"kind\",\"type\":\"string\"},{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"op\",\"type\":\"string\"},{\"name\":\"outcome\",\"type\":\"string\"},{\"name\":\"parent\",\"type\":\"string\"},{\"name\":\"result\",\"type\":\"string\"},{\"name\":\"run_id\",\"type\":\"string\"},{\"name\":\"seq\",\"type\":\"int\"},{\"name\":\"span_id\",\"type\":\"string\"},{\"name\":\"started_ms\",\"type\":\"int\"},{\"name\":\"status\",\"type\":\"string\"},{\"name\":\"target_agent\",\"type\":\"string\"},{\"name\":\"tool_name\",\"type\":\"string\"}]},{\"kind\":\"relationships\",\"tag\":\"FOLLOWED_BY\",\"files\":[\"/media/big/rt-structural-csv/rel_followed_by.csv\"],\"columns\":[{\"name\":\":START_ID()\",\"type\":\"string\"},{\"name\":\":END_ID()\",\"type\":\"string\"}]}],\"rejected\":{\"total\":0,\"rows\":[],\"truncated\":false},\"elapsed_ms\":3853,\"peak_rss_bytes\":6872027136}\n",
+    "phase1_seconds": 544.9,
+    "runs": 10056,
+    "spans": 241473
+  },
+  "paths": {
+    "csv_dir": "/media/big/rt-structural-csv",
+    "database": "/media/big/rt-structural-store",
+    "input_dir": "/home/pauli/neo4j/relatetrace/tests/fixtures/real_world/exgentic"
+  },
+  "payload_composition": {
+    "honest_refinement_of_claim": "large attrs are not only cumulative message histories: cumulative gen_ai.input.messages and repeated gen_ai.tool.definitions are the two dominant payload classes, with gen_ai.system_instructions also material. Tool-definition repetition compresses well in the full parquet store, so physical store shrinkage is expected to be smaller than logical payload shrinkage even when the architecture is correct.",
+    "input_messages": {
+      "max_original_bytes": 1188338,
+      "original_bytes": 15713331591,
+      "values": 238640
+    },
+    "output_messages": {
+      "max_original_bytes": 254835,
+      "original_bytes": 169551194,
+      "values": 55615
+    },
+    "system_instructions": {
+      "max_original_bytes": 214291,
+      "original_bytes": 1252136429,
+      "values": 51150
+    },
+    "tool_definitions": {
+      "max_original_bytes": 421833,
+      "original_bytes": 14372142558,
+      "values": 147121
+    }
+  },
+  "payload_scaling": {
+    "architectural_interpretation": {
+      "mechanism": "if input-history size grows approximately as intercept + increment*position, then storing that history in every span makes total session storage intercept*n + increment*n(n+1)/2, which has a quadratic component",
+      "qualified": "the corpus does not justify claiming an exact fitted exponent of 2.0 across heterogeneous finite sessions; quadratic is the architectural asymptotic mechanism, not a clean empirical exponent estimate",
+      "supported": "median within-run correlation is near one and positive slopes dominate, especially for runs with at least 20 spans"
+    },
+    "created_at": "2026-12-11T17:02:24.341909+00:00",
+    "cross_run_power_law": {
+      "by_benchmark_min_10_spans": {
+        "appworld": {
+          "exponent_beta": 1.5844,
+          "r_squared_log_log": 0.8308,
+          "runs": 1224
+        },
+        "browsecompplus": {
+          "exponent_beta": 1.6188,
+          "r_squared_log_log": 0.5059,
+          "runs": 1264
+        },
+        "swebench": {
+          "exponent_beta": 1.7596,
+          "r_squared_log_log": 0.8581,
+          "runs": 1910
+        },
+        "tau2_airline": {
+          "exponent_beta": 1.4697,
+          "r_squared_log_log": 0.6351,
+          "runs": 499
+        },
+        "tau2_retail": {
+          "exponent_beta": 1.5036,
+          "r_squared_log_log": 0.6756,
+          "runs": 1184
+        },
+        "tau2_telecom": {
+          "exponent_beta": 1.4795,
+          "r_squared_log_log": 0.5684,
+          "runs": 1258
+        }
+      },
+      "interpretation_caution": "cross-run exponents are confounded by benchmark mixture, initial-prompt intercepts, finite run lengths, truncation/windowing, and variation in bytes produced per step; within-run cumulative growth is the direct test of the mechanism",
+      "method": "unweighted log(total reconstructed input-message bytes) versus log(span count) across runs; reported as descriptive finite-range evidence, not as a proof of asymptotic order",
+      "overall_min_3_spans": {
+        "exponent_beta": 1.6064,
+        "r_squared_log_log": 0.713,
+        "runs": 9394
+      }
+    },
+    "dataset": "Exgentic/agent-llm-traces-v2 structural-store payload-size references",
+    "inputs": {
+      "labels_csv": "/home/pauli/neo4j/relatetrace/tests/fixtures/real_world/exgentic_labels.csv",
+      "spans_csv": "/media/big/rt-structural-csv/spans.csv"
+    },
+    "largest_runs": [
+      {
+        "benchmark": "appworld",
+        "corr": 0.9401,
+        "externalized_input_messages": 300,
+        "final_input_bytes": 122933,
+        "n_spans": 300,
+        "r_squared": 0.8838,
+        "slope_bytes_per_position": 335.1805,
+        "total_input_bytes": 22164158
+      },
+      {
+        "benchmark": "appworld",
+        "corr": 0.945,
+        "externalized_input_messages": 300,
+        "final_input_bytes": 124456,
+        "n_spans": 300,
+        "r_squared": 0.893,
+        "slope_bytes_per_position": 330.9198,
+        "total_input_bytes": 22029058
+      },
+      {
+        "benchmark": "swebench",
+        "corr": 0.915,
+        "externalized_input_messages": 259,
+        "final_input_bytes": 123285,
+        "n_spans": 259,
+        "r_squared": 0.8372,
+        "slope_bytes_per_position": 261.2234,
+        "total_input_bytes": 19763093
+      },
+      {
+        "benchmark": "appworld",
+        "corr": 0.9583,
+        "externalized_input_messages": 240,
+        "final_input_bytes": 140084,
+        "n_spans": 240,
+        "r_squared": 0.9183,
+        "slope_bytes_per_position": 502.9778,
+        "total_input_bytes": 18944760
+      },
+      {
+        "benchmark": "swebench",
+        "corr": 0.2836,
+        "externalized_input_messages": 240,
+        "final_input_bytes": 212868,
+        "n_spans": 240,
+        "r_squared": 0.0804,
+        "slope_bytes_per_position": 245.4026,
+        "total_input_bytes": 19740094
+      }
+    ],
+    "run_coverage": {
+      "label_coverage": {
+        "missing_benchmark_labels": 0
+      },
+      "runs_in_within_run_regression": 9394,
+      "runs_total": 10063,
+      "runs_under_three_spans": 669,
+      "runs_with_incomplete_input_message_sizes": 0
+    },
+    "span_stats": {
+      "externalized_input_messages": 238640,
+      "inline_input_messages": 2833,
+      "input_message_original_bytes_total": 15714237347,
+      "spans": 241473,
+      "spans_with_input_messages": 241473
+    },
+    "within_run_scaling": {
+      "by_minimum_run_length": [
+        {
+          "corr_gt_0_8_fraction": 0.7669,
+          "median_n_spans": 15.0,
+          "min_spans": 3,
+          "pearson_correlation": {
+            "median": 0.9804479219433043,
+            "p25": 0.858202859361881,
+            "p75": 0.9942746624933831,
+            "p90": 0.9982134998468081
+          },
+          "positive_slope_fraction": 0.9038,
+          "r_squared": {
+            "median": 0.9621288256078147,
+            "p25": 0.7696808977229228,
+            "p75": 0.9887371435684708,
+            "p90": 0.9964725913390466
+          },
+          "runs": 9394,
+          "slope_bytes_per_position": {
+            "median": 1604.059866348437,
+            "p25": 808.6697763333704,
+            "p75": 2968.1145339954164,
+            "p90": 11015.729600840345
+          }
+        },
+        {
+          "corr_gt_0_8_fraction": 0.7642,
+          "median_n_spans": 16,
+          "min_spans": 5,
+          "pearson_correlation": {
+            "median": 0.980369849973197,
+            "p25": 0.8515452280936731,
+            "p75": 0.9942357112325351,
+            "p90": 0.9981510136036486
+          },
+          "positive_slope_fraction": 0.9027,
+          "r_squared": {
+            "median": 0.9619863159179576,
+            "p25": 0.760130503818767,
+            "p75": 0.9886059741228289,
+            "p90": 0.9963794053462138
+          },
+          "runs": 9209,
+          "slope_bytes_per_position": {
+            "median": 1590.8296703296703,
+            "p25": 800.4909090909091,
+            "p75": 2898.6941176470586,
+            "p90": 10660.182464646474
+          }
+        },
+        {
+          "corr_gt_0_8_fraction": 0.7617,
+          "median_n_spans": 20,
+          "min_spans": 10,
+          "pearson_correlation": {
+            "median": 0.9811524635353059,
+            "p25": 0.8380432814136758,
+            "p75": 0.9944724102192208,
+            "p90": 0.9982587569801822
+          },
+          "positive_slope_fraction": 0.9088,
+          "r_squared": {
+            "median": 0.963589756466692,
+            "p25": 0.734776562323877,
+            "p75": 0.9892136287493798,
+            "p90": 0.9965854706854788
+          },
+          "runs": 7339,
+          "slope_bytes_per_position": {
+            "median": 1581.0672268907563,
+            "p25": 756.3543956043957,
+            "p75": 2673.218859649123,
+            "p90": 9567.425604290176
+          }
+        },
+        {
+          "corr_gt_0_8_fraction": 0.8159,
+          "median_n_spans": 37.0,
+          "min_spans": 20,
+          "pearson_correlation": {
+            "median": 0.9854694100812649,
+            "p25": 0.9189834306746785,
+            "p75": 0.9955483712207612,
+            "p90": 0.998794332043955
+          },
+          "positive_slope_fraction": 0.9637,
+          "r_squared": {
+            "median": 0.9718189385901905,
+            "p25": 0.8587980061794867,
+            "p75": 0.9913107409374069,
+            "p90": 0.9976892934779661
+          },
+          "runs": 3688,
+          "slope_bytes_per_position": {
+            "median": 1661.3232213438735,
+            "p25": 846.6310026485701,
+            "p75": 2662.899316186691,
+            "p90": 9021.062717948726
+          }
+        },
+        {
+          "corr_gt_0_8_fraction": 0.7584,
+          "median_n_spans": 71,
+          "min_spans": 50,
+          "pearson_correlation": {
+            "median": 0.9875230220986241,
+            "p25": 0.8121540637329778,
+            "p75": 0.9951840514291742,
+            "p90": 0.9976834270026409
+          },
+          "positive_slope_fraction": 0.9853,
+          "r_squared": {
+            "median": 0.9756778270450313,
+            "p25": 0.6676041324770028,
+            "p75": 0.9905072595257431,
+            "p90": 0.9955398889935582
+          },
+          "runs": 1221,
+          "slope_bytes_per_position": {
+            "median": 1588.4815822206237,
+            "p25": 595.4710664335664,
+            "p75": 2258.2036571023914,
+            "p90": 3211.7510535544
+          }
+        },
+        {
+          "corr_gt_0_8_fraction": 0.6833,
+          "median_n_spans": 125,
+          "min_spans": 100,
+          "pearson_correlation": {
+            "median": 0.9713085403330195,
+            "p25": 0.7040209036933425,
+            "p75": 0.9941603729327839,
+            "p90": 0.9976480028281299
+          },
+          "positive_slope_fraction": 0.9964,
+          "r_squared": {
+            "median": 0.943440280523861,
+            "p25": 0.4956454328371906,
+            "p75": 0.988354847109852,
+            "p90": 0.9953015375469564
+          },
+          "runs": 281,
+          "slope_bytes_per_position": {
+            "median": 823.0332530334681,
+            "p25": 320.2099525599027,
+            "p75": 1764.1238201463925,
+            "p90": 2575.8991961942256
+          }
+        }
+      ],
+      "method": "for each run with at least three spans, regress reconstructed gen_ai.input.messages byte size on 1-based span position ordered by started_ms/ingestion order"
+    }
+  },
+  "peak_rss_bytes_python_process": 6872027136,
+  "relate_bin": "/home/pauli/neo4j/relate/target/release/relate",
+  "serve_command_and_query_evidence": {
+    "errors": [],
+    "graph_feature_checks": {
+      "conversation_problems": [],
+      "count_comparisons": {
+        "child_of": {
+          "actual": 0,
+          "exact": true,
+          "expected": 0
+        },
+        "error_span_parity": {
+          "actual": "EXACT",
+          "exact": true,
+          "expected": "EXACT"
+        },
+        "followed_by": {
+          "actual": 231410,
+          "exact": true,
+          "expected": 231410
+        },
+        "joined_error_spans": {
+          "actual": 21388,
+          "exact": true,
+          "expected": 21388
+        },
+        "joined_spans": {
+          "actual": 241473,
+          "exact": true,
+          "expected": 241473
+        },
+        "label_join_rate": {
+          "actual": 1.0,
+          "exact": true,
+          "expected": 1.0
+        },
+        "label_joined_runs": {
+          "actual": 10063,
+          "exact": true,
+          "expected": 10063
+        },
+        "relationships": {
+          "actual": 231410,
+          "exact": true,
+          "expected": 231410
+        },
+        "source_sessions": {
+          "actual": 10056,
+          "exact": true,
+          "expected": 10056
+        },
+        "source_traces": {
+          "actual": 10063,
+          "exact": true,
+          "expected": 10063
+        },
+        "store_span_traces": {
+          "actual": 10063,
+          "exact": true,
+          "expected": 10063
+        },
+        "store_spans": {
+          "actual": 241473,
+          "exact": true,
+          "expected": 241473
+        }
+      },
+      "counts": {
+        "child_of": 0,
+        "followed_by": 231410,
+        "graph_error_spans": 21388,
+        "nodes": 251536,
+        "relationships": 231410,
+        "runs": 10063,
+        "spans": 241473,
+        "spans_missing_attrs": 0,
+        "spans_missing_status": 0,
+        "spans_with_tool_and_args": 0
+      },
+      "joined_run_count": 10063,
+      "label_join_rate": 1.0,
+      "missing_label": [],
+      "run_count": 10063,
+      "runs_missing_conversation": []
+    },
+    "query_evidence": {
+      "count_child_of": {
+        "query": "MATCH ()-[r:CHILD_OF]->() RETURN count(r) AS value",
+        "rows": 1,
+        "rss_after_query": {
+          "bytes": 986214400,
+          "gib": 0.92
+        },
+        "seconds": 0.001
+      },
+      "count_followed_by": {
+        "query": "MATCH ()-[r:FOLLOWED_BY]->() RETURN count(r) AS value",
+        "rows": 1,
+        "rss_after_query": {
+          "bytes": 986214400,
+          "gib": 0.92
+        },
+        "seconds": 0.001
+      },
+      "count_graph_error_spans": {
+        "query": "MATCH (s:Span) WHERE s.status = 'ERROR' RETURN count(s) AS value",
+        "rows": 1,
+        "rss_after_query": {
+          "bytes": 986214400,
+          "gib": 0.92
+        },
+        "seconds": 0.043
+      },
+      "count_nodes": {
+        "query": "MATCH (n) RETURN count(n) AS value",
+        "rows": 1,
+        "rss_after_query": {
+          "bytes": 986214400,
+          "gib": 0.92
+        },
+        "seconds": 0.001
+      },
+      "count_relationships": {
+        "query": "MATCH ()-[r]->() RETURN count(r) AS value",
+        "rows": 1,
+        "rss_after_query": {
+          "bytes": 986214400,
+          "gib": 0.92
+        },
+        "seconds": 0.0
+      },
+      "count_runs": {
+        "query": "MATCH (r:Run) RETURN count(r) AS value",
+        "rows": 1,
+        "rss_after_query": {
+          "bytes": 986214400,
+          "gib": 0.92
+        },
+        "seconds": 0.0
+      },
+      "count_spans": {
+        "query": "MATCH (s:Span) RETURN count(s) AS value",
+        "rows": 1,
+        "rss_after_query": {
+          "bytes": 986214400,
+          "gib": 0.92
+        },
+        "seconds": 0.0
+      },
+      "count_spans_missing_attrs": {
+        "query": "MATCH (s:Span) WHERE s.attrs IS NULL RETURN count(s) AS value",
+        "rows": 1,
+        "rss_after_query": {
+          "bytes": 986214400,
+          "gib": 0.92
+        },
+        "seconds": 0.037
+      },
+      "count_spans_missing_status": {
+        "query": "MATCH (s:Span) WHERE s.status IS NULL RETURN count(s) AS value",
+        "rows": 1,
+        "rss_after_query": {
+          "bytes": 986214400,
+          "gib": 0.92
+        },
+        "seconds": 0.037
+      },
+      "count_spans_with_tool_and_args": {
+        "query": "MATCH (s:Span) WHERE s.tool_name IS NOT NULL AND s.args_hash IS NOT NULL RETURN count(s) AS value",
+        "rows": 1,
+        "rss_after_query": {
+          "bytes": 986214400,
+          "gib": 0.92
+        },
+        "seconds": 0.029
+      },
+      "feature_chain_edges": {
+        "query": "MATCH (a:Span)-[r:FOLLOWED_BY]->(b:Span) RETURN a.run_id AS run_id, count(r) AS chain_edges",
+        "rows": 9450,
+        "rss_after_query": {
+          "bytes": 980148224,
+          "gib": 0.91
+        },
+        "seconds": 0.32
+      },
+      "feature_conversation_ids": {
+        "query": "MATCH (sp:Span) WHERE sp.attrs IS NOT NULL RETURN sp.run_id AS run_id, max(substring(sp.attrs, 28, 8)) AS conversation_id, count(DISTINCT substring(sp.attrs, 28, 8)) AS distinct_conversation_ids, count(*) AS spans_with_attrs",
+        "rows": 10063,
+        "rss_after_query": {
+          "bytes": 986214400,
+          "gib": 0.92
+        },
+        "seconds": 0.63
+      },
+      "feature_error_adjacent_tools": {
+        "query": "MATCH (a:Span)-[:FOLLOWED_BY]->(e:Span) WHERE e.status = 'ERROR' RETURN a.run_id AS run_id, count(*) AS error_adjacent_tools",
+        "rows": 1084,
+        "rss_after_query": {
+          "bytes": 903663616,
+          "gib": 0.84
+        },
+        "seconds": 0.081
+      },
+      "feature_error_spans": {
+        "query": "MATCH (s:Span) WHERE s.status = 'ERROR' RETURN s.run_id AS run_id, count(*) AS error_spans",
+        "rows": 1100,
+        "rss_after_query": {
+          "bytes": 899813376,
+          "gib": 0.84
+        },
+        "seconds": 0.483
+      },
+      "feature_error_types": {
+        "query": "MATCH (sp:Span) WHERE sp.error_type IS NOT NULL RETURN sp.run_id AS run_id, sp.error_type AS error_type, count(*) AS n",
+        "rows": 1474,
+        "rss_after_query": {
+          "bytes": 986214400,
+          "gib": 0.92
+        },
+        "seconds": 0.066
+      },
+      "feature_hierarchy_edges": {
+        "query": "MATCH (a:Span)-[r:CHILD_OF]->(b:Span) RETURN a.run_id AS run_id, count(r) AS hierarchy_edges",
+        "rows": 0,
+        "rss_after_query": {
+          "bytes": 980148224,
+          "gib": 0.91
+        },
+        "seconds": 0.026
+      },
+      "feature_immediate_retries": {
+        "query": "MATCH (a:Span)-[:FOLLOWED_BY]->(b:Span) WHERE a.name = b.name AND a.name IS NOT NULL RETURN a.run_id AS run_id, count(*) AS immediate_retries",
+        "rows": 9450,
+        "rss_after_query": {
+          "bytes": 901156864,
+          "gib": 0.84
+        },
+        "seconds": 0.791
+      },
+      "feature_repeated_tool_calls": {
+        "query": "MATCH (s:Span) WHERE s.tool_name IS NOT NULL AND s.args_hash IS NOT NULL WITH s.run_id AS run_id, s.tool_name AS tool, s.args_hash AS args, count(*) AS n WHERE n >= 3 RETURN run_id, count(*) AS repeated_tool_calls",
+        "rows": 0,
+        "rss_after_query": {
+          "bytes": 900927488,
+          "gib": 0.84
+        },
+        "seconds": 0.029
+      },
+      "feature_span_count": {
+        "query": "MATCH (s:Span) RETURN s.run_id AS run_id, count(*) AS span_count",
+        "rows": 10063,
+        "rss_after_query": {
+          "bytes": 907165696,
+          "gib": 0.84
+        },
+        "seconds": 0.229
+      },
+      "unplanned_first_error_position": {
+        "parameter_keys": [
+          "labels"
+        ],
+        "query": "\nMATCH (e:Span)\nWHERE e.status = 'ERROR'\nWITH e.run_id AS run_id, min(e.started_ms) AS first_error_ms\nMATCH (s:Span)\nWHERE s.run_id = run_id\nWITH run_id, first_error_ms,\n     count(s) AS span_count,\n     sum(CASE WHEN s.started_ms < first_error_ms THEN 1 ELSE 0 END) AS first_error_pos0,\n     max(CASE WHEN s.started_ms = first_error_ms THEN 1 ELSE 0 END) AS at_first_error_time,\n     max(substring(s.attrs, 28, 8)) AS conv\nWITH run_id, span_count, first_error_pos0, at_first_error_time, $labels[conv] AS label,\n     CASE\n       WHEN (first_error_pos0 + 1) * 3 <= span_count THEN 'first_third'\n       WHEN (first_error_pos0 + 1) * 3 <= span_count * 2 THEN 'middle_third'\n       ELSE 'final_third'\n     END AS first_error_third\nWHERE label IS NOT NULL\nRETURN first_error_third AS first_error_third,\n       count(*) AS runs,\n       sum(CASE WHEN label.success THEN 0 ELSE 1 END) AS failed,\n       (sum(CASE WHEN label.success THEN 0 ELSE 1 END) * 1.0) / count(*) AS failure_rate,\n       sum(CASE WHEN at_first_error_time > 1 THEN 1 ELSE 0 END) AS runs_with_timestamp_tie\nORDER BY first_error_third\n",
+        "rows": 3,
+        "rss_after_query": {
+          "bytes": 1001869312,
+          "gib": 0.93
+        },
+        "seconds": 0.345
+      },
+      "unplanned_names_before_errors": {
+        "query": "\nMATCH (a:Span)-[:FOLLOWED_BY]->(e:Span)\nWHERE e.status = 'ERROR'\nRETURN a.name AS span_name, count(*) AS before_error_edges\nORDER BY before_error_edges DESC, span_name\nLIMIT 10\n",
+        "rows": 4,
+        "rss_after_query": {
+          "bytes": 1001869312,
+          "gib": 0.93
+        },
+        "seconds": 0.059
+      },
+      "unplanned_terminal_state": {
+        "parameter_keys": [
+          "labels"
+        ],
+        "query": "\nMATCH (terminal:Span)\nWHERE NOT EXISTS { MATCH (terminal)-[:FOLLOWED_BY]->(:Span) }\nWITH terminal.run_id AS run_id, terminal.status AS terminal_status,\n     substring(terminal.attrs, 28, 8) AS conv\nWITH run_id, terminal_status, $labels[conv] AS label\nWHERE label IS NOT NULL\nRETURN terminal_status AS terminal_status,\n       count(*) AS runs,\n       sum(CASE WHEN label.success THEN 0 ELSE 1 END) AS failed,\n       (sum(CASE WHEN label.success THEN 0 ELSE 1 END) * 1.0) / count(*) AS failure_rate\nORDER BY terminal_status\n",
+        "rows": 3,
+        "rss_after_query": {
+          "bytes": 996757504,
+          "gib": 0.93
+        },
+        "seconds": 0.623
+      },
+      "warmup_scan": {
+        "query": "MATCH (n) WITH count(n) AS nodes MATCH ()-[r]->() RETURN nodes, count(r) AS relationships",
+        "rows": 1,
+        "rss_after_query": {
+          "bytes": 893087744,
+          "gib": 0.83
+        },
+        "seconds": 0.211
+      }
+    },
+    "serve": {
+      "bolt_port": 45831,
+      "command": [
+        "/home/pauli/neo4j/relate/target/release/relate",
+        "serve",
+        "--database",
+        "/media/big/rt-structural-store",
+        "--bolt",
+        "45831",
+        "--mcp",
+        "59981",
+        "--auth",
+        "relatetrace:test-local-credential",
+        "--host",
+        "127.0.0.1",
+        "--query-timeout-secs",
+        "0",
+        "--no-safe",
+        "--read-only",
+        "--bolt-identity",
+        "Neo4j/5.26.0"
+      ],
+      "connectivity_query": {
+        "error": null,
+        "note": "the first Bolt statement triggers the lazy in-memory store open; therefore this is also the effective load/open measurement",
+        "query": "RETURN 1 AS ok",
+        "rows": [
+          {
+            "ok": 1
+          }
+        ],
+        "rss_after": {
+          "bytes": 889192448,
+          "gib": 0.83
+        },
+        "seconds": 1.965
+      },
+      "cwd": "/home/pauli/neo4j/relatetrace",
+      "mcp_port": 59981,
+      "pid": 522771,
+      "read_only": true,
+      "rss_after_chain_probe": {
+        "bytes": 1074831360,
+        "gib": 1.0
+      },
+      "rss_after_feature_queries": {
+        "bytes": 986214400,
+        "gib": 0.92
+      },
+      "rss_after_warmup_scan": {
+        "bytes": 893087744,
+        "gib": 0.83
+      },
+      "rss_at_port_open": {
+        "bytes": 310321152,
+        "gib": 0.29
+      },
+      "rss_monitor": {
+        "finished_at": "2026-12-11T16:41:20.925759+00:00",
+        "peak_bytes": 1109254144,
+        "peak_gib": 1.03,
+        "sample_interval_seconds": 0.2,
+        "samples": 57,
+        "started_at": "2026-12-11T16:41:09.499614+00:00"
+      },
+      "rss_steady_state_before_shutdown": {
+        "bytes": 1001869312,
+        "gib": 0.93
+      },
+      "seconds_to_bolt_port_open": 0.102,
+      "shell_command": "/home/pauli/neo4j/relate/target/release/relate serve --database /media/big/rt-structural-store --bolt 45831 --mcp 59981 --auth relatetrace:test-local-credential --host 127.0.0.1 --query-timeout-secs 0 --no-safe --read-only --bolt-identity Neo4j/5.26.0",
+      "shutdown": {
+        "returncode": 0,
+        "seconds": 0.064
+      },
+      "started_at": "2026-12-11T16:41:09.499313+00:00",
+      "stderr_log": "/home/pauli/neo4j/relatetrace/results/validation/structural_graph_verification_serve.stderr.log",
+      "stdout_log": "/home/pauli/neo4j/relatetrace/results/validation/structural_graph_verification_serve.stdout.log",
+      "warmup_result": [
+        {
+          "nodes": 251536,
+          "relationships": 231410
+        }
+      ]
+    },
+    "unplanned_questions": {
+      "chain_position_probe": {
+        "error": "{neo4j_code: Neo.ClientError.Transaction.TransactionTimedOutClientConfiguration} {message: query timed out after 5s} {gql_status: 50N42} {gql_status_description: error: general processing exception - unexpected error. query timed out after 5s}",
+        "error_type": "ClientError",
+        "outcome": "error_or_timeout",
+        "post_probe_ping": {
+          "ok": true,
+          "rows": [
+            {
+              "ok": 1
+            }
+          ],
+          "seconds": 0.001
+        },
+        "query": "MATCH (e:Span) WHERE e.status = 'ERROR' MATCH p=(a:Span)-[:FOLLOWED_BY*]->(e) RETURN e.run_id AS run_id, e.span_id AS span_id, max(length(p)) AS chain_pos0 LIMIT 5",
+        "seconds": 5.008,
+        "timeout_seconds": 5
+      },
+      "first_error_position": {
+        "population": "only runs with at least one ERROR span",
+        "position_semantics": "1-based ordinal by started_ms ordering, the same ordering used to construct FOLLOWED_BY; runs_with_timestamp_tie is reported and is zero for first-error timestamps",
+        "rows": [
+          {
+            "failed": 160,
+            "failure_rate": 0.4444444444444444,
+            "first_error_third": "final_third",
+            "runs": 360,
+            "runs_with_timestamp_tie": 0
+          },
+          {
+            "failed": 220,
+            "failure_rate": 0.3793103448275862,
+            "first_error_third": "first_third",
+            "runs": 580,
+            "runs_with_timestamp_tie": 0
+          },
+          {
+            "failed": 86,
+            "failure_rate": 0.5375,
+            "first_error_third": "middle_third",
+            "runs": 160,
+            "runs_with_timestamp_tie": 0
+          }
+        ]
+      },
+      "names_before_errors": {
+        "note": "these are chat model invocation names, not tool root causes; the corpus is chat-only",
+        "rows": [
+          {
+            "before_error_edges": 12627,
+            "span_name": "chat openai/aws/claude-opus-4-5"
+          },
+          {
+            "before_error_edges": 3898,
+            "span_name": "chat openai/azure/Kimi-K2.5"
+          },
+          {
+            "before_error_edges": 3882,
+            "span_name": "chat openai/azure/DeepSeek-V3.2"
+          },
+          {
+            "before_error_edges": 799,
+            "span_name": "chat openai/gcp/gemini-3-pro-preview"
+          }
+        ]
+      },
+      "terminal_state": {
+        "error_minus_ok_percentage_points": -2.23,
+        "error_terminal_failure_rate": 0.41823056300268097,
+        "note": "UNSET terminals are reported rather than hidden; they are a real terminal-state class in the corpus",
+        "ok_terminal_failure_rate": 0.4405804053243794,
+        "rows": [
+          {
+            "failed": 312,
+            "failure_rate": 0.41823056300268097,
+            "runs": 746,
+            "terminal_status": "ERROR"
+          },
+          {
+            "failed": 3674,
+            "failure_rate": 0.4405804053243794,
+            "runs": 8339,
+            "terminal_status": "OK"
+          },
+          {
+            "failed": 241,
+            "failure_rate": 0.24642126789366053,
+            "runs": 978,
+            "terminal_status": "UNSET"
+          }
+        ]
+      }
+    }
+  },
+  "shrinkage": {
+    "csv": {
+      "full_payload_bytes_exact_recomputed": 36325829711,
+      "full_payload_gib": 33.83,
+      "ratio": 97.91,
+      "structural_bytes_exact": 371016356,
+      "structural_mib": 353.83
+    },
+    "externalized_payload_reference": {
+      "externalized_bytes_fraction_of_attribute_value_bytes": 0.996,
+      "externalized_values_fraction_of_attribute_values": 0.1794,
+      "original_bytes": 31507161772,
+      "ratio": 557.08,
+      "reference_json_bytes": 56557343
+    },
+    "logical_attrs_json": {
+      "after_bytes": 279308625,
+      "before_bytes": 34719472198,
+      "ratio": 124.31
+    },
+    "physical_compression_evidence": {
+      "full_store": {
+        "all_columns": {
+          "compressed_bytes": 10353053041,
+          "compression_ratio": 3.37,
+          "uncompressed_bytes": 34851721369
+        },
+        "codecs": {
+          "SNAPPY": 3245
+        },
+        "files": 57,
+        "p_attrs": {
+          "columns": 244,
+          "compressed_bytes": 10143541062,
+          "compression_ratio": 3.34,
+          "uncompressed_bytes": 33862541331
+        },
+        "properties": {
+          "columns": 256,
+          "compressed_bytes": 194138390,
+          "compression_ratio": 4.96,
+          "uncompressed_bytes": 962961230
+        },
+        "rows": 251536
+      },
+      "structural_store": {
+        "all_columns": {
+          "compressed_bytes": 80035674,
+          "compression_ratio": 3.74,
+          "uncompressed_bytes": 299325544
+        },
+        "codecs": {
+          "SNAPPY": 3198
+        },
+        "files": 1,
+        "p_attrs": {
+          "columns": 246,
+          "compressed_bytes": 64593268,
+          "compression_ratio": 4.23,
+          "uncompressed_bytes": 273019697
+        },
+        "properties": {
+          "columns": 246,
+          "compressed_bytes": 24496,
+          "compression_ratio": 1.04,
+          "uncompressed_bytes": 25532
+        },
+        "rows": 251536
+      }
+    },
+    "store": {
+      "full_payload_bytes_exact": 10357600720,
+      "full_payload_gib": 9.65,
+      "ratio": 123.13,
+      "structural_bytes_exact": 84122197,
+      "structural_mib": 80.23
+    },
+    "target_ratio": 30
+  },
+  "started_at": "2026-12-11T16:30:35.634085+00:00",
+  "store_measurement": {
+    "full_store_bytes_measured_existing": 10357600720,
+    "structural_store_bytes": 84122197
+  },
+  "structural_csv_contract_scan": {
+    "columns": {
+      "args": {
+        "max_bytes": 0,
+        "nonempty": 0,
+        "total_bytes": 0
+      },
+      "args_hash": {
+        "max_bytes": 0,
+        "nonempty": 0,
+        "total_bytes": 0
+      },
+      "attrs": {
+        "max_bytes": 3039,
+        "nonempty": 241473,
+        "total_bytes": 279308625
+      },
+      "result": {
+        "max_bytes": 0,
+        "nonempty": 0,
+        "total_bytes": 0
+      },
+      "tool_name": {
+        "max_bytes": 0,
+        "nonempty": 0,
+        "total_bytes": 0
+      }
+    },
+    "contract_checks": {
+      "args_result_payload_columns_empty": true,
+      "attrs_total_bytes_exact": true,
+      "no_malformed_references": true,
+      "no_unexternalized_values_over_threshold": true,
+      "reference_count_exact": true
+    },
+    "malformed_reference_objects": 0,
+    "path": "/media/big/rt-structural-csv/spans.csv",
+    "reference_objects": 492526,
+    "rows": 241473,
+    "threshold_bytes": 1024,
+    "unexternalized_string_values_over_threshold": 0
+  },
+  "verdict": {
+    "capacity_improved": true,
+    "component_verdicts": {
+      "identical_structural_analytics": "validated exactly",
+      "modest_hardware_serving": "validated on measured capacity",
+      "physical_shrinkage": "validated and exceeded",
+      "quadratic_payload_mechanism": "supported within runs, with exact cross-run exponent qualified"
+    },
+    "correctness_validated": true,
+    "nuance": [
+      "Validation scope is the 293-cell structural analytical suite and count/join checks, not arbitrary payload-content forensics.",
+      "Payloads above 1KiB are unrecoverable from this store because only hash+size references are retained; that is intentional for the architecture test but is a scope boundary.",
+      "Payload values at or below 1KiB remain inline, so this is a thresholded structural store rather than a perfectly payload-free store.",
+      "Conversation ids remain inline because they are small correlation metadata; the cleaner design is a first-class conversation_id property rather than JSON substring extraction.",
+      "Within-run input-history growth is strongly linear (median Pearson r about 0.98), which implies the quadratic accumulation mechanism; cross-run finite-sample power-law fits are below 2.0 and are not treated as an exact exponent estimate."
+    ],
+    "overall": "qualified_validation",
+    "plain_statement": "The structural-store architecture claim is validated for this analytical workload: the store exceeds the 30x physical-shrink target, serves at much lower memory, and reproduces the analytical tables exactly. The validation is qualified rather than universal: it covers the tested structural analysis suite, and cumulative-input growth strongly supports the quadratic storage mechanism without establishing an exact empirical exponent of 2.0 across heterogeneous finite sessions.",
+    "shrinkage_target_met": true
+  }
+}

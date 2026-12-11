@@ -16,6 +16,7 @@ import resource
 import socket
 import subprocess
 import sys
+import threading
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -23,19 +24,32 @@ from pathlib import Path
 from neo4j import GraphDatabase
 
 ROOT = Path(__file__).resolve().parents[2]
-STORE = Path("/media/big/rt-large-store")
+STORE = Path(os.environ.get("RT_VERIFY_STORE", "/media/big/rt-large-store"))
 GROUND_TRUTH_PATH = ROOT / "results/validation/failure_signatures.json"
 LABELS_PATH = ROOT / "tests/fixtures/real_world/exgentic_labels.csv"
-OUT_PATH = ROOT / "results/validation/graph_verification.json"
-SERVE_STDOUT = ROOT / "results/validation/graph_verification_serve.stdout.log"
-SERVE_STDERR = ROOT / "results/validation/graph_verification_serve.stderr.log"
+OUT_PATH = Path(
+    os.environ.get("RT_VERIFY_OUT", ROOT / "results/validation/graph_verification.json")
+)
+SERVE_STDOUT = Path(
+    os.environ.get(
+        "RT_VERIFY_SERVE_STDOUT",
+        ROOT / "results/validation/graph_verification_serve.stdout.log",
+    )
+)
+SERVE_STDERR = Path(
+    os.environ.get(
+        "RT_VERIFY_SERVE_STDERR",
+        ROOT / "results/validation/graph_verification_serve.stderr.log",
+    )
+)
 RELATE_BIN = os.environ.get(
     "RELATE_BIN", "/home/pauli/neo4j/relate/target/release/relate"
 )
 AUTH = "relatetrace:test-local-credential"
-VERIFY_COMMAND = (
+VERIFY_COMMAND = os.environ.get(
+    "RT_VERIFY_COMMAND",
     "UV_CACHE_DIR=/tmp/uvcache uv run --with neo4j "
-    "python -u scripts/validation/verify_graph_failure_signatures.py"
+    "python -u scripts/validation/verify_graph_failure_signatures.py",
 )
 
 FEATURE_QUERIES = {
@@ -365,6 +379,29 @@ def start_server(report):
         "stdout_log": str(SERVE_STDOUT),
         "stderr_log": str(SERVE_STDERR),
     }
+    monitor_state = {
+        "started_at": utc_now(),
+        "sample_interval_seconds": 0.2,
+        "samples": 0,
+        "peak_bytes": 0,
+        "peak_gib": 0.0,
+    }
+    monitor_stop = threading.Event()
+
+    def monitor_rss():
+        while not monitor_stop.is_set():
+            value = rss_bytes(process.pid)
+            if value is not None:
+                monitor_state["samples"] += 1
+                if value > monitor_state["peak_bytes"]:
+                    monitor_state["peak_bytes"] = value
+                    monitor_state["peak_gib"] = round(value / (1024**3), 2)
+            time.sleep(0.2)
+
+    monitor_thread = threading.Thread(target=monitor_rss, daemon=True)
+    monitor_thread.start()
+    report["serve"]["rss_monitor"] = monitor_state
+
     while time.monotonic() - started < 120 and not port_open(bolt_port):
         if process.poll() is not None:
             stdout.close()
@@ -378,7 +415,15 @@ def start_server(report):
         raise RuntimeError("Bolt port did not open within 120s")
     report["serve"]["seconds_to_bolt_port_open"] = round(time.monotonic() - started, 3)
     report["serve"]["rss_at_port_open"] = memory_sample(process.pid)
-    return process, stdout, stderr, bolt_port
+    return (
+        process,
+        stdout,
+        stderr,
+        bolt_port,
+        monitor_stop,
+        monitor_thread,
+        monitor_state,
+    )
 
 
 def main():
@@ -418,6 +463,7 @@ def main():
     }
     process = None
     stdout = stderr = None
+    monitor_stop = monitor_thread = monitor_state = None
     driver = None
     try:
         label_rows, labels_by_conv = read_labels()
@@ -426,7 +472,15 @@ def main():
             "unique_conversation_ids": len(labels_by_conv),
             "benchmarks": sorted({row["benchmark"] for row in label_rows}),
         }
-        process, stdout, stderr, bolt_port = start_server(report)
+        (
+            process,
+            stdout,
+            stderr,
+            bolt_port,
+            monitor_stop,
+            monitor_thread,
+            monitor_state,
+        ) = start_server(report)
         user, password = AUTH.split(":", 1)
         driver = GraphDatabase.driver(
             f"bolt://127.0.0.1:{bolt_port}", auth=(user, password), connection_timeout=5.0
@@ -825,6 +879,18 @@ def main():
                 "returncode": process.returncode,
                 "seconds": round(time.monotonic() - shutdown_started, 3),
             }
+        if monitor_stop is not None:
+            monitor_stop.set()
+        if monitor_thread is not None:
+            monitor_thread.join(timeout=2)
+        if monitor_state is not None:
+            final_rss = rss_bytes(process.pid) if process is not None else None
+            if final_rss is not None:
+                monitor_state["samples"] += 1
+                if final_rss > monitor_state.get("peak_bytes", 0):
+                    monitor_state["peak_bytes"] = final_rss
+                    monitor_state["peak_gib"] = round(final_rss / (1024**3), 2)
+            monitor_state["finished_at"] = utc_now()
         if stdout is not None:
             stdout.close()
         if stderr is not None:

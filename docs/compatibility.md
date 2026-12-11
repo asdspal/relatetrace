@@ -57,6 +57,20 @@ Generated from the adapters' machine-readable disclosure tables.
 | claims/constraints | Claim/Constraint | no | OTLP carries no claim/constraint concept; none emitted (specs.md S2.3) |
 | all other attributes | attrs | yes | passthrough JSON, sorted keys |
 
+### `who_when`
+
+| source field | canonical field | lossless | note |
+|---|---|---|---|
+| question_ID | run_id | yes | run identity is split:question_ID - the two splits execute the SAME questions with different systems, so the bare question_ID is not unique |
+| message index | span_id/seq | yes | positional id synthesized deterministically; order is the log order |
+| name | agent | yes | direct; hand-crafted variant carries no name key - role is the identity ("Orchestrator (thought)"), full role preserved in attrs |
+| name == Computer_terminal | kind | no | heuristic: terminal messages -> tool, everything else -> chat; the log carries no operation typing |
+| (absent) | status | no | conversation logs carry NO error status; every span is UNSET. Error-dependent motifs structurally cannot fire |
+| (absent) | started_ms/ended_ms | no | SYNTHETIC positional timestamps (seq * 1000ms); the log has no clock. Time-window motifs measure position, not time |
+| (absent) | parent/CHILD_OF | no | flat log, no hierarchy; only FOLLOWED_BY chain edges exist |
+| (absent) | Claim/Constraint | no | no claim/constraint concept; claim-dependent motifs cannot fire |
+| content/role | attrs | yes | full message text preserved in attrs, nothing dropped |
+
 The `otlp_openinference` adapter ingests real OTLP/JSON (verified against an SDK-generated fixture, `tests/fixtures/otlp/sdk_generated.otlp.json`). It emits no claims or constraints: OTLP carries no such concept, so claim-dependent motifs structurally cannot fire on pure OTLP input.
 
 <!-- /GENERATED -->

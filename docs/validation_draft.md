@@ -60,11 +60,17 @@ End-to-end pass on Exgentic agent-llm-traces-v2:
   adapter - 10,056 runs / 241,473 spans in 17.2 min (~233 spans/sec
   sustained), ZERO adapter errors, memory bounded throughout
 - phase 2: single relate import of 36.3GB canonical CSVs in 30 minutes,
-  peak 5.2GB RSS, exit 0, ZERO rejected rows; 9.7GB store on disk
-- quadratic payload confirmed: 230MB compressed source canonicalizes to
-  36.3GB - real gen_ai instrumentation embeds cumulative message history
-  in every span; storage cost is quadratic in session length. Any
-  observability backend pays this. It is the strongest argument for
+  exit 0, ZERO rejected rows; 9.7GB store on disk. The originally reported
+  5.2GB import RSS is now known to be a fork/exec-inherited upper-bound
+  artifact (see the structural-store measurement finding below), not a clean
+  importer-only measurement
+- quadratic payload mechanism confirmed, with an empirical-exponent caveat:
+  230MB compressed source canonicalizes to 36.3GB because real gen_ai
+  instrumentation embeds cumulative message history in every span. Within-run
+  size measurements later showed strong linear history growth (the mechanism
+  that makes total storage quadratic), but the finite cross-run power-law fit
+  is below 2.0; see the structural-store section for exact numbers. Any
+  observability backend pays this inflation. It is the strongest argument for
   content-addressed payload architecture.
 - TOTAL dangling parentage: 241,473 of 241,473 spans (100%) reference a
   parent span that the corpus's chat-only filtering removed. Hierarchy is
@@ -194,6 +200,127 @@ tables exactly and answers useful unplanned cross-run questions interactively
 after warm-up. It cannot honestly be called lightweight at this payload
 scale: the 9.7GB parquet checkpoint costs roughly 27s and 33GiB RSS to
 materialize on this hardware.
+
+## Tier 3 structural-store architecture validation: claim validated, with scope boundaries
+
+The structural-store hypothesis was tested directly. The Exgentic source was
+streamed through the same adapter, trace-id deduplication, and referential
+closure as the full build. The single transformation was disclosed in advance:
+inside canonical `attrs`, every attribute value over 1 KiB was replaced by
+`{"rt.externalized": {"sha256": ..., "bytes": ...}}`. No payload blob service
+was built; the structural store carries references only because the claim under
+test is that structural analytics do not need payload content.
+
+The transformation externalized 492,526 values containing 31,507,161,772
+original bytes across 241,362 spans; 265,143 unique payload hashes were seen.
+That is only 17.94% of attribute values but 99.60% of attribute-value bytes:
+a small population of repeated/cumulative payloads dominates storage.
+The payload composition refines the original claim: cumulative
+`gen_ai.input.messages` are the largest class (238,640 values, 15.71GB), but
+repeated `gen_ai.tool.definitions` are nearly as large (147,121 values,
+14.37GB), with `gen_ai.system_instructions` contributing another 1.25GB and
+large output messages 0.17GB. Values at or below 1 KiB remain inline, so this
+is a thresholded structural store, not a perfectly payload-free store. A full
+scan of the written structural CSV confirmed the contract exactly: 492,526
+well-formed reference objects, zero malformed references, zero remaining
+string values over 1 KiB, maximum final attrs size 3,039 bytes, and zero
+nonempty `args`/`result` payload columns in this chat-only corpus.
+
+The preserved byte sizes also let us test the quadratic-storage mechanism
+without payload content. Input-message size was reconstructed for all
+241,473 spans (238,640 externalized, 2,833 small inline). Across 9,394 runs
+with at least three spans, median Pearson correlation between span position
+and cumulative input size was 0.9804 (median R² 0.9621); 90.38% had positive
+linear slopes, and the median growth was 1,604 bytes per position. For runs
+with at least 20 spans the median correlation was 0.9855 and 96.37% had
+positive slopes. If size grows as intercept + increment*position, total stored
+history is intercept*n + increment*n(n+1)/2: the quadratic mechanism is
+directly supported. The honest caveat is that a cross-run finite-sample
+log-log fit gives exponent 1.606 (R² 0.713), with benchmark-specific
+exponents around 1.47-1.76. That does not refute the mechanism — run-length
+range, large initial prompts, truncation/windowing, benchmark mix, and bytes
+produced per step confound such a fit — but it does mean this corpus must not
+be cited as proving an exact empirical exponent of 2.0.
+
+Shrinkage exceeded the ~30x claim:
+
+- exact recomputed full-payload CSV bytes: 36,325,829,711
+- structural CSV bytes: 371,016,356 (**full/structural ratio 97.91x**)
+- full store bytes: 10,357,600,720
+- structural store bytes: 84,122,197 (**full/structural ratio 123.13x**)
+- canonical attrs JSON bytes before/after: 34,719,472,198 / 279,308,625
+  (**before/after ratio 124.31x**)
+
+Compression explains why physical ratios must not be confused with logical
+payload ratios. Snappy already compresses the full store's `p_attrs` column
+from 33.86GB uncompressed to 10.14GB physical because tool definitions and
+message prefixes repeat. The structural store's `p_attrs` is 273MB
+uncompressed and 64.6MB physical. Thus the physical store ratio (123x) is an
+interaction of externalization and compression, not a pure count of removed
+payload bytes.
+
+Serve capacity is the decisive operational result. The structural store
+materialized in 1.965s versus 27.058s for the full store (**13.77x faster**).
+RSS after materialization was 0.83GiB versus 32.93GiB. High-frequency RSS
+monitoring recorded a structural peak of 1.03GiB; the full-store maximum
+post-query sample was 33.07GiB (**32.01x lower**). Steady state before
+shutdown was 0.93GiB versus 33.03GiB (**35.40x lower**). Post-warm-up feature
+queries remained interactive and comparable: ERROR spans 0.483s, immediate
+same-name adjacency 0.791s, error adjacency 0.081s, span counts 0.229s, chain
+edges 0.320s, typed errors 0.066s, conversation-id extraction 0.630s.
+
+Correctness held exactly. Rerunning the verification harness against the
+structural store produced **293/293 exact analytical agreements and 0
+differences** across `results`, `by_benchmark`, `error_type_results`, and
+`error_type_by_benchmark`. Every structural count comparison was exact:
+241,473 spans, 10,063 trace-level runs, 231,410 FOLLOWED_BY edges, 0
+CHILD_OF edges, 21,388 ERROR spans, 10,063 joined runs, label join rate 1.0.
+The supposedly payload-sensitive conversation-id join did **not** differ:
+`gen_ai.conversation.id` is only 8 bytes and remains inline as small
+correlation metadata. That is a design classification result, not a patched
+exception. The cleaner schema remains a first-class `conversation_id`
+property; substring extraction from sorted JSON is still brittle.
+
+The same engine limitation reproduced honestly: the bounded variable-length
+chain-position probe timed out at 5.008s, while cancellation remained healthy
+(post-probe ping 0.001s). This limitation is topological/query-language
+feedback, not payload-related.
+
+Build-time memory also has an important correction. The Python conversion
+process peaked at 6.40GiB because it must expand source payloads before
+externalizing them; structural ingest reduces storage and serving memory, not
+the cost of reading already-inflated source telemetry. The first import run
+appeared to report 6.87GB peak RSS, but that was a measurement artifact:
+Linux `ru_maxrss` is inherited across fork/exec, so a subprocess spawned by
+the Python builder inherits the builder's high-water mark. A direct shell
+rerun of the same structural import completed in 4.0s with only **79.9MB
+peak RSS** and zero rejections. This also means the earlier full-import 5.2GB
+figure is an upper-bound artifact, not a clean importer-only measurement.
+
+Linear capacity extrapolation is necessarily approximate because memory
+scales with graph objects and in-memory properties while store bytes depend
+on compression. Using measured RSS/store amplification and 57.17GiB available
+at report time, this machine's first-order ceiling is about 17.9GB of
+physical full-payload store (1.73x the current full corpus) versus 4.66GB of
+physical structural store (about 55x the current structural corpus). For a
+24GB workstation with an assumed 20GiB usable budget, the estimate is 6.27GB
+full-payload store (0.60x the current full corpus — so this corpus does not
+fit) versus 1.63GB structural store (about 19x the current structural
+corpus). In span-equivalents at the current corpus shape, that is roughly
+418k spans full-payload versus 13.4M spans structural on this machine, and
+145k versus 4.67M on the 24GB workstation. The physical-byte numbers are not
+directly comparable across modes because compression differs; corpus
+multiples and span-equivalents are the meaningful comparison.
+
+Verdict: **qualified validation**. The operational core of the architecture
+claim is validated for this analytical workload: the structural store is more
+than 30x smaller physically, serves on modest hardware with roughly 1GiB
+rather than 33GiB RSS, and produces identical structural analytical results.
+The qualification is scope and asymptotic precision: the test covers the
+293-cell structural suite, not arbitrary payload-content forensics (which are
+impossible without payloads by design), and it strongly supports the quadratic
+accumulation mechanism without establishing an exact empirical exponent of
+2.0 across heterogeneous finite sessions.
 
 ## What this validation does NOT claim
 

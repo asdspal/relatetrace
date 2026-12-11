@@ -1,0 +1,277 @@
+{
+  "architectural_interpretation": {
+    "mechanism": "if input-history size grows approximately as intercept + increment*position, then storing that history in every span makes total session storage intercept*n + increment*n(n+1)/2, which has a quadratic component",
+    "qualified": "the corpus does not justify claiming an exact fitted exponent of 2.0 across heterogeneous finite sessions; quadratic is the architectural asymptotic mechanism, not a clean empirical exponent estimate",
+    "supported": "median within-run correlation is near one and positive slopes dominate, especially for runs with at least 20 spans"
+  },
+  "created_at": "2026-12-11T17:02:24.341909+00:00",
+  "cross_run_power_law": {
+    "by_benchmark_min_10_spans": {
+      "appworld": {
+        "exponent_beta": 1.5844,
+        "r_squared_log_log": 0.8308,
+        "runs": 1224
+      },
+      "browsecompplus": {
+        "exponent_beta": 1.6188,
+        "r_squared_log_log": 0.5059,
+        "runs": 1264
+      },
+      "swebench": {
+        "exponent_beta": 1.7596,
+        "r_squared_log_log": 0.8581,
+        "runs": 1910
+      },
+      "tau2_airline": {
+        "exponent_beta": 1.4697,
+        "r_squared_log_log": 0.6351,
+        "runs": 499
+      },
+      "tau2_retail": {
+        "exponent_beta": 1.5036,
+        "r_squared_log_log": 0.6756,
+        "runs": 1184
+      },
+      "tau2_telecom": {
+        "exponent_beta": 1.4795,
+        "r_squared_log_log": 0.5684,
+        "runs": 1258
+      }
+    },
+    "interpretation_caution": "cross-run exponents are confounded by benchmark mixture, initial-prompt intercepts, finite run lengths, truncation/windowing, and variation in bytes produced per step; within-run cumulative growth is the direct test of the mechanism",
+    "method": "unweighted log(total reconstructed input-message bytes) versus log(span count) across runs; reported as descriptive finite-range evidence, not as a proof of asymptotic order",
+    "overall_min_3_spans": {
+      "exponent_beta": 1.6064,
+      "r_squared_log_log": 0.713,
+      "runs": 9394
+    }
+  },
+  "dataset": "Exgentic/agent-llm-traces-v2 structural-store payload-size references",
+  "inputs": {
+    "labels_csv": "/home/pauli/neo4j/relatetrace/tests/fixtures/real_world/exgentic_labels.csv",
+    "spans_csv": "/media/big/rt-structural-csv/spans.csv"
+  },
+  "largest_runs": [
+    {
+      "benchmark": "appworld",
+      "corr": 0.9401,
+      "externalized_input_messages": 300,
+      "final_input_bytes": 122933,
+      "n_spans": 300,
+      "r_squared": 0.8838,
+      "slope_bytes_per_position": 335.1805,
+      "total_input_bytes": 22164158
+    },
+    {
+      "benchmark": "appworld",
+      "corr": 0.945,
+      "externalized_input_messages": 300,
+      "final_input_bytes": 124456,
+      "n_spans": 300,
+      "r_squared": 0.893,
+      "slope_bytes_per_position": 330.9198,
+      "total_input_bytes": 22029058
+    },
+    {
+      "benchmark": "swebench",
+      "corr": 0.915,
+      "externalized_input_messages": 259,
+      "final_input_bytes": 123285,
+      "n_spans": 259,
+      "r_squared": 0.8372,
+      "slope_bytes_per_position": 261.2234,
+      "total_input_bytes": 19763093
+    },
+    {
+      "benchmark": "appworld",
+      "corr": 0.9583,
+      "externalized_input_messages": 240,
+      "final_input_bytes": 140084,
+      "n_spans": 240,
+      "r_squared": 0.9183,
+      "slope_bytes_per_position": 502.9778,
+      "total_input_bytes": 18944760
+    },
+    {
+      "benchmark": "swebench",
+      "corr": 0.2836,
+      "externalized_input_messages": 240,
+      "final_input_bytes": 212868,
+      "n_spans": 240,
+      "r_squared": 0.0804,
+      "slope_bytes_per_position": 245.4026,
+      "total_input_bytes": 19740094
+    }
+  ],
+  "run_coverage": {
+    "label_coverage": {
+      "missing_benchmark_labels": 0
+    },
+    "runs_in_within_run_regression": 9394,
+    "runs_total": 10063,
+    "runs_under_three_spans": 669,
+    "runs_with_incomplete_input_message_sizes": 0
+  },
+  "span_stats": {
+    "externalized_input_messages": 238640,
+    "inline_input_messages": 2833,
+    "input_message_original_bytes_total": 15714237347,
+    "spans": 241473,
+    "spans_with_input_messages": 241473
+  },
+  "within_run_scaling": {
+    "by_minimum_run_length": [
+      {
+        "corr_gt_0_8_fraction": 0.7669,
+        "median_n_spans": 15.0,
+        "min_spans": 3,
+        "pearson_correlation": {
+          "median": 0.9804479219433043,
+          "p25": 0.858202859361881,
+          "p75": 0.9942746624933831,
+          "p90": 0.9982134998468081
+        },
+        "positive_slope_fraction": 0.9038,
+        "r_squared": {
+          "median": 0.9621288256078147,
+          "p25": 0.7696808977229228,
+          "p75": 0.9887371435684708,
+          "p90": 0.9964725913390466
+        },
+        "runs": 9394,
+        "slope_bytes_per_position": {
+          "median": 1604.059866348437,
+          "p25": 808.6697763333704,
+          "p75": 2968.1145339954164,
+          "p90": 11015.729600840345
+        }
+      },
+      {
+        "corr_gt_0_8_fraction": 0.7642,
+        "median_n_spans": 16,
+        "min_spans": 5,
+        "pearson_correlation": {
+          "median": 0.980369849973197,
+          "p25": 0.8515452280936731,
+          "p75": 0.9942357112325351,
+          "p90": 0.9981510136036486
+        },
+        "positive_slope_fraction": 0.9027,
+        "r_squared": {
+          "median": 0.9619863159179576,
+          "p25": 0.760130503818767,
+          "p75": 0.9886059741228289,
+          "p90": 0.9963794053462138
+        },
+        "runs": 9209,
+        "slope_bytes_per_position": {
+          "median": 1590.8296703296703,
+          "p25": 800.4909090909091,
+          "p75": 2898.6941176470586,
+          "p90": 10660.182464646474
+        }
+      },
+      {
+        "corr_gt_0_8_fraction": 0.7617,
+        "median_n_spans": 20,
+        "min_spans": 10,
+        "pearson_correlation": {
+          "median": 0.9811524635353059,
+          "p25": 0.8380432814136758,
+          "p75": 0.9944724102192208,
+          "p90": 0.9982587569801822
+        },
+        "positive_slope_fraction": 0.9088,
+        "r_squared": {
+          "median": 0.963589756466692,
+          "p25": 0.734776562323877,
+          "p75": 0.9892136287493798,
+          "p90": 0.9965854706854788
+        },
+        "runs": 7339,
+        "slope_bytes_per_position": {
+          "median": 1581.0672268907563,
+          "p25": 756.3543956043957,
+          "p75": 2673.218859649123,
+          "p90": 9567.425604290176
+        }
+      },
+      {
+        "corr_gt_0_8_fraction": 0.8159,
+        "median_n_spans": 37.0,
+        "min_spans": 20,
+        "pearson_correlation": {
+          "median": 0.9854694100812649,
+          "p25": 0.9189834306746785,
+          "p75": 0.9955483712207612,
+          "p90": 0.998794332043955
+        },
+        "positive_slope_fraction": 0.9637,
+        "r_squared": {
+          "median": 0.9718189385901905,
+          "p25": 0.8587980061794867,
+          "p75": 0.9913107409374069,
+          "p90": 0.9976892934779661
+        },
+        "runs": 3688,
+        "slope_bytes_per_position": {
+          "median": 1661.3232213438735,
+          "p25": 846.6310026485701,
+          "p75": 2662.899316186691,
+          "p90": 9021.062717948726
+        }
+      },
+      {
+        "corr_gt_0_8_fraction": 0.7584,
+        "median_n_spans": 71,
+        "min_spans": 50,
+        "pearson_correlation": {
+          "median": 0.9875230220986241,
+          "p25": 0.8121540637329778,
+          "p75": 0.9951840514291742,
+          "p90": 0.9976834270026409
+        },
+        "positive_slope_fraction": 0.9853,
+        "r_squared": {
+          "median": 0.9756778270450313,
+          "p25": 0.6676041324770028,
+          "p75": 0.9905072595257431,
+          "p90": 0.9955398889935582
+        },
+        "runs": 1221,
+        "slope_bytes_per_position": {
+          "median": 1588.4815822206237,
+          "p25": 595.4710664335664,
+          "p75": 2258.2036571023914,
+          "p90": 3211.7510535544
+        }
+      },
+      {
+        "corr_gt_0_8_fraction": 0.6833,
+        "median_n_spans": 125,
+        "min_spans": 100,
+        "pearson_correlation": {
+          "median": 0.9713085403330195,
+          "p25": 0.7040209036933425,
+          "p75": 0.9941603729327839,
+          "p90": 0.9976480028281299
+        },
+        "positive_slope_fraction": 0.9964,
+        "r_squared": {
+          "median": 0.943440280523861,
+          "p25": 0.4956454328371906,
+          "p75": 0.988354847109852,
+          "p90": 0.9953015375469564
+        },
+        "runs": 281,
+        "slope_bytes_per_position": {
+          "median": 823.0332530334681,
+          "p25": 320.2099525599027,
+          "p75": 1764.1238201463925,
+          "p90": 2575.8991961942256
+        }
+      }
+    ],
+    "method": "for each run with at least three spans, regress reconstructed gen_ai.input.messages byte size on 1-based span position ordered by started_ms/ingestion order"
+  }
+}

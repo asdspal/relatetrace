@@ -1,0 +1,22 @@
+{
+  "command": "/usr/bin/time -v /home/pauli/neo4j/relate/target/release/relate import --database /media/big/rt-structural-import-test --nodes Run=/media/big/rt-structural-csv/runs.csv --nodes Span=/media/big/rt-structural-csv/spans.csv --relationships FOLLOWED_BY=/media/big/rt-structural-csv/rel_followed_by.csv",
+  "inheritance_reproduction": {
+    "child_initial_bytes": 326782976,
+    "command": "python3 parent allocates 300MiB then subprocess python prints resource.getrusage(RUSAGE_SELF).ru_maxrss",
+    "interpretation": "child high-water mark starts at approximately the parent high-water mark before doing work",
+    "parent_bytes": 326451200
+  },
+  "measurement_finding": "The peak originally embedded in the build report (6,872,027,136 bytes) is a fork/exec measurement artifact: Linux ru_maxrss is inherited across fork/exec, so a child spawned by the Python builder inherits the builder high-water mark. A direct shell import of the same structural CSVs peaks at 79,933,440 bytes. The same caveat means the earlier full-import 5.2GB number is an upper-bound artifact, not a clean importer measurement.",
+  "nodes": 251536,
+  "rejected_total": 0,
+  "relate_report_elapsed_ms": 3981,
+  "relate_report_peak_rss_bytes": 79933440,
+  "relationships": 231410,
+  "returncode": 0,
+  "test_store_bytes_before_cleanup": null,
+  "test_store_bytes_note": "not measured exactly before cleanup; canonical structural store bytes were measured separately",
+  "test_store_removed_after_measurement": true,
+  "time_maxrss_bytes": 79933440,
+  "time_maxrss_kib": 78060,
+  "wall_clock": "0:04.00"
+}
