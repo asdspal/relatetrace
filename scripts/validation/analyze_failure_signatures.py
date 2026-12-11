@@ -62,6 +62,55 @@ FEATURE_QUERIES = {
 }
 
 
+
+def launch_big_store(store):
+    """launch_relate seeds a marker write with a 10s timeout - fine for
+    scratch stores, fatal for multi-GB ones that open slowly. For an
+    already-built bulk store there is nothing to seed: start serve and
+    wait patiently for the port."""
+    import socket
+    import subprocess
+
+    def free_port():
+        with socket.socket() as sock:
+            sock.bind(("127.0.0.1", 0))
+            return sock.getsockname()[1]
+
+    def port_open(port):
+        try:
+            with socket.create_connection(("127.0.0.1", port), timeout=0.3):
+                return True
+        except OSError:
+            return False
+
+    from conftest import RelateServer
+    bolt_port, mcp_port = free_port(), free_port()
+    auth = "relatetrace:test-local-credential"
+    env = os.environ.copy()
+    env.update({
+        "RELATE_DATABASE": str(store),
+        "RELATE_BOLT_PORT": str(bolt_port),
+        "RELATE_MCP_PORT": str(mcp_port),
+        "RELATE_AUTH": auth,
+    })
+    root = Path(__file__).resolve().parents[2]
+    process = subprocess.Popen(
+        ["bash", str(root / "scripts" / "serve.sh")],
+        cwd=root, env=env,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+    )
+    deadline = time.monotonic() + 600
+    while time.monotonic() < deadline and not port_open(mcp_port):
+        if process.poll() is not None:
+            out_text, err = process.communicate()
+            raise RuntimeError(f"serve exited {process.returncode}: {out_text}{err}")
+        time.sleep(1)
+    if not port_open(mcp_port):
+        process.kill()
+        raise RuntimeError("serve did not open MCP port within 600s")
+    return RelateServer(process, store, bolt_port, mcp_port, auth)
+
+
 def main():
     labels = pd.read_csv("tests/fixtures/real_world/exgentic_labels.csv")
     # run_key in labels is the exgentic run_id, but the graph keys on trace_id.
@@ -70,7 +119,7 @@ def main():
     # rows embedded trace_id inside spans; the labels csv has run_key from
     # the row. We join through the store: most runs' run_id IS the trace id.
     store = Path("/home/pauli/rt-large-store")
-    server = launch_relate(store)
+    server = launch_big_store(store)
     os.environ["RELATE_BOLT_URL"] = f"bolt://127.0.0.1:{server.bolt_port}"
     os.environ["RELATE_AUTH"] = server.auth
     bolt = driver()

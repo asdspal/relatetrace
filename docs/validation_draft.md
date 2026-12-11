@@ -52,32 +52,28 @@ ids: zero collisions across all 24,880 spans.
 Zero motif findings here too - structurally correct: chat-only spans,
 all status absent -> UNSET. Detection claims are not made for this data.
 
-## Tier 3 - Exgentic large scale (RUNNING - results pending)
+## Tier 3 - Exgentic large scale: 241,473 spans bulk-ingested, zero rejections
 
-Findings already established before import completes:
+End-to-end pass on Exgentic agent-llm-traces-v2:
 
-1. Quadratic payload: real-world gen_ai instrumentation embeds the cumulative
-   message history in EVERY span. 241,473 spans canonicalize to ~36GB of CSV
-   from a 230MB compressed source - storage cost is quadratic in session
-   length. Any observability backend pays this; it is a finding users need
-   to hear, and it motivates content-addressed payload architecture.
-
-2. Phase 1 conversion throughput: 10,056 runs / 241,473 spans through the
-   real strict adapter in 17.8 minutes (226 spans/sec sustained), zero
-   adapter errors, memory bounded.
-
-3. Dangling parentage: the corpus is filtered to chat-only spans, so
-   parent_span_id references point at removed scaffold spans. Referential
-   closure enforced at ingest (dangling reference dropped, counted,
-   disclosed) - a real property of filtered trace corpora that any
-   import pipeline must handle.
-
-4. Duplicate traces exist in the published corpus (same session exported
-   more than once); deduplicated by trace id, count disclosed.
-
-5. Tooling ergonomics observation (for relate upstream, not a defect in
-   scope here): relate import processed ~15 minutes before failing on the
-   first dangling row; up-front validation would be cheaper.
+- phase 1: streaming conversion through the strict otlp_openinference
+  adapter - 10,056 runs / 241,473 spans in 17.2 min (~233 spans/sec
+  sustained), ZERO adapter errors, memory bounded throughout
+- phase 2: single relate import of 36.3GB canonical CSVs in 30 minutes,
+  peak 5.2GB RSS, exit 0, ZERO rejected rows; 9.7GB store on disk
+- quadratic payload confirmed: 230MB compressed source canonicalizes to
+  36.3GB - real gen_ai instrumentation embeds cumulative message history
+  in every span; storage cost is quadratic in session length. Any
+  observability backend pays this. It is the strongest argument for
+  content-addressed payload architecture.
+- TOTAL dangling parentage: 241,473 of 241,473 spans (100%) reference a
+  parent span that the corpus's chat-only filtering removed. Hierarchy is
+  absent from this dataset by data truth, not processing error. Any tool
+  ingesting filtered corpora must handle this or crash - as relate import
+  correctly did before the closure fix.
+- ground truth: 10,056 runs with success labels (58% success, 4,227
+  failed), across 6 benchmarks - enables the failure-signature
+  correlation analysis (results in failure_signatures.json)
 
 ## What this validation does NOT claim
 
